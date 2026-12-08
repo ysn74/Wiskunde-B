@@ -1,13 +1,9 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
 <html lang="nl">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Studiegids Wiskunde B vwo · Hoofdstuk 10 Meetkunde met vectoren · versie 2.1</title>
+<title>Studiegids Wiskunde B vwo · Hoofdstuk 10 Meetkunde met vectoren · versie 2.3</title>
 <style>
 :root{
   --bg:#f7f7f5;--card:#ffffff;--ink:#1c2430;--muted:#5b6574;--line:#dcdfe4;
@@ -564,7 +560,7 @@ footer{
 @media print{
   :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111827;--muted:#4b5563;--line:#cbd5e1}
   body{background:#fff!important;color:#111!important;font-size:10.5pt}
-  header.top,nav.side,#navbtn,.prog,.lab-ui,.quiz{display:none!important}
+  header.top,nav.side,#navbtn,.prog,.lab-ui,.quiz,#zelftoets{display:none!important}
   .layout{display:block;max-width:none}
   main{padding:0;max-width:none}
   .chapter{break-before:page;margin:0 0 1rem}
@@ -631,6 +627,8 @@ footer{
 <li><a href="#formules">Formulekaart (oefenstand)</a></li>
 <li><a href="#zelftoets">Centrale zelftoets</a></li>
 <li><a href="#oefentoets">Oefentoets (70p) &amp; Scorevoorstel</a></li>
+<li><a href="#oefentoets-a">Extra oefentoets A (70p)</a></li>
+<li><a href="#oefentoets-b">Extra oefentoets B (70p)</a></li>
 <li><a href="#begrippen">Begrippenlijst</a></li>
 </ul>
 </nav>
@@ -979,8 +977,8 @@ footer{
 <ol class="steps">
 <li><span class="st">Gegeven</span><div>k: x = 1 + 2t en y = 3 − t. Verder l: x = 5 − u en y = 1 + 2u.</div></li>
 <li><span class="st">Parameters</span><div>Gebruik verschillende parameters t en u. Stel 1 + 2t = 5 − u en 3 − t = 1 + 2u.</div></li>
-<li><span class="st">Oplossen</span><div>Dit geeft 2t + u = 4 en t + 2u = 2. Oplossen levert t = 4/3 en u = 1/3.</div></li>
-<li><span class="st">Invullen</span><div>Het snijpunt is S(1 + 2·4/3, 3 − 4/3) = S(11/3, 5/3). Controleer door dezelfde coördinaten ook in l te krijgen.</div></li>
+<li><span class="st">Oplossen</span><div>Dit geeft 2t + u = 4 en t + 2u = 2. Oplossen levert u = 0 en t = 2.</div></li>
+<li><span class="st">Invullen</span><div>Het snijpunt is S(1 + 2·2, 3 − 2) = S(5, 1). Controle: op l geeft u = 0 inderdaad x = 5 en y = 1.</div></li>
 </ol>
 </details>
 <div class="callout"><strong>Bijzondere gevallen bij omzetten.</strong> Deel niet automatisch door een parametercoëfficiënt. Als r<sub>x</sub> = 0, is de lijn verticaal en geldt x = x<sub>0</sub>. Als r<sub>y</sub> = 0, is de lijn horizontaal en geldt y = y<sub>0</sub>. Bij een lijnvergelijking ax + by = c moet a en b niet allebei 0 zijn.</div>
@@ -994,7 +992,7 @@ footer{
 </ul>
 </li>
 <li><strong>Omzetten parametervoorstelling → vergelijking <em>ax</em> + <em>by</em> = <em>c</em>:</strong> elimineer de parameter <em>t</em> uit het stelsel van <em>x</em> en <em>y</em> (of gebruik een normaalvector, zie 10.4B).</li>
-<li><strong>Omzetten vergelijking <em>ax</em> + <em>by</em> = <em>c</em> → parameter-/vectorvoorstelling:</strong> kies twee gehele punten op de lijn, of stel <em>x</em> = <em>bt</em> + <em>x</em><sub>0</sub> en druk <em>y</em> uit in <em>t</em>.</li>
+<li><strong>Omzetten vergelijking <em>ax</em> + <em>by</em> = <em>c</em> → parameter-/vectorvoorstelling:</strong> kies twee punten op de lijn. Als <em>b</em> ≠ 0 kun je <em>x</em> = <em>bt</em> + <em>x</em><sub>0</sub> kiezen en <em>y</em> uit de vergelijking uitdrukken. Als <em>b</em> = 0 is de lijn verticaal: <em>x</em> = <em>c</em>/<em>a</em> en je kunt <em>y</em> = <em>t</em> kiezen.</li>
 </ul>
 </div>
 <details class="blk example"><summary><span class="exlab">Uitgewerkt voorbeeld</span> Van parametervoorstelling naar vergelijking (Oefentoets Opg. 5a) <span class="niv">standaard</span></summary>
@@ -1160,7 +1158,7 @@ footer{
 <dl class="fdl">
 <dt>Horizontale raaklijn</dt><dd><em>y</em>′(<em>t</em>) = 0 ∧ <em>x</em>′(<em>t</em>) ≠ 0</dd>
 <dt>Verticale raaklijn</dt><dd><em>x</em>′(<em>t</em>) = 0 ∧ <em>y</em>′(<em>t</em>) ≠ 0</dd>
-<dt>Veelgemaakte fout</dt><dd>Vergeten te controleren dat de andere afgeleide ongelijk aan 0 is (als beide 0 zijn, is er een keerpunt/stilstand).</dd>
+<dt>Veelgemaakte fout</dt><dd>Vergeten te controleren dat de andere afgeleide ongelijk aan 0 is. Als beide afgeleiden 0 zijn, is de snelheidsvector nul en staat het punt op dat tijdstip stil; de raakrichting moet je apart onderzoeken. Dat hoeft niet automatisch een keerpunt te zijn.</dd>
 </dl>
 </div>
 <div class="blk quiz" data-quiz="q-10-5a"><h4>Zelftoets 10.5A</h4><div class="qbody"></div></div>
@@ -1305,6 +1303,207 @@ footer{
 <div aria-live="off" id="exam-questions"></div>
 </div>
 </section>
+
+
+<!-- EXTRA OEFENTOETS A -->
+<section class="chapter" id="oefentoets-a">
+<h2>Extra oefentoets A · Hoofdstuk 10 · 70 punten</h2>
+<div class="topic">
+<p><strong>Werkwijze.</strong> Maak de toets eerst zelfstandig op papier. Er zijn 8 opgaven en 70 punten. De uitwerkingen staan onder iedere vraag en kun je pas na afloop openen.</p>
+<div class="callout"><strong>Let op:</strong> dit is aanvullend zelfgemaakt oefenmateriaal, geen officiële toets of PTA. De puntverdeling en uitwerkingen zijn bedoeld als oefen- en nakijkhulp.</div>
+
+<h3>Opgave 1 · Rotatie en inproduct (2 punten)</h3>
+<details class="blk example"><summary>Vraag 1</summary>
+<p><strong>a.</strong> Draai vector <strong>a</strong>=(p,q) 90° linksom. Geef de coördinaten van de beeldvector. (1p)</p>
+<p><strong>b.</strong> Bereken het inproduct van <strong>u</strong>=(3,−2) en <strong>v</strong>=(4,5). (1p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 1</summary>
+<p><strong>a.</strong> Een rotatie van 90° linksom geeft (p,q) → <strong>(−q,p)</strong>.</p>
+<p><strong>b.</strong> u·v=3·4+(−2)·5=12−10=<strong>2</strong>.</p>
+</details>
+
+<h3>Opgave 2 · Vectoren op lijnen en de hoek ertussen (9 punten)</h3>
+<details class="blk example"><summary>Vraag 2</summary>
+<p>Gegeven zijn <strong>a</strong>=(4,7), <strong>b</strong>=(s,2s) en <strong>c</strong>=<strong>a</strong>+<strong>b</strong>. Vector b ligt op de lijn y=2x en vector c ligt op de lijn y=x.</p>
+<p><strong>a.</strong> Bereken s en geef de vectoren b en c. (4p)</p>
+<p><strong>b.</strong> Bereken de hoek tussen a en c. Bereken ook de lengtes |b| en |c|. (5p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 2</summary>
+<p><strong>a.</strong> c=(4+s,7+2s). Omdat c op y=x ligt, geldt 7+2s=4+s, dus <strong>s=−3</strong>. Daarmee b=(−3,−6) en c=(1,1).</p>
+<p><strong>b.</strong> a·c=4·1+7·1=11, |a|=√65 en |c|=√2. Dus cos θ=11/(√65·√2)=11/√130 en <strong>θ≈15,3°</strong>. Verder |b|=√(9+36)=<strong>3√5</strong> en |c|=<strong>√2</strong>.</p>
+</details>
+
+<h3>Opgave 3 · Vierkanten op een rechthoekige driehoek (11 punten)</h3>
+<details class="blk example"><summary>Vraag 3</summary>
+<p>De punten A(a,0), B(b,0) en C zijn hoekpunten van de rechthoekige driehoek ABC, met ∠ACB=90°. Op de zijden AC en BC zijn naar buiten toe de vierkanten ACED en BFGC geplaatst. Punt D heeft coördinaten (0,d) en ligt op de y-as. De volgorde van de hoekpunten in de vierkanten is zoals aangegeven: A-C-E-D en B-F-G-C.</p>
+<p><strong>a.</strong> Toon aan dat C=(a+d,a) en druk de coördinaten van F uit in a, b en d. (7p)</p>
+<p><strong>b.</strong> Bewijs met het inproduct dat a²+d²=d(b−a). (4p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 3</summary>
+<p><strong>a.</strong> AD=(−a,d). Omdat A-C-E-D een vierkant is, krijg je AC door AD 90° rechtsom te draaien: AD<sub>R</sub>=(d,a). Dus C=A+AD<sub>R</sub>=(a,0)+(d,a)=<strong>(a+d,a)</strong>. Vervolgens is BC=(a+d−b,a). Draai BC 90° rechtsom: BF=(a,b−a−d). Daarom F=B+BF=(b,0)+(a,b−a−d)=<strong>(a+b,b−a−d)</strong>.</p>
+<p><strong>b.</strong> Omdat ∠ACB=90°, geldt CA·CB=0. Hierbij CA=(−d,−a) en CB=(b−a−d,−a). Dus −d(b−a−d)+a²=0. Uitwerken geeft −d(b−a)+d²+a²=0, zodat <strong>a²+d²=d(b−a)</strong>.</p>
+</details>
+
+<h3>Opgave 4 · Parallellogram en verdelingspunten (6 punten)</h3>
+<details class="blk example"><summary>Vraag 4</summary>
+<p>ABCD is een parallellogram met plaatsvectoren a, b, c en d. Punt P ligt op AB met AP:PB=2:1. Punt Q ligt op AD met AQ:QD=1:2.</p>
+<p><strong>a.</strong> Druk d, p en q uit in a, b en c. (4p)</p>
+<p><strong>b.</strong> Geef een vectorvoorstelling van lijnstuk PQ. (2p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 4</summary>
+<p><strong>a.</strong> In een parallellogram geldt d=a+c−b. Omdat AP:PB=2:1, is p=(a+2b)/3. Omdat AQ:QD=1:2, is q=(2a+d)/3. Invullen van d geeft q=(3a+c−b)/3.</p>
+<p><strong>b.</strong> q−p=(3a+c−b−a−2b)/3=(2a+c−3b)/3. Dus een voorstelling van het lijnstuk is <strong>r=p+t(q−p)</strong>, oftewel r=(a+2b)/3+t(3a+c−3b)/3, met <strong>0≤t≤1</strong>.</p>
+</details>
+
+<h3>Opgave 5 · Parametervoorstelling en loodlijn (6 punten)</h3>
+<details class="blk example"><summary>Vraag 5</summary>
+<p>Lijn k heeft parametervoorstelling x=3t−2 en y=2t+5.</p>
+<p><strong>a.</strong> Stel de cartesische vergelijking van k op. (2p)</p>
+<p>Lijn m gaat door P=(2,−1) en heeft richtingsvector (1,3).</p>
+<p><strong>b.</strong> Stel de vergelijking op van de lijn door Q=(4,2) die loodrecht op m staat. (4p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 5</summary>
+<p><strong>a.</strong> Uit x=3t−2 volgt t=(x+2)/3. Invullen in y=2t+5 geeft 3y=2x+19, dus <strong>2x−3y=−19</strong>.</p>
+<p><strong>b.</strong> Een normaalvector van de gevraagde loodlijn is de richtingsvector van m, dus (1,3). De vergelijking is x+3y=c. Invullen van Q=(4,2) geeft c=10. De gevraagde lijn is <strong>x+3y=10</strong>.</p>
+</details>
+
+<h3>Opgave 6 · Hoek tussen lijnen en parameterwaarden (10 punten)</h3>
+<details class="blk example"><summary>Vraag 6</summary>
+<p><strong>a.</strong> Lijn k heeft richtingsvector (5,−2). Lijn l heeft vergelijking 2x−7y=10. Bereken de kleinste hoek tussen k en l. (5p)</p>
+<p><strong>b.</strong> Lijn m heeft vectorvoorstelling r=(p,3)+t(q,−6). Lijn n heeft parametervoorstelling x=3−u en y=−5+2u. De lijnen staan loodrecht en snijden elkaar op y=x. Bereken p en q. (5p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 6</summary>
+<p><strong>a.</strong> Bij l is een normaalvector (2,−7), dus een richtingsvector is (7,2). Het inproduct met (5,−2) is 35−4=31. De lengtes zijn √29 en √53. Daarom cos θ=31/(√29·√53)=31/√1537 en <strong>θ≈37,7°</strong>.</p>
+<p><strong>b.</strong> Richtingsvectoren zijn (q,−6) en (−1,2). Loodrecht geeft −q−12=0, dus <strong>q=−12</strong>. Het snijpunt van n met y=x voldoet aan 3−u=−5+2u, dus u=8/3 en het punt is (1/3,1/3). Op m geldt y=3−6t=1/3, dus t=4/9. Dan p−12·4/9=1/3, zodat <strong>p=17/3</strong>.</p>
+</details>
+
+<h3>Opgave 7 · Loodrechte projectie en hoek (11 punten)</h3>
+<details class="blk example"><summary>Vraag 7</summary>
+<p>Gegeven zijn A=(−2,7), B=(1,3) en C=(4,4). De lijn k gaat door B en staat loodrecht op AC. S is het snijpunt van k en AC.</p>
+<p><strong>a.</strong> Bereken de coördinaten van S. (6p)</p>
+<p><strong>b.</strong> Bereken hoek ABC. (5p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 7</summary>
+<p><strong>a.</strong> AC=(6,−3), dus een richtingsvector is (2,−1). Omdat k loodrecht op AC staat, is (2,−1) een normaalvector van k. De vergelijking door B=(1,3) is 2x−y=−1. Op AC geldt (x,y)=(−2,7)+t(2,−1). Invullen geeft 2(−2+2t)−(7−t)=−1, dus 5t=10 en t=2. Daarom is <strong>S=(2,5)</strong>.</p>
+<p><strong>b.</strong> BA=(−3,4) en BC=(3,1). Het inproduct is −9+4=−5; de lengtes zijn 5 en √10. Dus cos ∠ABC=−1/√10 en <strong>∠ABC≈108,4°</strong>.</p>
+</details>
+
+<h3>Opgave 8 · Parameterkromme, raaklijnen en snelheid (15 punten)</h3>
+<details class="blk example"><summary>Vraag 8</summary>
+<p>Een bewegend punt P heeft baanvergelijkingen x=t²−4t en y=t³−6t²+9t+5.</p>
+<p><strong>a.</strong> Bepaal de punten waar de raaklijn horizontaal en verticaal is. (4p)</p>
+<p><strong>b.</strong> Toon aan dat de baan zichzelf snijdt in S=(−1,7) en bereken de hoek tussen de raaklijnen in S. (7p)</p>
+<p><strong>c.</strong> Bepaal de minimale baansnelheid. (4p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 8</summary>
+<p>De snelheidsvector is v=(2t−4,3t²−12t+9). Zet u=t−2. Dan x=u²−4 en y=u³−3u+7.</p>
+<p><strong>a.</strong> Een horizontale raaklijn heeft y′=0 en x′≠0. Dus 3u²−3=0, zodat u=±1 en t=1 of 3. De punten zijn <strong>(−3,5)</strong> en <strong>(−3,9)</strong>. Een verticale raaklijn heeft x′=0, dus u=0 en t=2. Het punt is <strong>(−4,7)</strong>.</p>
+<p><strong>b.</strong> Voor u=−√3 en u=√3 (dus t=2−√3 en t=2+√3) geldt x=−1 en y=7. Het zijn twee verschillende tijdstippen bij hetzelfde punt S. De raakvectoren zijn respectievelijk (−2√3,6) en (2√3,6). Het inproduct is −12+36=24 en beide lengtes zijn √48. Dus cos φ=24/48=1/2 en <strong>φ=60°</strong>.</p>
+<p><strong>c.</strong> De snelheid voldoet aan v²=(2u)²+(3u²−3)²=9u⁴−14u²+9. Differentieer: (v²)′=4u(9u²−7) (1p). De kandidaten zijn u=0 en u=±√7/3 (1p). Bij u=0 is v=3; bij u=±√7/3 is v²=32/9, dus v=4√2/3≈<strong>1,89</strong>. Dit is de minimale baansnelheid (2p).</p>
+</details>
+<div class="callout"><strong>Controle puntentelling:</strong> 2+9+11+6+6+10+11+15=70 punten.</div>
+</div>
+</section>
+
+<!-- EXTRA OEFENTOETS B -->
+<section class="chapter" id="oefentoets-b">
+<h2>Extra oefentoets B · Hoofdstuk 10 · 70 punten</h2>
+<div class="topic">
+<p><strong>Werkwijze.</strong> Maak de toets op papier zonder de uitwerkingen te openen. De toets heeft 8 opgaven en 70 punten. Gebruik de uitwerkingen pas na afloop. De puntverdeling per opgave is 2, 9, 11, 6, 6, 10, 11 en 15 punten.</p>
+<div class="callout"><strong>Let op:</strong> dit is aanvullend zelfgemaakt oefenmateriaal, geen officiële toets of PTA. De uitwerkingen laten een correcte oplossingsroute zien; bij een toets kunnen ook andere wiskundig juiste methodes punten verdienen.</div>
+<h3>Opgave 1 · Rotatie en inproduct (2 punten)</h3>
+<details class="blk example"><summary>Vraag 1</summary>
+<p><strong>a.</strong> De vector <span class="vec"><span>4</span><span>−3</span></span> wordt 90° linksom geroteerd. Geef de nieuwe vector. (1p)</p>
+<p><strong>b.</strong> Bereken het inproduct van <span class="vec"><span>2</span><span>3</span></span> en <span class="vec"><span>−1</span><span>4</span></span>. (1p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 1</summary>
+<p><strong>a.</strong> Bij een rotatie van 90° linksom geldt (x,y) → (−y,x). Dus (4,−3) → (3,4).</p>
+<p><strong>b.</strong> 2·(−1)+3·4=−2+12=<strong>10</strong>.</p>
+</details>
+
+<h3>Opgave 2 · Hoek tussen vectoren en ontbinden (9 punten)</h3>
+<details class="blk example"><summary>Vraag 2</summary>
+<p>Gegeven zijn <strong>a</strong>=(2,5), <strong>b</strong>=(s,−s) en <strong>c</strong>=<strong>a</strong>+<strong>b</strong>. De vector <strong>c</strong> ligt op de lijn y=x+1.</p>
+<p><strong>a.</strong> Bereken s en geef vector <strong>b</strong> en vector <strong>c</strong>. (4p)</p>
+<p><strong>b.</strong> Bereken de hoek tussen <strong>a</strong> en <strong>c</strong>. Geef ook de lengtes |<strong>b</strong>| en |<strong>c</strong>|. (5p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 2</summary>
+<p><strong>a.</strong> c=(2+s,5−s). Omdat c op y=x+1 ligt: 5−s=(2+s)+1. Dus 5−s=3+s, zodat s=1. Daarom b=(1,−1) en c=(3,4).</p>
+<p><strong>b.</strong> a·c=2·3+5·4=26, |a|=√29 en |c|=√(3²+4²)=5. Dus cos θ=26/(5√29), zodat <strong>θ≈15,1°</strong>. Verder |b|=√(1²+(−1)²)=<strong>√2</strong> en |c|=<strong>5</strong>.</p>
+</details>
+
+<h3>Opgave 3 · Middenparallel in een driehoek (11 punten)</h3>
+<details class="blk example"><summary>Vraag 3</summary>
+<p>Gegeven zijn A=(1,2), B=(7,4) en C=(3,10). M is het midden van AB en N is het midden van AC.</p>
+<p><strong>a.</strong> Bereken de coördinaten van M en N en bepaal vector MN. (4p)</p>
+<p><strong>b.</strong> Bewijs met plaatsvectoren dat voor iedere driehoek geldt: MN=½·BC wanneer M en N de middens van AB en AC zijn. (7p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 3</summary>
+<p><strong>a.</strong> M=((1+7)/2,(2+4)/2)=(4,3). N=((1+3)/2,(2+10)/2)=(2,6). Dus MN=N−M=(−2,3).</p>
+<p><strong>b.</strong> Noem de plaatsvectoren van A, B en C respectievelijk a, b en c. Dan is m=½(a+b) en n=½(a+c). Daarom MN=n−m=½(a+c)−½(a+b)=½(c−b)=½·BC. Dit bewijst de stelling.</p>
+</details>
+
+<h3>Opgave 4 · Parallellogram en lijnstuk (6 punten)</h3>
+<details class="blk example"><summary>Vraag 4</summary>
+<p>ABCD is een parallellogram. De plaatsvectoren van A, B en C zijn a, b en c. Punt P ligt op AB met AP:PB=1:2. Punt Q ligt op CD met CQ:QD=1:2.</p>
+<p><strong>a.</strong> Druk de plaatsvector van D, P en Q uit in a, b en c. (4p)</p>
+<p><strong>b.</strong> Geef een vectorvoorstelling van het lijnstuk PQ. (2p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 4</summary>
+<p><strong>a.</strong> In een parallellogram geldt d=a+c−b. Door de verhouding 1:2 is p=(2a+b)/3. Ook q=(2c+d)/3. Invullen van d geeft q=(a+3c−b)/3.</p>
+<p><strong>b.</strong> Een vectorvoorstelling van PQ is r=p+t(q−p), met 0≤t≤1. Dus r=(2a+b)/3+t(−a+3c−2b)/3, 0≤t≤1.</p>
+</details>
+
+<h3>Opgave 5 · Lijnvergelijkingen en loodlijn (6 punten)</h3>
+<details class="blk example"><summary>Vraag 5</summary>
+<p>Lijn k heeft parametervoorstelling x=2t−3 en y=3t+1.</p>
+<p><strong>a.</strong> Stel de cartesische vergelijking van k op. (2p)</p>
+<p>Lijn m heeft parametervoorstelling x=u+2 en y=2u−1. Lijn n heeft vergelijking 2x+y=10.</p>
+<p><strong>b.</strong> Bepaal de vergelijking van de lijn door het snijpunt van m en n die loodrecht op m staat. (4p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 5</summary>
+<p><strong>a.</strong> Uit x=2t−3 volgt t=(x+3)/2. Invullen in y=3t+1 geeft y=3(x+3)/2+1. Dus 2y=3x+11 en <strong>3x−2y=−11</strong>.</p>
+<p><strong>b.</strong> Op m geldt x=u+2 en y=2u−1. Invullen in n: 2(u+2)+(2u−1)=10, dus 4u+3=10 en u=7/4. Het snijpunt is (15/4,5/2). Een richtingsvector van m is (1,2), dus een loodrechte richtingsvector is (2,−1). De gevraagde lijn kan worden geschreven als <strong>(x,y)=(15/4,5/2)+t(2,−1)</strong>.</p>
+</details>
+
+<h3>Opgave 6 · Hoek tussen lijnen en parameterprobleem (10 punten)</h3>
+<details class="blk example"><summary>Vraag 6</summary>
+<p><strong>a.</strong> Lijn k heeft richtingsvector (3,4). Lijn l heeft vergelijking 4x+3y=7. Bereken de kleinste hoek tussen k en l. (4p)</p>
+<p><strong>b.</strong> Lijn m heeft vectorvoorstelling r=(p,1)+t(q,2). Lijn n heeft parametervoorstelling x=2−u en y=−1+u. De lijnen staan loodrecht op elkaar en hun snijpunt ligt op y=x. Bereken p en q. (6p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 6</summary>
+<p><strong>a.</strong> Een normaalvector van l is (4,3), dus een richtingsvector is bijvoorbeeld (3,−4). De hoek tussen richtingsvectoren voldoet aan cos θ=|3·3+4·(−4)|/(5·5)=7/25. Dus <strong>θ=arccos(7/25)≈73,7°</strong>.</p>
+<p><strong>b.</strong> Richtingsvectoren zijn (q,2) en (−1,1). Loodrecht betekent −q+2=0, dus <strong>q=2</strong>. Het snijpunt van n met y=x voldoet aan 2−u=−1+u, dus u=3/2 en het punt is (1/2,1/2). Voor m geldt x=p+2t en y=1+2t; om op dit punt te liggen moet p=1. Dus <strong>p=1 en q=2</strong>.</p>
+</details>
+
+<h3>Opgave 7 · Orthogonale projectie en driehoekshoek (11 punten)</h3>
+<details class="blk example"><summary>Vraag 7</summary>
+<p>Gegeven zijn A=(−1,5), B=(4,5) en C=(5,1). S is de loodrechte projectie van B op lijn AC.</p>
+<p><strong>a.</strong> Bereken de coördinaten van S. (6p)</p>
+<p><strong>b.</strong> Bereken hoek ABC. (5p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 7</summary>
+<p><strong>a.</strong> AC=(6,−4) en AB=(5,0). Schrijf S=A+λ·AC. Voor de projectie geldt (B−S)·AC=0, dus λ=(AB·AC)/|AC|²=(30)/(36+16)=15/26. Daarom S=(−1,5)+(15/26)(6,−4)=<strong>(32/13,35/13)</strong>.</p>
+<p><strong>b.</strong> BA=(−5,0) en BC=(1,−4). Het inproduct is −5 en de lengtes zijn 5 en √17. Dus cos ∠ABC=−5/(5√17)=−1/√17. Daarom <strong>∠ABC≈104,0°</strong>.</p>
+</details>
+
+<h3>Opgave 8 · Parameterkromme, raaklijnen en snelheid (15 punten)</h3>
+<details class="blk example"><summary>Vraag 8</summary>
+<p>Een bewegend punt P heeft baanvergelijkingen x=t²−2t en y=t³−3t²+2t+4.</p>
+<p><strong>a.</strong> Bepaal de punten waar de raaklijn horizontaal respectievelijk verticaal is. (4p)</p>
+<p><strong>b.</strong> Toon aan dat de baan zichzelf snijdt in S=(0,4) en bereken de hoek tussen de twee raaklijnen in S. (7p)</p>
+<p><strong>c.</strong> Bepaal de minimale baansnelheid. (4p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 8</summary>
+<p>De snelheidsvector is v=(x′(t),y′(t))=(2t−2,3t²−6t+2).</p>
+<p><strong>a.</strong> Een horizontale raaklijn heeft y′(t)=0 en x′(t)≠0. Dan 3t²−6t+2=0, dus t=1±√3/3. De bijbehorende punten zijn (−2/3, 4∓2/(3√3)). Een verticale raaklijn heeft x′(t)=0, dus t=1; het punt is <strong>(−1,4)</strong>.</p>
+<p><strong>b.</strong> Bij t=0 en t=2 is P=(0,4), dus S is een zelfsnijpunt. De raakvectoren zijn v(0)=(−2,2) en v(2)=(2,2). Hun inproduct is −4+4=0, dus de raaklijnen staan <strong>loodrecht (90°)</strong> op elkaar.</p>
+<p><strong>c.</strong> De baansnelheid is v(t)=√((2t−2)²+(3t²−6t+2)²). Minimaliseer eerst v(t)². De afgeleide is 4(t−1)(3t−2)(3t−4), dus de kritieke tijdstippen zijn t=1, 2/3 en 4/3. Bij t=2/3 en t=4/3 is v²=8/9; bij t=1 is v²=1. De minimale baansnelheid is dus <strong>2√2/3≈0,94</strong>.</p>
+</details>
+<div class="callout"><strong>Controle van de puntentelling:</strong> 2+9+11+6+6+10+11+15=70 punten.</div>
+</div>
+</section>
+
 <!-- BEGRIPPENLIJST -->
 <section class="chapter" id="begrippen">
 <h2>Begrippenlijst Hoofdstuk 10</h2>
@@ -1336,7 +1535,7 @@ footer{
 </div>
 </div>
 </section>
-<footer>Studiegids Wiskunde B vwo · Hoofdstuk 10 Meetkunde met vectoren · versie 2.1. Bronbasis: Getal &amp; Ruimte, deel 3, hoofdstuk 10 (gedrukte blz. 52–93). Geen externe scripts, stylesheets of netwerkverbinding nodig. De oefentoets en de lineaire score-indicatie zijn oefenmateriaal, geen officiële PTA- of cijfernorm.</footer>
+<footer>Studiegids Wiskunde B vwo · Hoofdstuk 10 Meetkunde met vectoren · versie 2.3. Bronbasis: Getal &amp; Ruimte, deel 3, hoofdstuk 10 (gedrukte blz. 52–93). Geen externe scripts, stylesheets of netwerkverbinding nodig. De oefentoetsen en de lineaire score-indicatie zijn oefenmateriaal, geen officiële PTA- of cijfernorm.</footer>
 </main>
 </div>
 <script>
@@ -1460,15 +1659,48 @@ const EXAM_ITEMS = [
    sol:`<p><strong>a</strong> <em>r<sub>AC</sub></em>→ = ${VEC(4,4)} − ${VEC(-2,7)} = ${VEC(6,-3)} ≙ ${VEC(2,-1)}, dus <em>n<sub>k</sub></em>→ = ${VEC(2,-1)} (2p).<br><em>k</em>: 2<em>x</em> − <em>y</em> = 2(1) − 3 = −1, en <em>AC</em>: ${VEC("x","y")} = ${VEC(-2,7)} + <em>t</em> · ${VEC(2,-1)} (2p).<br>Invullen geeft 2(−2 + 2<em>t</em>) − (7 − <em>t</em>) = −1 ⇒ 5<em>t</em> = 10 ⇒ <em>t</em> = 2 (1p) ⇒ <em>S</em>(2, 5) (1p).</p><p><strong>b</strong> <em>BA</em>→ = ${VEC(-3,4)} en <em>BC</em>→ = ${VEC(3,1)} (2p).<br>cos(∠<em>ABC</em>) = ${FRAC("−3·3 + 4·1","5 · √10")} = −${FRAC(1,"√10")} (2p) ⇒ ∠<em>ABC</em> ≈ 108,4° (1p).</p>`},
   {nr:"Opgave 8", pts:15,
    q:`<p>De baan van een punt <em>P</em> is gegeven door de bewegingsvergelijkingen: <span class="sys"><span><em>x</em>(<em>t</em>) = <em>t</em>² − 2<em>t</em></span><span><em>y</em>(<em>t</em>) = <em>t</em>³ − 3<em>t</em>² + 6</span></span></p><p><span class="qcat">T</span><span class="pt">4p</span> <strong>a</strong> Bereken de coördinaten van de punten waarin de raaklijn evenwijdig is met de <em>x</em>-as of met de <em>y</em>-as.</p><p><span class="qcat">I</span><span class="pt">7p</span> <strong>b</strong> De baan snijdt zichzelf in het punt <em>S</em>(2, 4). Bereken de hoek <em>φ</em> waaronder dit gebeurt.</p><p><span class="qcat">T</span><span class="pt">4p</span> <strong>c</strong> Bereken de minimale baansnelheid van <em>P</em>. Voor welke <em>t</em> wordt deze snelheid bereikt? Rond af op twee decimalen.</p>`,
-   sol:`<p><strong>a</strong> <em>x</em>′(<em>t</em>) = 2<em>t</em> − 2 en <em>y</em>′(<em>t</em>) = 3<em>t</em>² − 6<em>t</em> (1p).<br>Raaklijn // <em>x</em>-as: <em>y</em>′(<em>t</em>) = 0 ∧ <em>x</em>′(<em>t</em>) ≠ 0 ⇒ 3<em>t</em>(<em>t</em> − 2) = 0 ⇒ <em>t</em> = 0 ∨ <em>t</em> = 2 ⇒ punten (0, 6) en (0, 2) (2p).<br>Raaklijn // <em>y</em>-as: <em>x</em>′(<em>t</em>) = 0 ∧ <em>y</em>′(<em>t</em>) ≠ 0 ⇒ <em>t</em> = 1 ⇒ punt (−1, 4) (1p).</p><p><strong>b</strong> <em>x</em>(<em>t</em>) = 2 ⇒ <em>t</em>² − 2<em>t</em> − 2 = 0 ⇒ <em>t</em> = 1 + √3 ∨ <em>t</em> = 1 − √3 (beide geven ook <em>y</em>(<em>t</em>) = 4) (2p).<br><em>v</em>→(1 + √3) = ${VEC("2√3",6)} ≙ ${VEC("√3",3)} (1p) en <em>v</em>→(1 − √3) = ${VEC("−2√3",6)} ≙ ${VEC("−√3",3)} (1p).<br>cos(<em>φ</em>) = ${FRAC("|√3·(−√3) + 3·3|","√12 · √12")} = ${FRAC(6,12)} = ½ (2p) ⇒ <em>φ</em> = 60° (1p).</p><p><strong>c</strong> <em>v</em>(<em>t</em>) = √((2<em>t</em> − 2)² + (3<em>t</em>² − 6<em>t</em>)²) (1p).<br>Voor stationaire snelheden met v(t) &gt; 0 geldt v′(t) = 0, dus v→ · a→ = 0. Hier is v→ = (2t − 2, 3t² − 6t) en a→ = (2, 6t − 6). Dan volgt 2(t − 1)(9t² − 18t + 2) = 0 (2p).<br>De kandidaten zijn t = 1 en t = 1 ± √7/3. Bij t = 1 is v = 3; bij t = 1 ± √7/3 is v = 4√2/3 ≈ 1,89. Dus de minimale baansnelheid is <strong>1,89</strong>, bereikt bij <strong>t ≈ 0,12</strong> en <strong>t ≈ 1,88</strong> (2p). Controleer bij een opgave met een beperkt tijdsinterval ook de intervalgrenzen.</p>`}
+   sol:`<p><strong>a</strong> <em>x</em>′(<em>t</em>) = 2<em>t</em> − 2 en <em>y</em>′(<em>t</em>) = 3<em>t</em>² − 6<em>t</em> (1p).<br>Raaklijn // <em>x</em>-as: <em>y</em>′(<em>t</em>) = 0 ∧ <em>x</em>′(<em>t</em>) ≠ 0 ⇒ 3<em>t</em>(<em>t</em> − 2) = 0 ⇒ <em>t</em> = 0 ∨ <em>t</em> = 2 ⇒ punten (0, 6) en (0, 2) (2p).<br>Raaklijn // <em>y</em>-as: <em>x</em>′(<em>t</em>) = 0 ∧ <em>y</em>′(<em>t</em>) ≠ 0 ⇒ <em>t</em> = 1 ⇒ punt (−1, 4) (1p).</p><p><strong>b</strong> <em>x</em>(<em>t</em>) = 2 ⇒ <em>t</em>² − 2<em>t</em> − 2 = 0 ⇒ <em>t</em> = 1 + √3 ∨ <em>t</em> = 1 − √3 (beide geven ook <em>y</em>(<em>t</em>) = 4) (2p).<br><em>v</em>→(1 + √3) = ${VEC("2√3",6)} ≙ ${VEC("√3",3)} (1p) en <em>v</em>→(1 − √3) = ${VEC("−2√3",6)} ≙ ${VEC("−√3",3)} (1p).<br>cos(<em>φ</em>) = ${FRAC("|√3·(−√3) + 3·3|","√12 · √12")} = ${FRAC(6,12)} = ½ (2p) ⇒ <em>φ</em> = 60° (1p).</p><p><strong>c</strong> <em>v</em>(<em>t</em>) = √((2<em>t</em> − 2)² + (3<em>t</em>² − 6<em>t</em>)²) (1p).<br>Voor stationaire snelheden met v(t) &gt; 0 geldt v′(t) = 0, dus v→ · a→ = 0. Hier is v→ = (2t − 2, 3t² − 6t) en a→ = (2, 6t − 6). Dan volgt 2(t − 1)(9t² − 18t + 2) = 0 (1p).<br>De kandidaten zijn t = 1 en t = 1 ± √7/3 (1p). Bij t = 1 is v = 3; bij t = 1 ± √7/3 is v = 4√2/3 ≈ 1,89. Dus de minimale baansnelheid is <strong>1,89</strong>, bereikt bij <strong>t ≈ 0,12</strong> en <strong>t ≈ 1,88</strong> (2p). Controleer bij een opgave met een beperkt tijdsinterval ook de intervalgrenzen.</p>`}
 ];
 
 /* State & Storage */
 const KEY = "wisb_h10_vectoren_v1";
+function normalizeState(raw){
+  const clean = {topics:{}, quiz:{}, exam:{}};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
+
+  if (raw.topics && typeof raw.topics === "object" && !Array.isArray(raw.topics)) {
+    TOPICS.forEach(topic => {
+      const value = Number(raw.topics[topic.id]);
+      if (value === 1 || value === 2) clean.topics[topic.id] = value;
+    });
+  }
+
+  if (raw.quiz && typeof raw.quiz === "object" && !Array.isArray(raw.quiz)) {
+    Object.entries(QUIZ).forEach(([qid, questions]) => questions.forEach((question, idx) => {
+      const key = `${qid}:${idx}`, saved = raw.quiz[key];
+      if (!saved || typeof saved !== "object" || typeof saved.ok !== "boolean") return;
+      if (question.t === "mc") {
+        if (Number.isInteger(saved.val) && saved.val >= 0 && saved.val < question.o.length) clean.quiz[key] = {val:saved.val, ok:saved.ok};
+      } else if (typeof saved.val === "string" && saved.val.length <= 40) {
+        clean.quiz[key] = {val:saved.val, ok:saved.ok};
+      }
+    }));
+  }
+
+  if (raw.exam && typeof raw.exam === "object" && !Array.isArray(raw.exam)) {
+    document.querySelectorAll("input[data-score]").forEach(input => {
+      const value = raw.exam[input.dataset.score];
+      if (value !== undefined && String(value).length <= 20 && /^-?\d*(?:[.,]\d*)?$/.test(String(value))) {
+        clean.exam[input.dataset.score] = String(value);
+      }
+    });
+  }
+  return clean;
+}
 let state = {topics:{}, quiz:{}, exam:{}};
 try {
   const raw = localStorage.getItem(KEY);
-  if (raw) state = Object.assign(state, JSON.parse(raw));
+  if (raw) state = normalizeState(JSON.parse(raw));
 } catch(e) {
   document.getElementById("store-warn").hidden = false;
 }
@@ -1836,7 +2068,8 @@ document.getElementById("btn-export").addEventListener("click", () => {
 document.getElementById("btn-import").addEventListener("click", () => {
   try {
     const obj = JSON.parse(document.getElementById("io-text").value);
-    state = Object.assign({topics:{}, quiz:{}, exam:{}}, obj);
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("Ongeldige back-up");
+    state = normalizeState(obj);
     save(); location.reload();
   } catch(e) {
     document.getElementById("io-msg").textContent = "Ongeldige back-up-tekst.";

@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Studiegids Wiskunde B vwo · Hoofdstuk 10 Meetkunde met vectoren · versie 2.1</title>
+<style>
+:root{
+  --bg:#f7f7f5;--card:#ffffff;--ink:#1c2430;--muted:#5b6574;--line:#dcdfe4;
+  --acc:#1d4ed8;--acc-soft:#e8efff;
+  --ess:#b91c1c;--bel:#b45309;--ext:#4b5563;--ok:#15803d;--bad:#b91c1c;
+  --theory:#f4f6fa;--ex:#f0f7f1;--pit:#fff5f0;--prac:#f7f3ff;--lab:#eef6fb;
+  --fs:17px;--rad:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12161c;--card:#1a2029;--ink:#e6e9ee;--muted:#a3adbb;--line:#2e3743;
+    --acc:#7aa2ff;--acc-soft:#1f2b44;
+    --ess:#f87171;--bel:#fbbf24;--ext:#cbd5e1;--ok:#4ade80;--bad:#f87171;
+    --theory:#1d242e;--ex:#18261d;--pit:#2b1d17;--prac:#221d30;--lab:#162430;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-x:hidden}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#fff;padding:.5em 1em;z-index:99}.skip:focus{left:0}
+
+/* Top header & progress */
+header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.8rem;padding:.5rem 1rem}
+header.top .short{display:none}
+header.top h1{font-size:1.05rem;margin:0;flex:1;line-height:1.25}
+header.top .pbar{width:160px;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+header.top .pbar span{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+#navbtn{display:none;font-size:1rem;padding:.4rem .7rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-height:44px;cursor:pointer}
+
+/* Layout & Sidebar */
+.layout{display:grid;grid-template-columns:295px minmax(0,1fr);max-width:1400px;margin:0 auto}
+nav.side{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow:auto;padding:1rem .8rem;border-right:1px solid var(--line);font-size:.92rem}
+nav.side h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:1.1rem 0 .3rem}
+nav.side ul{list-style:none;margin:0;padding:0}
+nav.side li a{display:flex;gap:.45rem;align-items:center;padding:.35rem .45rem;border-radius:6px;text-decoration:none;color:var(--ink);min-height:36px}
+nav.side li a:hover{background:var(--acc-soft)}
+nav.side .dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
+nav.side .dot[data-s="1"]{background:var(--bel);border-color:var(--bel)}
+nav.side .dot[data-s="2"]{background:var(--ok);border-color:var(--ok)}
+
+main{padding:1.2rem 1.5rem 4rem;min-width:0}
+.chapter{margin:2.4rem 0 1rem}
+.chapter>h2{font-size:1.55rem;border-bottom:3px solid var(--acc);padding-bottom:.3rem}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:1.1rem 1.3rem;margin:1.4rem 0;max-width:980px}
+.topic-head h3{margin:.1rem 0 .4rem;font-size:1.28rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.85rem}
+.syl{color:var(--muted)}
+.lab{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:.12rem .45rem;border:2px solid}
+.lab-e{color:var(--ess);border-color:var(--ess)}
+.lab-b{color:var(--bel);border-color:var(--bel)}
+.lab-x{color:var(--ext);border-color:var(--ext);border-style:dashed}
+
+/* Progress buttons */
+.prog{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 .2rem}
+.prog button{font:inherit;font-size:.82rem;padding:.35rem .7rem;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+.prog button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.prog button[data-state="2"][aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog button[data-state="1"][aria-pressed="true"]{background:var(--bel);border-color:var(--bel);color:#111}
+
+/* Content Blocks */
+.blk{border-radius:8px;padding:.85rem 1.05rem;margin:1rem 0}
+.blk h4{margin:.1rem 0 .5rem;font-size:1.05rem}
+.intro{background:var(--acc-soft)}
+.theory{background:var(--theory)}
+.fcard{border:2px solid var(--acc);background:var(--card)}
+.fmain{font-size:1.15rem;padding:.35rem 0;overflow-x:auto;font-weight:600}
+.omschr{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center;font-size:.98rem;color:var(--muted);margin-top:.35rem}
+.omschr>div{color:var(--ink);background:var(--theory);padding:.25rem .6rem;border-radius:6px}
+.fdl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .8rem;font-size:.92rem;margin:.6rem 0 0}
+.fdl dt{font-weight:600;color:var(--muted)}.fdl dd{margin:0}
+
+/* Column Vectors & Math Formatting */
+.vec{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;border-left:1.6px solid currentColor;border-right:1.6px solid currentColor;border-radius:5px;padding:0 5px;margin:0 2px;line-height:1.18;font-size:.92em;font-style:normal}
+.vec span{display:block;text-align:center}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-size:.92em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.4px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sys{display:inline-flex;flex-direction:column;border-left:2px solid currentColor;padding-left:7px;margin:2px 4px;vertical-align:middle;line-height:1.35}
+
+/* Tables */
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.38rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--theory)}
+.tablewrap{overflow-x:auto;max-width:100%}
+
+/* Worked Examples */
+.example{background:var(--ex);border-left:5px solid var(--ok)}
+.example summary{cursor:pointer;font-weight:600;min-height:32px}
+.exlab{color:var(--ok);font-weight:700}
+.niv{font-size:.75rem;border:1px solid var(--muted);border-radius:10px;padding:0 .45rem;color:var(--muted);font-weight:400}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:11rem 1fr;gap:.6rem;padding:.38rem 0;border-bottom:1px dashed var(--line);counter-increment:s}
+ol.steps .st{font-weight:600;color:var(--muted);font-size:.88rem}
+ol.steps .st::before{content:counter(s) ". "}
+ol.steps li>div{overflow-x:auto;min-width:0}
+
+/* Pitfalls & Practice */
+.pit{background:var(--pit);border-left:5px solid var(--bad)}
+.pit ul{margin:0;padding-left:1.1rem}.pit li{margin:.35rem 0}.pit span{color:var(--muted);font-size:.93rem}
+.prac{background:var(--prac);border-left:5px solid #7c3aed}
+.prac details summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px}
+.sol{overflow-x:auto;padding-top:.3rem}
+
+/* Quizzes */
+.quiz{border:2px dashed var(--acc);background:var(--card)}
+.qitem{border-top:1px solid var(--line);padding:.75rem 0}
+.qitem:first-child{border-top:0}
+.qq{font-weight:600;margin-bottom:.45rem}
+.opts{display:grid;gap:.35rem}
+.opts button,.qnum button,.btn{font:inherit;text-align:left;padding:.48rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}
+.opts button:hover,.btn:hover{border-color:var(--acc)}
+.opts button.right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opts button.wrong{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.qnum{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.qnum input{font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px;width:12rem;background:var(--card);color:var(--ink);min-height:42px}
+.fb{margin-top:.5rem;padding:.55rem .75rem;border-radius:8px;font-size:.94rem}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-left:4px solid var(--ok)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-left:4px solid var(--bad)}
+
+/* Interactive Labs */
+.blk.lab{background:var(--lab);border:1px solid var(--line)}
+.lab-intro{font-size:.92rem;color:var(--muted)}
+.lab-ui{display:grid;gap:.75rem}
+.ctrl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.ctrl label{display:flex;flex-direction:column;font-size:.85rem;gap:.15rem;min-width:150px;flex:1}
+.ctrl input[type=range]{width:100%;min-height:30px}
+.ctrl select,.ctrl input[type=text]{font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:38px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.45rem}
+.out div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.45rem .65rem;font-size:.9rem}
+.out b{display:block;font-size:1rem}
+.svgwrap svg{width:100%;height:auto;max-height:360px;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.fig{margin:.8rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+.fig svg{width:100%;height:auto;max-height:240px;display:block}
+.fig figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.3rem}
+
+/* Flashcards, Decision Trees & Exercises */
+.chipset{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.chip{font:inherit;font-size:.88rem;padding:.38rem .75rem;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.65rem .85rem;font-size:.94rem;min-height:3em}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem}
+.dash .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem}
+.callout{background:var(--acc-soft);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:.7rem 1rem}
+.parblock{max-width:980px;margin:1.2rem 0 2rem;padding:1rem 1.2rem;border:2px solid var(--line);border-radius:var(--rad);background:var(--card)}
+.parblock>h3{margin:.1rem 0 .4rem;font-size:1.15rem}
+.foton{background:var(--theory)}
+.fkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:.55rem}
+.fkc{border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;background:var(--card);cursor:pointer;min-height:95px}
+.fkh{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:.25rem}
+.fkf{font-size:1.05rem;font-weight:600;margin:.25rem 0}
+.fku{font-size:.8rem;color:var(--muted)}
+.fkc.hide .fkf,.fkc.hide .fku{visibility:hidden}
+.fkc.hide{background:var(--acc-soft)}
+.pt{display:inline-block;background:var(--ink);color:var(--card);border-radius:999px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-left:6px}
+.qcat{display:inline-block;background:var(--acc-soft);color:var(--acc);border-radius:6px;padding:1px 6px;font-size:.75rem;font-weight:700;margin-right:4px}
+footer{color:var(--muted);font-size:.85rem;padding:2rem 1.5rem;border-top:1px solid var(--line)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  #navbtn{display:block}
+  nav.side{position:fixed;left:0;top:56px;width:min(86vw,320px);height:calc(100vh - 56px);background:var(--card);z-index:30;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.3)}
+  nav.side.open{transform:none}
+  main{padding:1rem .7rem 4rem}
+  .topic{padding:.9rem .85rem}
+  ol.steps li{grid-template-columns:1fr;gap:.1rem}
+  header.top .pbar{width:75px}
+  header.top .long{display:none} header.top .short{display:inline}
+  .fdl{grid-template-columns:1fr}
+}
+@media print{
+  nav.side,header.top,.prog,.lab-ui,.quiz{display:none}
+  .layout{display:block}
+  details{display:block}
+}
+
+/* =========================================================
+   VISUEEL HERONTWERP — Vectoren H10
+   CSS-only: inhoud, berekeningen en JavaScript blijven intact.
+   ========================================================= */
+:root{
+  color-scheme: light;
+  --bg:#f3f6fa;
+  --card:#ffffff;
+  --ink:#142238;
+  --muted:#607086;
+  --line:#dce4ee;
+  --acc:#155eef;
+  --acc-soft:#eaf1ff;
+  --ess:#c43d4b;
+  --bel:#a96308;
+  --ext:#66758a;
+  --ok:#16845b;
+  --bad:#c43d4b;
+  --theory:#f2f6fc;
+  --ex:#edf8f2;
+  --pit:#fff4ef;
+  --prac:#f3f1ff;
+  --lab:#edf7fb;
+  --rad:16px;
+  --shadow-sm:0 2px 8px rgba(20,34,56,.045);
+  --shadow-md:0 12px 32px rgba(20,34,56,.075);
+  --shadow-lg:0 22px 55px rgba(20,34,56,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0d1420;
+    --card:#151f2d;
+    --ink:#e8eef8;
+    --muted:#a3b2c7;
+    --line:#2a394d;
+    --acc:#83aaff;
+    --acc-soft:#1d2d49;
+    --ess:#ff818b;
+    --bel:#f5bd68;
+    --ext:#b0bfd3;
+    --ok:#62d3a0;
+    --bad:#ff818b;
+    --theory:#1a293b;
+    --ex:#172e29;
+    --pit:#35251f;
+    --prac:#29253d;
+    --lab:#172d3a;
+    --shadow-sm:0 2px 8px rgba(0,0,0,.14);
+    --shadow-md:0 12px 32px rgba(0,0,0,.2);
+    --shadow-lg:0 22px 55px rgba(0,0,0,.25);
+  }
+}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(21,94,239,.055),transparent 34rem),
+    var(--bg);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.68;
+  letter-spacing:.002em;
+}
+::selection{background:rgba(21,94,239,.18)}
+a{ text-underline-offset:3px; text-decoration-thickness:1px }
+a:hover{ text-decoration-thickness:2px }
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--acc)!important;outline-offset:3px!important}
+
+/* Persistent top bar */
+header.top{
+  min-height:68px;
+  padding:.65rem clamp(.8rem,2.2vw,2rem);
+  gap:1rem;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 4px 18px rgba(20,34,56,.045);
+  backdrop-filter:blur(16px);
+}
+header.top h1{
+  font-size:.96rem;
+  font-weight:750;
+  letter-spacing:-.018em;
+}
+header.top .pbar{
+  width:190px;height:9px;
+  background:var(--theory);
+  border:1px solid var(--line);
+  border-radius:99px;
+}
+header.top .pbar span{border-radius:99px;background:linear-gradient(90deg,#155eef,#28a7a0)}
+#navbtn{
+  border-radius:11px;
+  border-color:var(--line);
+  background:var(--card);
+  font-weight:650;
+  box-shadow:var(--shadow-sm);
+}
+
+/* Main two-column frame */
+.layout{
+  max-width:1580px;
+  grid-template-columns:270px minmax(0,1fr);
+}
+nav.side{
+  top:68px;
+  height:calc(100vh - 68px);
+  padding:1.35rem .95rem 2rem;
+  background:color-mix(in srgb,var(--card) 58%,transparent);
+  border-right:1px solid var(--line);
+  font-size:.86rem;
+  scrollbar-width:thin;
+}
+nav.side h2{
+  margin:1.35rem .45rem .45rem;
+  color:var(--muted);
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.105em;
+}
+nav.side h2:first-child{margin-top:.2rem}
+nav.side li a{
+  padding:.48rem .58rem;
+  min-height:38px;
+  border-radius:10px;
+  line-height:1.35;
+  transition:background .16s ease,color .16s ease,transform .16s ease;
+}
+nav.side li a:hover{
+  background:var(--acc-soft);
+  color:var(--acc);
+  transform:translateX(2px);
+}
+nav.side li a:focus-visible{outline-offset:1px!important}
+nav.side li a[href="#start"]{font-weight:700}
+nav.side .dot{width:10px;height:10px;border-width:1.7px}
+main{
+  padding:clamp(1.2rem,3vw,2.8rem) clamp(1rem,3.2vw,3.4rem) 5rem;
+  min-width:0;
+  max-width:1260px;
+}
+.chapter{
+  margin:0 0 3.8rem;
+  scroll-margin-top:90px;
+}
+.chapter>h2{
+  position:relative;
+  margin:0 0 1.65rem;
+  padding:0 0 .85rem;
+  border-bottom:1px solid var(--line);
+  font-size:clamp(1.45rem,2.5vw,2rem);
+  line-height:1.25;
+  letter-spacing:-.035em;
+  font-weight:800;
+}
+.chapter>h2::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-2px;
+  width:74px;height:4px;
+  border-radius:8px;
+  background:linear-gradient(90deg,var(--acc),#28a7a0);
+}
+#start>h2{
+  max-width:900px;
+  padding:1.55rem 1.7rem 1.65rem;
+  border:1px solid color-mix(in srgb,var(--acc) 18%,var(--line));
+  border-radius:22px;
+  color:#fff;
+  background:
+    radial-gradient(circle at 88% 18%,rgba(255,255,255,.19),transparent 15rem),
+    linear-gradient(118deg,#102d57 0%,#155eef 58%,#167f91 100%);
+  box-shadow:var(--shadow-lg);
+  font-size:clamp(1.55rem,3vw,2.25rem);
+}
+#start>h2::before{
+  content:"WISKUNDE B  ·  STUDIEGIDS";
+  display:block;
+  margin-bottom:.7rem;
+  color:rgba(255,255,255,.76);
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+#start>h2::after{display:none}
+
+/* Content surfaces */
+.topic,.parblock,.topic#voortgang{
+  max-width:1040px;
+  padding:clamp(1rem,2.2vw,1.65rem);
+  margin:1.15rem 0 1.6rem;
+  border:1px solid var(--line);
+  border-radius:var(--rad);
+  background:var(--card);
+  box-shadow:var(--shadow-sm);
+}
+.topic{
+  border-top:3px solid color-mix(in srgb,var(--acc) 62%,var(--line));
+}
+.topic-head h3,.topic>h3{
+  font-size:clamp(1.12rem,1.8vw,1.35rem);
+  line-height:1.35;
+  letter-spacing:-.02em;
+  font-weight:760;
+}
+.meta{gap:.5rem;font-size:.82rem;margin-top:.35rem}
+.lab{
+  border-radius:999px;
+  padding:.18rem .62rem;
+  font-size:.67rem;
+  letter-spacing:.075em;
+}
+.syl{font-size:.82rem}
+.blk{
+  border-radius:12px;
+  padding:1rem 1.15rem;
+  margin:1rem 0;
+}
+.blk h4{
+  margin:0 0 .55rem;
+  font-size:.9rem;
+  font-weight:800;
+  letter-spacing:.015em;
+}
+.intro{
+  background:linear-gradient(135deg,var(--acc-soft),color-mix(in srgb,var(--card) 72%,var(--acc-soft)));
+  border:1px solid color-mix(in srgb,var(--acc) 17%,var(--line));
+}
+.theory{border:1px solid var(--line)}
+.fcard{
+  border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));
+  border-left:5px solid var(--acc);
+  box-shadow:var(--shadow-sm);
+}
+.fmain{
+  padding:.6rem .25rem;
+  font-size:clamp(1.08rem,1.8vw,1.3rem);
+  line-height:1.8;
+}
+.omschr{gap:.5rem .7rem}
+.omschr>div{border:1px solid var(--line);border-radius:8px;padding:.3rem .65rem}
+.fdl{gap:.4rem .8rem;line-height:1.5}
+.example{
+  background:var(--ex);
+  border:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));
+  border-left:5px solid var(--ok);
+}
+.example summary,.prac details summary{
+  padding:.2rem 0;
+  font-weight:750;
+}
+ol.steps li{padding:.62rem 0;border-bottom:1px solid var(--line)}
+ol.steps .st{font-size:.83rem}
+.pit{
+  background:var(--pit);
+  border:1px solid color-mix(in srgb,var(--bad) 22%,var(--line));
+  border-left:5px solid var(--bad);
+}
+.prac{
+  background:var(--prac);
+  border:1px solid color-mix(in srgb,#7c3aed 20%,var(--line));
+  border-left:5px solid #8065d6;
+}
+.blk.lab{
+  background:var(--lab);
+  border:1px solid color-mix(in srgb,#2385a7 25%,var(--line));
+}
+.callout{
+  border-radius:12px;
+  padding:.9rem 1.1rem;
+  box-shadow:var(--shadow-sm);
+}
+.info{
+  border-radius:12px;
+  padding:.85rem 1rem;
+}
+.dash .card,.fkc,.out div{
+  border-radius:12px;
+  box-shadow:var(--shadow-sm);
+}
+.fkc{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.fkc:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:var(--shadow-md)}
+.fkc.hide{background:var(--acc-soft)}
+.parblock{border-width:1px}
+.parblock>h3{font-size:1.05rem;font-weight:780;margin-bottom:.75rem}
+
+/* Formula, diagrams and tables */
+.vec{padding:0 6px;border-radius:4px}
+table{font-size:.91rem;line-height:1.5;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:10px}
+th,td{padding:.62rem .72rem;border-width:0 1px 1px 0}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td,tr:last-child th{border-bottom:0}
+th{font-weight:750;color:var(--ink);background:var(--theory)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--theory) 45%,var(--card))}
+.tablewrap{border-radius:10px}
+.fig,.svgwrap svg{
+  border-radius:13px;
+  border-color:var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.fig{padding:.8rem}
+.fig figcaption{line-height:1.45;font-weight:550}
+.quiz{
+  border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));
+  border-top:4px solid var(--acc);
+  background:var(--card);
+  box-shadow:var(--shadow-sm);
+}
+.qitem{padding:1rem 0}
+.qq{font-size:1rem;line-height:1.5}
+.opts button,.qnum button,.btn,.chip,.prog button{
+  border-radius:10px;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+.opts button:hover,.btn:hover,.chip:hover,.prog button:hover{
+  border-color:var(--acc);
+  transform:translateY(-1px);
+}
+.opts button{padding:.65rem .85rem}
+.qnum input{border-radius:10px}
+.fb{border-radius:10px}
+.ctrl select,.ctrl input[type=text],.qnum input,textarea{
+  border-radius:10px!important;
+  border-color:var(--line)!important;
+}
+footer{
+  max-width:1260px;
+  margin:0 auto;
+  padding:2rem clamp(1rem,3.2vw,3.4rem);
+  line-height:1.6;
+}
+
+/* Improve in-page navigation feedback */
+.chapter:target>h2{color:var(--acc)}
+.topic:target{
+  border-color:color-mix(in srgb,var(--acc) 55%,var(--line));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 12%,transparent),var(--shadow-md);
+}
+
+/* Responsive behaviour */
+@media(max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  nav.side{
+    top:68px;
+    height:calc(100dvh - 68px);
+    padding:1rem;
+    box-shadow:var(--shadow-lg);
+  }
+  main{padding:1.2rem 1rem 4rem}
+  #start>h2{padding:1.25rem}
+}
+@media(max-width:640px){
+  body{font-size:15px}
+  header.top{min-height:60px;padding:.45rem .65rem;gap:.55rem}
+  header.top h1{font-size:.82rem}
+  header.top .pbar{width:54px;height:8px}
+  #navbtn{padding:.35rem .55rem;min-height:40px;font-size:.86rem}
+  nav.side{top:60px;height:calc(100dvh - 60px)}
+  main{padding:.9rem .65rem 3rem}
+  .chapter{margin-bottom:2.7rem}
+  .chapter>h2{font-size:1.42rem;margin-bottom:1.1rem}
+  #start>h2{font-size:1.5rem;border-radius:16px;padding:1.1rem}
+  .topic,.parblock{padding:.85rem;border-radius:13px}
+  .blk{padding:.8rem .85rem}
+  .meta{align-items:flex-start}
+  .fdl{grid-template-columns:1fr}
+  .out{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  table{font-size:.83rem}
+  th,td{padding:.48rem .5rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* Print: retain the learning material and expand disclosure sections */
+@media print{
+  :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#111827;--muted:#4b5563;--line:#cbd5e1}
+  body{background:#fff!important;color:#111!important;font-size:10.5pt}
+  header.top,nav.side,#navbtn,.prog,.lab-ui,.quiz{display:none!important}
+  .layout{display:block;max-width:none}
+  main{padding:0;max-width:none}
+  .chapter{break-before:page;margin:0 0 1rem}
+  .chapter:first-child{break-before:auto}
+  .topic,.parblock,.blk,.fig{box-shadow:none;break-inside:avoid}
+  details:not([open])>:not(summary){display:block!important}
+  details summary{display:none}
+  a{color:inherit;text-decoration:none}
+  .topic,.parblock{border-color:#bbb}
+  #start>h2{color:#111;background:#eaf1ff!important;box-shadow:none}
+  footer{padding:1rem 0}
+}
+
+</style>
+<meta content="Offline studiegids voor Wiskunde B vwo, hoofdstuk 10: vectoren, rotaties, lijnen, hoeken, snelheid en versnelling." name="description"/></head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="top">
+<button aria-controls="sidenav" aria-expanded="false" id="navbtn" type="button">☰ Menu</button>
+<h1>
+<span class="long">Wiskunde B vwo · Hoofdstuk 10 · Meetkunde met vectoren (Getal &amp; Ruimte)</span>
+<span class="short">Wiskunde B · H10 Vectoren</span>
+</h1>
+<div aria-label="Onderwerpen beheerst" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="pbar" role="progressbar"><span></span></div>
+</header>
+<div class="layout">
+<nav aria-label="Inhoud" class="side" id="sidenav">
+<h2>Start</h2>
+<ul>
+<li><a href="#start">Toetsinfo &amp; voortgang</a></li>
+<li><a href="#leerdoelen">Leerdoelen &amp; bronbasis</a></li></ul>
+<h2>Voorkennis</h2>
+<ul>
+<li><a href="#vk-afstand"><span class="dot" data-s="0"></span>VK Afstanden en middens</a></li>
+</ul>
+<h2>10.1 Vectoren</h2>
+<ul>
+<li><a href="#t-10-1a"><span class="dot" data-s="0"></span>10.1A Optellen en aftrekken</a></li>
+<li><a href="#t-10-1b"><span class="dot" data-s="0"></span>10.1B Ontbinden in componenten</a></li>
+</ul>
+<h2>10.2 Vectoren en rotaties</h2>
+<ul>
+<li><a href="#t-10-2a"><span class="dot" data-s="0"></span>10.2A Rotaties en coördinaten</a></li>
+<li><a href="#t-10-2b"><span class="dot" data-s="0"></span>10.2B Rotaties en bewijzen</a></li>
+</ul>
+<h2>10.3 Vectoren en lijnen</h2>
+<ul>
+<li><a href="#t-10-3a"><span class="dot" data-s="0"></span>10.3A Vectorvoorstelling van een lijn</a></li>
+<li><a href="#t-10-3b"><span class="dot" data-s="0"></span>10.3B Parameter- &amp; lijnvergelijking</a></li>
+</ul>
+<h2>10.4 Vectoren en hoeken</h2>
+<ul>
+<li><a href="#t-10-4a"><span class="dot" data-s="0"></span>10.4A Inproduct en hoeken</a></li>
+<li><a href="#t-10-4b"><span class="dot" data-s="0"></span>10.4B Normaalvector van een lijn</a></li>
+</ul>
+<h2>10.5 Snelheid en versnelling</h2>
+<ul>
+<li><a href="#t-10-5a"><span class="dot" data-s="0"></span>10.5A Plaats- en snelheidsvector</a></li>
+<li><a href="#t-10-5b"><span class="dot" data-s="0"></span>10.5B Versnelling bij bewegingen</a></li>
+</ul>
+<h2>Oefenen &amp; Toets</h2>
+<ul>
+<li><a href="#schemas">Beslisschema’s</a></li>
+<li><a href="#formules">Formulekaart (oefenstand)</a></li>
+<li><a href="#zelftoets">Centrale zelftoets</a></li>
+<li><a href="#oefentoets">Oefentoets (70p) &amp; Scorevoorstel</a></li>
+<li><a href="#begrippen">Begrippenlijst</a></li>
+</ul>
+</nav>
+<main id="main">
+<!-- START -->
+<section class="chapter" id="start">
+<h2>Start: Hoofdstuk 10 Meetkunde met vectoren</h2>
+<div class="topic">
+<h3>Zo pak je het aan</h3>
+<ol>
+<li><strong>Werk per theoriedeel de gids door:</strong> lees <em>In het kort → Theorie → Formulekaart → Uitgewerkt voorbeeld → Veelgemaakte fouten</em> en maak de <strong>Zelftoets</strong> onderaan elk blok. Zet daarna je voortgang op <em>Beheerst</em>.</li>
+<li><strong>Gebruik de interactieve labs:</strong> verken vectoren, 90°-rotaties, vector-/parametervoorstellingen en snelheids-/versnellingsvectoren visueel in het assenstelsel.</li>
+<li><strong>Oefen met de opdrachten uit het boek:</strong> per paragraaf staat een overzicht van alle opgaven uit <em>Getal &amp; Ruimte</em> (blz. 52–93), inclusief de <em>Diagnostische toets</em> (blz. 92–93).</li>
+<li><strong>Maak de oefentoets:</strong> onderaan staat een oefenset bij hoofdstuk 10 (8 opgaven, 17 deelvragen en 70 punten), met uitwerkingen en een puntenteller. De set is bedoeld om mee te oefenen; de puntentelling is niet geverifieerd als officiële PTA- of toetsnorm.</li>
+</ol>
+<div class="tablewrap">
+<table>
+<tbody>
+<tr><th>Methode</th><td>Getal &amp; Ruimte · vwo Wiskunde B · Deel 3 · Hoofdstuk 10 (blz. 52–93)</td></tr>
+<tr><th>Onderwerpen</th><td>Voorkennis (Afstanden &amp; middens) · 10.1 Vectoren · 10.2 Rotaties · 10.3 Lijnen · 10.4 Hoeken &amp; normaalvectoren · 10.5 Snelheid &amp; versnelling</td></tr>
+<tr><th>Hulpmiddelen</th><td>Grafische rekenmachine (GR), geodriehoek, exact rekenen waar gevraagd</td></tr>
+<tr><th>Afrondingsafspraak</th><td>Hoeken in graden afronden op <strong>één decimaal</strong>, tenzij anders gevraagd.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="topic" id="leerdoelen">
+<h3>Leerdoelen en bronbasis</h3>
+<p>Na bestudering van dit hoofdstuk moet je de volgende handelingen zelfstandig kunnen uitvoeren. Gebruik de lijst als controle na het oefenen, niet als vervanging van de opgaven.</p>
+<div class="dash">
+<div class="card"><strong>Voorkennis en 10.1</strong><ul><li>Afstanden en middelpunten berekenen.</li><li>Vectoren tekenen, optellen, aftrekken en vermenigvuldigen met een getal.</li><li>Een verbindingsvector en vectorlengte bepalen.</li><li>Een vector ontbinden in loodrechte of scheve componenten.</li></ul></div>
+<div class="card"><strong>10.2 Rotaties</strong><ul><li>Een vector 90° linksom of rechtsom draaien.</li><li>Ontbrekende hoekpunten van een vierkant berekenen.</li><li>Een bewijs opbouwen met gedraaide vectoren.</li></ul></div>
+<div class="card"><strong>10.3 Lijnen</strong><ul><li>Een vectorvoorstelling en parametervoorstelling opstellen.</li><li>Punt-lijnligging en snijpunten controleren.</li><li>Een parametervoorstelling omzetten naar ax + by = c en omgekeerd.</li></ul></div>
+<div class="card"><strong>10.4 Hoeken</strong><ul><li>Het inproduct berekenen.</li><li>De hoek tussen vectoren en tussen lijnen onderscheiden.</li><li>Normaalvectoren gebruiken voor loodlijnen en lijnvergelijkingen.</li></ul></div>
+<div class="card"><strong>10.5 Bewegingen</strong><ul><li>Plaats-, snelheids- en versnellingsvector bepalen.</li><li>Horizontale en verticale raaklijnen vinden.</li><li>Baansnelheid en baanversnelling onderscheiden.</li><li>Zelfdoorsnijdingen en minimale snelheid onderzoeken.</li></ul></div>
+<div class="card"><strong>Bewijzen en combineren</strong><ul><li>Een meetkundige situatie vertalen naar vectoren.</li><li>Een berekening afsluiten met een duidelijke conclusie.</li><li>Een uitkomst controleren met tekening, inproduct of lengte.</li></ul></div>
+</div>
+<h4>Overzicht van het boek</h4>
+<div class="tablewrap"><table><thead><tr><th>Onderdeel</th><th>Gedrukte bladzijden</th><th>Boekopgaven</th></tr></thead><tbody>
+<tr><td>Voorkennis: afstanden en middens</td><td>52</td><td>1–2</td></tr>
+<tr><td>10.1 Vectoren</td><td>53–59</td><td>3–12</td></tr>
+<tr><td>10.2 Vectoren en rotaties</td><td>60–66</td><td>13–26</td></tr>
+<tr><td>10.3 Vectoren en lijnen</td><td>67–72</td><td>27–43</td></tr>
+<tr><td>10.4 Vectoren en hoeken</td><td>73–81</td><td>44–63</td></tr>
+<tr><td>10.5 Snelheid en versnelling</td><td>82–90</td><td>64–74</td></tr>
+<tr><td>Eindopdracht: sangaku met vier vierkanten</td><td>91</td><td>Eindopdracht</td></tr>
+<tr><td>Diagnostische toets</td><td>92–93</td><td>1–14</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Bron en afbakening.</strong> De theorievolgorde, paginanummers en boekopgaven zijn gebaseerd op de aangeleverde scan van <em>Getal &amp; Ruimte, vwo Wiskunde B, deel 3, hoofdstuk 10</em>. Er is geen afzonderlijk PTA, actuele studiewijzer of officieel antwoordmodel meegeleverd. Daarom kan deze gids de exacte toetsweging of het officiële niveau van elk onderdeel niet bevestigen. Het label <em>ESSENTIEEL</em> betekent hier: kernstof om het hoofdstuk te begrijpen; het is geen officiële PTA-markering.</div>
+</div>
+<div class="topic" id="voortgang">
+<h3>Jouw voortgang</h3>
+<p class="callout" hidden="" id="store-warn">Je browser staat lokaal opslaan niet toe (bijv. privévenster). Je voortgang gaat verloren bij sluiten.</p>
+<div id="overview"></div>
+<details style="margin-top:.8rem">
+<summary style="cursor:pointer;font-weight:600">Back-up maken of herstellen / alles wissen</summary>
+<p>
+<button class="btn" id="btn-export" type="button">Exporteer voortgang</button>
+<button class="btn" id="btn-import" type="button">Importeer voortgang</button>
+<button class="btn" id="btn-reset" type="button">Alles wissen…</button>
+</p>
+<label for="io-text">Back-up-tekst</label><br/>
+<textarea id="io-text" rows="3" style="width:100%;font:inherit"></textarea>
+<p aria-live="polite" class="lab-intro" id="io-msg"></p>
+</details>
+</div>
+</section>
+<!-- VOORKENNIS -->
+<section class="chapter" id="vk">
+<h2>Voorkennis · Afstanden en middens (blz. 52)</h2>
+<section class="topic" data-topic="vk-afstand" id="vk-afstand">
+<header class="topic-head">
+<h3>Voorkennis Theorie A: De afstand tussen twee punten &amp; het midden</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 52 · Opgaven 1–2</span></div>
+<div aria-label="Voortgang Voorkennis" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Voordat je met vectoren rekent, heb je twee basisformules uit de analytische meetkunde nodig: de <strong>afstand tussen twee punten</strong> (stelling van Pythagoras) en de coördinaten van het <strong>midden van een lijnstuk</strong> (het gemiddelde van de coördinaten).</p></div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Afstand tussen twee punten:</strong> Voor de punten <em>A</em>(<em>x<sub>A</sub></em>, <em>y<sub>A</sub></em>) en <em>B</em>(<em>x<sub>B</sub></em>, <em>y<sub>B</sub></em>) is de lengte van lijnstuk <em>AB</em> gelijk aan:<br/>
+<em>d</em>(<em>A</em>, <em>B</em>) = √((<em>x<sub>B</sub></em> − <em>x<sub>A</sub></em>)² + (<em>y<sub>B</sub></em> − <em>y<sub>A</sub></em>)²)</li>
+<li><strong>Midden van een lijnstuk:</strong> De coördinaten van het midden <em>M</em> van lijnstuk <em>AB</em> zijn:<br/>
+<em>x<sub>M</sub></em> = ½(<em>x<sub>A</sub></em> + <em>x<sub>B</sub></em>)  en  <em>y<sub>M</sub></em> = ½(<em>y<sub>A</sub></em> + <em>y<sub>B</sub></em>)</li>
+</ul>
+</div>
+<div class="blk fcard"><h4>Formulekaart: Afstand en midden</h4>
+<div class="fmain">d(A, B) = √((x<sub>B</sub> − x<sub>A</sub>)² + (y<sub>B</sub> − y<sub>A</sub>)²)  |  M(½(x<sub>A</sub> + x<sub>B</sub>), ½(y<sub>A</sub> + y<sub>B</sub>))</div>
+<dl class="fdl">
+<dt>Gebruik je bij</dt><dd>lengte van lijnstukken/vectoren en het bepalen van middelpunten (bijv. van diagonalen)</dd>
+<dt>Veelgemaakte fout</dt><dd>bij <em>d</em>(<em>A</em>, <em>B</em>) optellen i.p.v. aftrekken, of bij <em>M</em> aftrekken i.p.v. optellen</dd>
+<dt>Mini-voorbeeld</dt><dd><em>P</em>(−2, 3) en <em>Q</em>(6, −1) ⇒ <em>d</em>(<em>P</em>, <em>Q</em>) = √(8² + (−4)²) = √80 = 4√5 en <em>R</em>(2, 1)</dd>
+</dl>
+</div>
+<details class="blk example"><summary><span class="exlab">Uitgewerkt voorbeeld</span> Afstand en midden met parameter (Opgave 2 stijl) <span class="niv">standaard</span></summary>
+<ol class="steps">
+<li><span class="st">Gegeven</span><div>De punten <em>A</em>(−2, <em>p</em>) en <em>B</em>(<em>p</em> + 1, 5). Het midden <em>M</em> van <em>AB</em> ligt op de lijn <em>y</em> = −<em>x</em>.</div></li>
+<li><span class="st">Gevraagd</span><div>Bereken <em>p</em> en de exacte afstand <em>d</em>(<em>A</em>, <em>B</em>).</div></li>
+<li><span class="st">Midden opstellen</span><div><em>x<sub>M</sub></em> = ½(−2 + <em>p</em> + 1) = ½<em>p</em> − ½  en  <em>y<sub>M</sub></em> = ½(<em>p</em> + 5) = ½<em>p</em> + 2½.</div></li>
+<li><span class="st">Invullen in lijn</span><div><em>M</em> ligt op <em>y</em> = −<em>x</em> ⇒ ½<em>p</em> + 2½ = −(½<em>p</em> − ½) ⇒ ½<em>p</em> + 2½ = −½<em>p</em> + ½ ⇒ <em>p</em> = −2.</div></li>
+<li><span class="st">Afstand berekenen</span><div>Voor <em>p</em> = −2 geldt <em>A</em>(−2, −2) en <em>B</em>(−1, 5).<br/><em>d</em>(<em>A</em>, <em>B</em>) = √((−1 − (−2))² + (5 − (−2))²) = √(1² + 7²) = √50 = 5√2.</div></li>
+</ol>
+</details>
+<div class="blk quiz" data-quiz="q-vk"><h4>Zelftoets Voorkennis</h4><div class="qbody"></div></div>
+</section>
+<section class="parblock">
+<h3>Oefenen bij Voorkennis (blz. 52)</h3>
+<div class="blk foton">
+<div class="tablewrap"><table><thead><tr><th>Opgave</th><th>Onderwerp</th><th>Blz.</th><th>Niveau</th></tr></thead><tbody>
+<tr><td>1</td><td>Omtrek van driehoek <em>APQ</em> met middens van zijden</td><td>52</td><td>basis</td></tr>
+<tr><td>2</td><td>Afstand en midden met parameter <em>p</em></td><td>52</td><td>standaard</td></tr>
+</tbody></table></div>
+</div>
+</section>
+</section>
+<!-- 10.1 VECTOREN -->
+<section class="chapter" id="p10-1">
+<h2>10.1 · Vectoren (blz. 53–59)</h2>
+<section class="topic" data-topic="t-10-1a" id="t-10-1a">
+<header class="topic-head">
+<h3>10.1 Theorie A: Vectoren optellen en aftrekken</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 53–55 · Opgaven 3–8</span></div>
+<div aria-label="Voortgang 10.1A" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Een <strong>vector</strong> is een lijnstuk met een richting en een lengte. In een assenstelsel noteer je een vector met twee <strong>kentallen</strong> boven elkaar. Hiermee kun je pijlen meetkundig optellen (parallellogram- en kop-staartconstructie) én algebraïsch per kental rekenen.</p></div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Notatie en kentallen:</strong> De pijl van <em>O</em>(0, 0) naar <em>A</em>(4, 2) noteer je als plaatsvector <em>OA</em>→ = <span class="vec"><span>4</span><span>2</span></span> of met een kleine letter <em>a</em>→ = <span class="vec"><span>4</span><span>2</span></span>.</li>
+<li><strong>Lengte van een vector:</strong> De lengte van <span class="vec"><span><em>p</em></span><span><em>q</em></span></span> is |<span class="vec"><span><em>p</em></span><span><em>q</em></span></span>| = √(<em>p</em>² + <em>q</em>²).</li>
+<li><strong>Gelijke en tegengestelde vectoren:</strong> Vectoren zijn gelijk als ze <em>dezelfde richting</em> en <em>dezelfde lengte</em> hebben (het beginpunt maakt niet uit). <span class="vec"><span><em>p</em></span><span><em>q</em></span></span> en −<span class="vec"><span><em>p</em></span><span><em>q</em></span></span> = <span class="vec"><span>−<em>p</em></span><span>−<em>q</em></span></span> zijn <strong>tegengestelde vectoren</strong>.</li>
+<li><strong>Optellen &amp; aftrekken:</strong>
+<span class="vec"><span><em>a<sub>x</sub></em></span><span><em>a<sub>y</sub></em></span></span> + <span class="vec"><span><em>b<sub>x</sub></em></span><span><em>b<sub>y</sub></em></span></span> = <span class="vec"><span><em>a<sub>x</sub></em> + <em>b<sub>x</sub></em></span><span><em>a<sub>y</sub></em> + <em>b<sub>y</sub></em></span></span>  en 
+          <span class="vec"><span><em>a<sub>x</sub></em></span><span><em>a<sub>y</sub></em></span></span> − <span class="vec"><span><em>b<sub>x</sub></em></span><span><em>b<sub>y</sub></em></span></span> = <span class="vec"><span><em>a<sub>x</sub></em> − <em>b<sub>x</sub></em></span><span><em>a<sub>y</sub></em> − <em>b<sub>y</sub></em></span></span>.
+        </li>
+<li><strong>Meetkundige constructies:</strong>
+<ul>
+<li><em>Parallellogramconstructie:</em> zet <em>a</em>→ en <em>b</em>→ vanuit hetzelfde beginpunt; de diagonaal is <em>a</em>→ + <em>b</em>→.</li>
+<li><em>Kop-staartconstructie:</em> leg het begin van <em>b</em>→ aan de punt van <em>a</em>→; zo geldt <em>AB</em>→ + <em>BC</em>→ = <em>AC</em>→.</li>
+</ul>
+</li>
+<li><strong>Verbindingsvector en midden:</strong> Voor lijnstuk <em>AB</em> met plaatsvectoren <em>a</em>→ en <em>b</em>→ geldt:<br/>
+<em>AB</em>→ = <em>b</em>→ − <em>a</em>→ (<strong>eindpunt min beginpunt!</strong>)  en voor het midden <em>M</em>: <em>m</em>→ = ½(<em>a</em>→ + <em>b</em>→).</li>
+</ul>
+</div>
+<div class="blk fcard"><h4>Formulekaart: Rekenen met vectoren</h4>
+<div class="fmain">|<em>v</em>→| = √(<em>p</em>² + <em>q</em>²)  |  <em>AB</em>→ = <em>b</em>→ − <em>a</em>→  |  <em>m</em>→ = ½(<em>a</em>→ + <em>b</em>→)</div>
+<dl class="fdl">
+<dt>Veelgemaakte fout</dt><dd><em>AB</em>→ uitrekenen als <em>a</em>→ − <em>b</em>→ (beginpunt min eindpunt); dat geeft juist <em>BA</em>→!</dd>
+<dt>Mini-voorbeeld</dt><dd><em>P</em>(7, 2) en <em>Q</em>(3, 5) ⇒ <em>PQ</em>→ = <span class="vec"><span>3</span><span>5</span></span> − <span class="vec"><span>7</span><span>2</span></span> = <span class="vec"><span>−4</span><span>3</span></span> met lengte √((−4)² + 3²) = 5.</dd>
+</dl>
+</div>
+<div class="blk pit"><h4>Veelgemaakte fouten</h4>
+<ul>
+<li><strong><em>AB</em>→ omdraaien:</strong> <span>Denk aan de kop-staartregel: <em>OA</em>→ + <em>AB</em>→ = <em>OB</em>→, dus <em>AB</em>→ = <em>OB</em>→ − <em>OA</em>→ = <em>b</em>→ − <em>a</em>→.</span></li>
+<li><strong>Ronde haakjes i.p.v. vectorhaakjes:</strong> <span>Een punt schrijf je horizontaal als <em>A</em>(4, 2), een vector verticaal als <span class="vec"><span>4</span><span>2</span></span>.</span></li>
+</ul>
+</div>
+<div class="blk quiz" data-quiz="q-10-1a"><h4>Zelftoets 10.1A</h4><div class="qbody"></div></div>
+</section>
+<section class="topic" data-topic="t-10-1b" id="t-10-1b">
+<header class="topic-head">
+<h3>10.1 Theorie B: Een vector ontbinden in componenten</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 55–58 · Opgaven 9–12</span></div>
+<div aria-label="Voortgang 10.1B" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Het omgekeerde van optellen is <strong>ontbinden</strong>: je schrijft één vector <em>v</em>→ als de som van twee componenten <em>a</em>→ en <em>b</em>→ langs twee gegeven lijnen <em>k</em> en <em>l</em>. Als die lijnen loodrecht op elkaar staan, reken je de lengtes uit met sinus en cosinus.</p></div>
+<details class="blk example"><summary><span class="exlab">Uitgewerkt voorbeeld</span> Ontbinden langs twee niet-loodrechte lijnen <span class="niv">uitdagend</span></summary>
+<ol class="steps">
+<li><span class="st">Gegeven</span><div>Een vector v heeft lengte 10. De vectorrichting ligt tussen twee componentrichtingen k en l. De hoek tussen v en k is 30°, de hoek tussen v en l is 50° en de hoek tussen k en l is dus 80°.</div></li>
+<li><span class="st">Driehoek</span><div>Omdat v = a + b, ontstaat een driehoek met zijden |a|, |b| en 10. De hoek tegenover zijde 10 is 100°.</div></li>
+<li><span class="st">Sinusregel</span><div>|a| / sin(50°) = 10 / sin(100°), dus |a| = 10 sin(50°) / sin(100°) ≈ 7,78. Evenzo |b| = 10 sin(30°) / sin(100°) ≈ 5,08.</div></li>
+<li><span class="st">Controle</span><div>De twee componenten moeten in de gekozen richtingen liggen en samen exact v opleveren. De tekens hangen af van de gekozen positieve richtingen langs k en l.</div></li>
+</ol>
+</details>
+<div class="callout"><strong>Let op: lengte of getekende component?</strong> Als φ de scherpe hoek is tussen de vector en de x-richting, dan zijn de <em>lengtes</em> van de loodrechte componenten |v<sub>x</sub>| = |v| cos φ en |v<sub>y</sub>| = |v| sin φ. Wil je de <em>getekende kentallen</em>, gebruik dan de richting/het kwadrant: bij een richtingshoek θ gemeten vanaf de positieve x-as geldt v<sub>x</sub> = |v| cos θ en v<sub>y</sub> = |v| sin θ. Een component kan dus negatief zijn.</div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Algemene ontbinding:</strong> Teken vanuit de punt van <em>v</em>→ lijnen evenwijdig aan <em>k</em> en <em>l</em> zodat een parallellogram ontstaat met <em>v</em>→ als diagonaal. Dan geldt <em>a</em>→ + <em>b</em>→ = <em>v</em>→.</li>
+<li><strong>Onderling loodrechte componenten:</strong> Als vector <em>v</em>→ een hoek <em>φ</em> maakt met de <em>x</em>-as (of lijn <em>k</em>) en wordt ontbonden in twee onderling loodrechte componenten <em>v<sub>x</sub></em>→ en <em>v<sub>y</sub></em>→, dan geldt:<br/>
+        |<em>v<sub>x</sub></em>→| = |<em>v</em>→| · cos(<em>φ</em>)  en  |<em>v<sub>y</sub></em>→| = |<em>v</em>→| · sin(<em>φ</em>)</li>
+<li><strong>Niet-loodrechte lijnen:</strong> Gebruik de <strong>sinusregel</strong> of <strong>cosinusregel</strong> in de driehoek gevormd door <em>v</em>→ en de twee componenten (zoals in Opgave 12).</li>
+</ul>
+</div>
+<div class="blk fcard"><h4>Formulekaart: Loodrechte ontbinding</h4>
+<div class="fmain">|<em>v<sub>x</sub></em>→| = |<em>v</em>→| · cos(<em>φ</em>)  |  |<em>v<sub>y</sub></em>→| = |<em>v</em>→| · sin(<em>φ</em>)</div>
+<dl class="fdl">
+<dt>Geldig als</dt><dd>de twee richtingen waarin je ontbindt <strong>loodrecht</strong> op elkaar staan en <em>φ</em> de hoek met de <em>x</em>-richting is</dd>
+<dt>Mini-voorbeeld</dt><dd>Kist op helling van 25° met <em>F<sub>z</sub></em> = 750 N: langs helling 750·sin(25°) ≈ 317 N; loodrecht op helling 750·cos(25°) ≈ 680 N.</dd>
+</dl>
+</div>
+<div class="blk quiz" data-quiz="q-10-1b"><h4>Zelftoets 10.1B</h4><div class="qbody"></div></div>
+</section>
+<section class="parblock">
+<h3>Oefenen bij §10.1 Vectoren (blz. 53–59)</h3>
+<div class="blk foton">
+<div class="tablewrap"><table><thead><tr><th>Opgave</th><th>Onderwerp</th><th>Blz.</th><th>Niveau</th></tr></thead><tbody>
+<tr><td>3–5</td><td>Lengte van vectoren, kentallen berekenen en vectoren tekenen</td><td>56–57</td><td>basis</td></tr>
+<tr><td>6–8</td><td>Parallellogramconstructie, kop-staart en midden <em>M</em> bewijzen</td><td>57</td><td>standaard</td></tr>
+<tr><td>9–10</td><td>Componenten tekenen met gegeven lengtes</td><td>57</td><td>standaard</td></tr>
+<tr><td>11–12</td><td>Kracht op een helling en ontbinden met sinusregel</td><td>58</td><td>uitdagend</td></tr>
+</tbody></table></div>
+</div>
+</section>
+</section>
+<!-- 10.2 VECTOREN EN ROTATIES -->
+<section class="chapter" id="p10-2">
+<h2>10.2 · Vectoren en rotaties (blz. 60–66)</h2>
+<section class="topic" data-topic="t-10-2a" id="t-10-2a">
+<header class="topic-head">
+<h3>10.2 Theorie A: Rotaties en coördinaten</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 60–63 · Opgaven 13–21 · Oefentoets Opg. 1a &amp; 3</span></div>
+<div aria-label="Voortgang 10.2A" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Bij vierkanten en rechthoeken staan zijden loodrecht op elkaar en zijn ze even lang. Door een vector over <strong>90° rechtsom</strong> of <strong>90° linksom</strong> te draaien, vind je razendsnel ontbrekende hoekpunten.</p></div>
+<div class="callout"><strong>Controleer de volgorde van de hoekpunten.</strong> Bij een vierkant ABCD dat tegen de klok in is genummerd, hoort in de standaardconstructie B bij de linksom gedraaide vector MA en D bij de rechtsom gedraaide vector MA. Is de volgorde met de klok mee, dan wisselen B en D. Teken daarom eerst de figuur en controleer of de nieuwe punten aan de juiste kant liggen.</div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><em>a</em>→ = <span class="vec"><span><em>p</em></span><span><em>q</em></span></span> <strong>rechtsom</strong> draaien over 90° geeft <em>a<sub>R</sub></em>→ = <span class="vec"><span><em>q</em></span><span>−<em>p</em></span></span>.</li>
+<li><em>a</em>→ = <span class="vec"><span><em>p</em></span><span><em>q</em></span></span> <strong>linksom</strong> draaien over 90° geeft <em>a<sub>L</sub></em>→ = <span class="vec"><span>−<em>q</em></span><span><em>p</em></span></span>.</li>
+<li><strong>Strategie bij vierkanten (2 gegeven hoekpunten):</strong>
+<ul>
+<li><em>Twee aangrenzende hoekpunten</em> (bijv. <em>A</em> en <em>B</em> van vierkant <em>ABCD</em>): bereken <em>AB</em>→ = <em>b</em>→ − <em>a</em>→. Draai <em>AB</em>→ 90° (kijk in de figuur of het rechtsom of linksom is!) om <em>AD</em>→ en <em>BC</em>→ te vinden. Dan is <em>d</em>→ = <em>a</em>→ + <em>AD</em>→ en <em>c</em>→ = <em>b</em>→ + <em>BC</em>→.</li>
+<li><em>Twee overstaande hoekpunten</em> (bijv. <em>A</em> en <em>C</em> van vierkant <em>ABCD</em>): bereken eerst het snijpunt <em>M</em> van de diagonalen via <em>m</em>→ = ½(<em>a</em>→ + <em>c</em>→). Gebruik daarna <em>b</em>→ = <em>m</em>→ + <em>MA<sub>L</sub></em>→ en <em>d</em>→ = <em>m</em>→ + <em>MA<sub>R</sub></em>→.</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="blk lab" id="vec-lab">
+<h4>Interactief: Vector-, Som- &amp; Rotatielab (10.1 &amp; 10.2)</h4>
+<p class="lab-intro">Sleep de schuifregelaars voor <em>a</em>→ = <span class="vec"><span><em>p</em></span><span><em>q</em></span></span> en <em>b</em>→ = <span class="vec"><span><em>r</em></span><span><em>s</em></span></span>. Bekijk live de somvector, de 90°-rotaties <em>a<sub>R</sub></em>→ en <em>a<sub>L</sub></em>→, het inproduct en de hoek.</p>
+<div class="lab-ui"></div>
+</div>
+<div class="blk fcard"><h4>Formulekaart: 90°-rotaties</h4>
+<div class="fmain"><em>a</em>→ = <span class="vec"><span><em>p</em></span><span><em>q</em></span></span>  ⇒  <em>a<sub>R</sub></em>→ = <span class="vec"><span><em>q</em></span><span>−<em>p</em></span></span> (rechtsom)  |  <em>a<sub>L</sub></em>→ = <span class="vec"><span>−<em>q</em></span><span><em>p</em></span></span> (linksom)</div>
+<dl class="fdl">
+<dt>Geheugensteun</dt><dd>Kentallen omdraaien en één minteken toevoegen. Controleer met een getallenvoorbeeld in het 1e kwadrant, bijv. <span class="vec"><span>3</span><span>1</span></span>: linksom gaat naar het 2e kwadrant (−, +), dus <span class="vec"><span>−1</span><span>3</span></span>.</dd>
+<dt>Veelgemaakte fout</dt><dd>Linksom en rechtsom verwisselen, of vergeten eerst de verbindingsvector <em>AB</em>→ = <em>b</em>→ − <em>a</em>→ te maken voordat je draait.</dd>
+</dl>
+</div>
+<details class="blk example"><summary><span class="exlab">Uitgewerkt voorbeeld</span> Vierkant met overstaande hoekpunten (blz. 61) <span class="niv">standaard</span></summary>
+<ol class="steps">
+<li><span class="st">Gegeven</span><div>Vierkant <em>ABCD</em> (tegen de klok in genummerd) met <em>A</em>(2, −2) en <em>C</em>(6, 8).</div></li>
+<li><span class="st">Gevraagd</span><div>Bereken de coördinaten van <em>B</em> en <em>D</em>.</div></li>
+<li><span class="st">Midden diagonalen</span><div><em>M</em> is het midden van <em>AC</em>: <em>m</em>→ = ½(<span class="vec"><span>2</span><span>−2</span></span> + <span class="vec"><span>6</span><span>8</span></span>) = ½<span class="vec"><span>8</span><span>6</span></span> = <span class="vec"><span>4</span><span>3</span></span>.</div></li>
+<li><span class="st">Vector vanuit M draaien</span><div><em>MA</em>→ = <em>a</em>→ − <em>m</em>→ = <span class="vec"><span>2</span><span>−2</span></span> − <span class="vec"><span>4</span><span>3</span></span> = <span class="vec"><span>−2</span><span>−5</span></span>.<br/>Linksom draaien geeft <em>MB</em>→ = <em>MA<sub>L</sub></em>→ = <span class="vec"><span>5</span><span>−2</span></span>. Rechtsom draaien geeft <em>MD</em>→ = <em>MA<sub>R</sub></em>→ = <span class="vec"><span>−5</span><span>2</span></span>.</div></li>
+<li><span class="st">Antwoord</span><div><em>b</em>→ = <em>m</em>→ + <em>MB</em>→ = <span class="vec"><span>4</span><span>3</span></span> + <span class="vec"><span>5</span><span>−2</span></span> = <span class="vec"><span>9</span><span>1</span></span> ⇒ <em>B</em>(9, 1), en <em>d</em>→ = <em>m</em>→ + <em>MD</em>→ = <span class="vec"><span>4</span><span>3</span></span> + <span class="vec"><span>−5</span><span>2</span></span> = <span class="vec"><span>−1</span><span>5</span></span> ⇒ <em>D</em>(−1, 5).</div></li>
+</ol>
+</details>
+<div class="blk quiz" data-quiz="q-10-2a"><h4>Zelftoets 10.2A</h4><div class="qbody"></div></div>
+</section>
+<section class="topic" data-topic="t-10-2b" id="t-10-2b">
+<header class="topic-head">
+<h3>10.2B Rotaties en meetkundige bewijzen</h3>
+<div class="meta"><span class="lab lab-b">BELANGRIJK</span><span class="syl">Getal &amp; Ruimte blz. 64–66 · Opgaven 22–26 · Oefentoets Opg. 3</span></div>
+<div aria-label="Voortgang 10.2B" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Je kunt algemene meetkundige stellingen (zoals de <strong>stelling van Van Aubel</strong> of eigenschappen van vierkanten op een driehoek) elegant bewijzen door hoekpunten met letters <em>A</em>(<em>a</em>, 0), <em>B</em>(<em>b</em>, <em>c</em>) te schrijven en vectoren over 90° te draaien.</p></div>
+<div class="blk example"><h4>Bewijsstrategie met een kwartslag</h4>
+<p>Neem <em>u</em>→ = <span class="vec"><span>p</span><span>q</span></span>. De vector na 90° linksom is <em>u</em><sub>L</sub>→ = <span class="vec"><span>−q</span><span>p</span></span>.</p>
+<p><strong>Zelfde lengte:</strong> |u<sub>L</sub>→|² = (−q)² + p² = p² + q² = |u→|². Dus de twee lijnstukken hebben gelijke lengte.</p>
+<p><strong>Loodrecht:</strong> u→ · u<sub>L</sub>→ = p(−q) + q·p = 0. Dus de twee lijnstukken staan loodrecht op elkaar.</p>
+<p>Bij een meetkundig bewijs met vierkanten of de stelling van Van Aubel doe je hetzelfde per zijde: bepaal eerst de vector van de zijde, draai die 90° in de juiste richting, en schrijf hoekpunten als som van plaatsvectoren. Als één punt via twee routes kan worden bereikt, stel je de twee vectoruitdrukkingen gelijk en vergelijk je de x- en y-component.</p>
+</div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Bewijzen dat twee lijnstukken even lang zijn én loodrecht op elkaar staan (<em>PQ</em> = <em>QR</em> en <em>PQ</em> ⊥ <em>QR</em>):</strong><br/>
+        Bereken de kentallen van <em>PQ</em>→ en <em>QR</em>→. Laat zien dat <em>QR</em>→ = <em>PQ<sub>R</sub></em>→ (of <em>PQ<sub>L</sub></em>→). Omdat een rotatie over 90° de lengte gelijk houdt en de richting 90° draait, volgt hieruit direct dat <em>PQ</em> = <em>QR</em> én <em>PQ</em> ⊥ <em>QR</em>!</li>
+</ul>
+</div>
+<div class="blk quiz" data-quiz="q-10-2b"><h4>Zelftoets 10.2B</h4><div class="qbody"></div></div>
+</section>
+<section class="parblock">
+<h3>Oefenen bij §10.2 Vectoren en rotaties (blz. 60–66)</h3>
+<div class="blk foton">
+<div class="tablewrap"><table><thead><tr><th>Opgave</th><th>Onderwerp</th><th>Blz.</th><th>Niveau</th></tr></thead><tbody>
+<tr><td>13–16</td><td>90°-rotaties en ontbrekende hoekpunten van vierkanten</td><td>60–62</td><td>basis/standaard</td></tr>
+<tr><td>17–21</td><td>Vierkanten met parameters (<em>a, d</em>) en snijpunten van diagonalen</td><td>62–63</td><td>standaard/uitdagend</td></tr>
+<tr><td>22–26</td><td>Meetkundige bewijzen en de stelling van Van Aubel</td><td>64–65</td><td>uitdagend</td></tr>
+</tbody></table></div>
+</div>
+</section>
+</section>
+<!-- 10.3 VECTOREN EN LIJNEN -->
+<section class="chapter" id="p10-3">
+<h2>10.3 · Vectoren en lijnen (blz. 67–72)</h2>
+<section class="topic" data-topic="t-10-3a" id="t-10-3a">
+<header class="topic-head">
+<h3>10.3 Theorie A: De vectorvoorstelling van een lijn</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 67–69 · Opgaven 27–34 · Oefentoets Opg. 4</span></div>
+<div aria-label="Voortgang 10.3A" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Een rechte lijn <em>l</em> leg je met vectoren vast door één punt op de lijn aan te wijzen vanuit de oorsprong (de <strong>steunvector</strong>) en daarbij veelvouden van een vector langs de lijn (de <strong>richtingsvector</strong>) op te tellen.</p></div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Vectorvoorstelling van lijn <em>l</em>:</strong> <em>l</em>: <span class="vec"><span><em>x</em></span><span><em>y</em></span></span> = <em>s</em>→ + <em>t</em> · <em>r</em>→.<br/>
+        Hierin is <em>s</em>→ = <em>OS</em>→ een <strong>steunvector</strong> (begint in <em>O</em>, eindigt op <em>l</em>), <em>r</em>→ een <strong>richtingsvector</strong> (evenwijdig met <em>l</em>, <em>r</em>→ ≠ 0→) en <em>t</em> de parameter.</li>
+<li><strong>Lijn door twee punten <em>A</em> en <em>B</em>:</strong> <span class="vec"><span><em>x</em></span><span><em>y</em></span></span> = <em>a</em>→ + <em>t</em> · (<em>b</em>→ − <em>a</em>→).</li>
+<li><strong>Lijnstuk <em>AB</em>:</strong> Dezelfde vectorvoorstelling, maar met de beperking <strong>0 ≤ <em>t</em> ≤ 1</strong>.</li>
+<li><strong>Richtingsvector vereenvoudigen:</strong> Elke vector <em>c</em> · <em>r</em>→ (met <em>c</em> ≠ 0) is evenwijdig met <em>r</em>→. Notatie: <span class="vec"><span>−10</span><span>15</span></span> ≙ <span class="vec"><span>2</span><span>−3</span></span>.</li>
+</ul>
+</div>
+<div class="blk fcard"><h4>Formulekaart: Vectorvoorstelling</h4>
+<div class="fmain"><em>l</em>: <span class="vec"><span><em>x</em></span><span><em>y</em></span></span> = <em>s</em>→ + <em>t</em> · <em>r</em>→  |  door <em>A</em> en <em>B</em>: <span class="vec"><span><em>x</em></span><span><em>y</em></span></span> = <em>a</em>→ + <em>t</em> · (<em>b</em>→ − <em>a</em>→)</div>
+<dl class="fdl">
+<dt>Veelgemaakte fout</dt><dd>Een punt op de lijn gebruiken als richtingsvector, of vergeten dat de steunvector altijd in <em>O</em> begint.</dd>
+<dt>Mini-voorbeeld</dt><dd>Lijn door <em>P</em>(3, 4) en <em>Q</em>(5, 6): <em>r</em>→ = <span class="vec"><span>2</span><span>2</span></span> ≙ <span class="vec"><span>1</span><span>1</span></span> ⇒ <span class="vec"><span><em>x</em></span><span><em>y</em></span></span> = <span class="vec"><span>3</span><span>4</span></span> + <em>t</em> · <span class="vec"><span>1</span><span>1</span></span>.</dd>
+</dl>
+</div>
+<div class="blk quiz" data-quiz="q-10-3a"><h4>Zelftoets 10.3A</h4><div class="qbody"></div></div>
+</section>
+<section class="topic" data-topic="t-10-3b" id="t-10-3b">
+<header class="topic-head">
+<h3>10.3B Parametervoorstelling, snijpunten en vergelijking opstellen</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 68–72 · Opgaven 35–43 · Oefentoets Opg. 5</span></div>
+<div aria-label="Voortgang 10.3B" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Als je de bovenste en onderste regel van een vectorvoorstelling uitschrijft, krijg je een <strong>parametervoorstelling</strong>. Daarmee kun je gemakkelijk snijpunten uitrekenen en omzetten naar een gewone lijnvergelijking <em>ax</em> + <em>by</em> = <em>c</em>.</p></div>
+<details class="blk example"><summary><span class="exlab">Extra uitgewerkt voorbeeld</span> Snijpunt van twee parametervoorstellingen <span class="niv">standaard</span></summary>
+<ol class="steps">
+<li><span class="st">Gegeven</span><div>k: x = 1 + 2t en y = 3 − t. Verder l: x = 5 − u en y = 1 + 2u.</div></li>
+<li><span class="st">Parameters</span><div>Gebruik verschillende parameters t en u. Stel 1 + 2t = 5 − u en 3 − t = 1 + 2u.</div></li>
+<li><span class="st">Oplossen</span><div>Dit geeft 2t + u = 4 en t + 2u = 2. Oplossen levert t = 4/3 en u = 1/3.</div></li>
+<li><span class="st">Invullen</span><div>Het snijpunt is S(1 + 2·4/3, 3 − 4/3) = S(11/3, 5/3). Controleer door dezelfde coördinaten ook in l te krijgen.</div></li>
+</ol>
+</details>
+<div class="callout"><strong>Bijzondere gevallen bij omzetten.</strong> Deel niet automatisch door een parametercoëfficiënt. Als r<sub>x</sub> = 0, is de lijn verticaal en geldt x = x<sub>0</sub>. Als r<sub>y</sub> = 0, is de lijn horizontaal en geldt y = y<sub>0</sub>. Bij een lijnvergelijking ax + by = c moet a en b niet allebei 0 zijn.</div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Parametervoorstelling:</strong> <em>l</em>: <span class="vec"><span><em>x</em></span><span><em>y</em></span></span> = <span class="vec"><span><em>x</em><sub>0</sub></span><span><em>y</em><sub>0</sub></span></span> + <em>t</em> · <span class="vec"><span><em>r<sub>x</sub></em></span><span><em>r<sub>y</sub></em></span></span>  ⇔  <em>x</em> = <em>x</em><sub>0</sub> + <em>r<sub>x</sub>t</em> ∧ <em>y</em> = <em>y</em><sub>0</sub> + <em>r<sub>y</sub>t</em>.</li>
+<li><strong>Snijpunt bepalen:</strong>
+<ul>
+<li><em>Parametervoorstelling met vergelijking ax + by = c:</em> vul <em>x</em>(<em>t</em>) en <em>y</em>(<em>t</em>) in bij <em>ax</em> + <em>by</em> = <em>c</em>, los <em>t</em> op en vul <em>t</em> terug in.</li>
+<li><em>Twee parametervoorstellingen:</em> geef ze <strong>verschillende parameters</strong> (bijv. <em>t</em> en <em>u</em>!) en los het stelsel <em>x</em><sub>1</sub>(<em>t</em>) = <em>x</em><sub>2</sub>(<em>u</em>) ∧ <em>y</em><sub>1</sub>(<em>t</em>) = <em>y</em><sub>2</sub>(<em>u</em>) op.</li>
+</ul>
+</li>
+<li><strong>Omzetten parametervoorstelling → vergelijking <em>ax</em> + <em>by</em> = <em>c</em>:</strong> elimineer de parameter <em>t</em> uit het stelsel van <em>x</em> en <em>y</em> (of gebruik een normaalvector, zie 10.4B).</li>
+<li><strong>Omzetten vergelijking <em>ax</em> + <em>by</em> = <em>c</em> → parameter-/vectorvoorstelling:</strong> kies twee gehele punten op de lijn, of stel <em>x</em> = <em>bt</em> + <em>x</em><sub>0</sub> en druk <em>y</em> uit in <em>t</em>.</li>
+</ul>
+</div>
+<details class="blk example"><summary><span class="exlab">Uitgewerkt voorbeeld</span> Van parametervoorstelling naar vergelijking (Oefentoets Opg. 5a) <span class="niv">standaard</span></summary>
+<ol class="steps">
+<li><span class="st">Gegeven</span><div><em>k</em>: <em>x</em> = 4<em>t</em> − 2 ∧ <em>y</em> = −3<em>t</em> + 6.</div></li>
+<li><span class="st">Gevraagd</span><div>Stel een vergelijking op van lijn <em>k</em>.</div></li>
+<li><span class="st">Parameter t elimineren</span><div>Vermenigvuldig de bovenste vergelijking met 3 en de onderste met 4:<br/>3<em>x</em> = 12<em>t</em> − 6  en  4<em>y</em> = −12<em>t</em> + 24.</div></li>
+<li><span class="st">Optellen</span><div>Tel beide vergelijkingen op zodat 12<em>t</em> en −12<em>t</em> wegvallen:<br/>3<em>x</em> + 4<em>y</em> = 18.</div></li>
+</ol>
+</details>
+<div class="blk pit"><h4>Veelgemaakte fouten</h4>
+<ul>
+<li><strong>Dezelfde parameter <em>t</em> gebruiken bij twee verschillende lijnen:</strong> <span>Bij het snijden van twee lijnen <em>k</em> en <em>l</em> moet je de tweede parameter hernoemen (bijv. <em>u</em>), omdat ze het snijpunt op verschillende tijdstippen bereiken.</span></li>
+<li><strong>Bij puntcontrole <em>t</em> maar uit één vergelijking oplossen:</strong> <span>Controleer altijd of dezelfde waarde van <em>t</em> ook voor de <em>y</em>-coördinaat klopt!</span></li>
+</ul>
+</div>
+<div class="blk quiz" data-quiz="q-10-3b"><h4>Zelftoets 10.3B</h4><div class="qbody"></div></div>
+</section>
+<section class="parblock">
+<h3>Oefenen bij §10.3 Vectoren en lijnen (blz. 67–72)</h3>
+<div class="blk foton">
+<div class="tablewrap"><table><thead><tr><th>Opgave</th><th>Onderwerp</th><th>Blz.</th><th>Niveau</th></tr></thead><tbody>
+<tr><td>27–30</td><td>Vectorvoorstelling door twee punten en puntcontrole</td><td>67–69</td><td>basis</td></tr>
+<tr><td>31–34</td><td>Lijnen en lijnstukken tekenen; parallellogram met vectoren</td><td>69–70</td><td>standaard</td></tr>
+<tr><td>35–38</td><td>Snijpunten van lijnen en parameter <em>t</em> elimineren</td><td>70–71</td><td>standaard</td></tr>
+<tr><td>39–43</td><td>Vergelijking omzetten naar parameter-/vectorvoorstelling en parameters</td><td>71</td><td>uitdagend</td></tr>
+</tbody></table></div>
+</div>
+</section>
+</section>
+<!-- 10.4 VECTOREN EN HOEKEN -->
+<section class="chapter" id="p10-4">
+<h2>10.4 · Vectoren en hoeken (blz. 73–81)</h2>
+<section class="topic" data-topic="t-10-4a" id="t-10-4a">
+<header class="topic-head">
+<h3>10.4 Theorie A: De hoek tussen twee vectoren en twee lijnen</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 73–76 · Opgaven 44–53 · Oefentoets Opg. 1b, 2a, 6a, 7b</span></div>
+<div aria-label="Voortgang 10.4A" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Met het <strong>inproduct</strong> (inwendig product) van twee vectoren bereken je razendsnel de hoek tussen twee vectoren én de (scherpe) hoek tussen twee snijdende lijnen.</p></div>
+<div class="callout"><strong>Voorwaarden.</strong> De hoekformule voor vectoren vereist dat beide vectoren niet de nulvector zijn. De hoek tussen vectoren kan stomp zijn. Voor de hoek tussen lijnen neem je de absolute waarde van het inproduct, zodat de kleinste hoek tussen de lijnen wordt gevonden (tussen 0° en 90°). Zet de GR op <strong>DEG</strong> en rond pas aan het einde af.</div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Inproduct:</strong> Het inproduct van <em>a</em>→ = <span class="vec"><span><em>a<sub>x</sub></em></span><span><em>a<sub>y</sub></em></span></span> en <em>b</em>→ = <span class="vec"><span><em>b<sub>x</sub></em></span><span><em>b<sub>y</sub></em></span></span> is het getal:<br/>
+<em>a</em>→ · <em>b</em>→ = <em>a<sub>x</sub>b<sub>x</sub></em> + <em>a<sub>y</sub>b<sub>y</sub></em></li>
+<li><strong>Hoek tussen twee vectoren <em>a</em>→ en <em>b</em>→ (0° ≤ ∠ ≤ 180°):</strong><br/>
+        cos(∠(<em>a</em>→, <em>b</em>→)) = <span class="frac"><span><em>a</em>→ · <em>b</em>→</span><span>|<em>a</em>→| · |<em>b</em>→|</span></span><br/>
+        Let op: bij een negatief inproduct is de hoek tussen de vectoren <strong>stomp</strong> (&gt; 90°).</li>
+<li><strong>Hoek tussen twee snijdende lijnen <em>k</em> en <em>l</em> (0° ≤ ∠ ≤ 90°):</strong><br/>
+        De hoek tussen twee lijnen is <em>nooit stomp</em>. Gebruik de absolute waarde van het inproduct van hun richtingsvectoren <em>r<sub>k</sub></em>→ en <em>r<sub>l</sub></em>→:<br/>
+        cos(∠(<em>k</em>, <em>l</em>)) = <span class="frac"><span>|<em>r<sub>k</sub></em>→ · <em>r<sub>l</sub></em>→|</span><span>|<em>r<sub>k</sub></em>→| · |<em>r<sub>l</sub></em>→|</span></span></li>
+</ul>
+</div>
+<div class="blk fcard"><h4>Formulekaart: Inproduct en hoeken</h4>
+<div class="fmain"><em>a</em>→ · <em>b</em>→ = <em>a<sub>x</sub>b<sub>x</sub></em> + <em>a<sub>y</sub>b<sub>y</sub></em>  |  cos(∠(<em>a</em>→, <em>b</em>→)) = <span class="frac"><span><em>a</em>→ · <em>b</em>→</span><span>|<em>a</em>→| · |<em>b</em>→|</span></span>  |  cos(∠(<em>k</em>, <em>l</em>)) = <span class="frac"><span>|<em>r<sub>k</sub></em>→ · <em>r<sub>l</sub></em>→|</span><span>|<em>r<sub>k</sub></em>→| · |<em>r<sub>l</sub></em>→|</span></span></div>
+<dl class="fdl">
+<dt>Verschil vector vs. lijn</dt><dd>Bij <strong>vectoren</strong> géén absoluutstrepen (hoek kan stomp zijn, zoals ∠<em>ABC</em> in een driehoek); bij <strong>lijnen</strong> wél absoluutstrepen (hoek is altijd ≤ 90°).</dd>
+<dt>Rekenmachine</dt><dd>Zorg dat je GR op <strong>DEGREE</strong> staat en rond hoeken af op 1 decimaal.</dd>
+</dl>
+</div>
+<details class="blk example"><summary><span class="exlab">Uitgewerkt voorbeeld</span> Hoek in driehoek <em>ABC</em> (Oefentoets Opg. 7b) <span class="niv">standaard</span></summary>
+<ol class="steps">
+<li><span class="st">Gegeven</span><div>Driehoek <em>ABC</em> met <em>A</em>(−2, 7), <em>B</em>(1, 3) en <em>C</em>(4, 4).</div></li>
+<li><span class="st">Gevraagd</span><div>Bereken ∠<em>ABC</em> in één decimaal nauwkeurig.</div></li>
+<li><span class="st">Vectoren vanuit hoekpunt B</span><div>Teken de pijlen vanuit het hoekpunt <em>B</em>:<br/><em>BA</em>→ = <em>a</em>→ − <em>b</em>→ = <span class="vec"><span>−2</span><span>7</span></span> − <span class="vec"><span>1</span><span>3</span></span> = <span class="vec"><span>−3</span><span>4</span></span>  en  <em>BC</em>→ = <em>c</em>→ − <em>b</em>→ = <span class="vec"><span>4</span><span>4</span></span> − <span class="vec"><span>1</span><span>3</span></span> = <span class="vec"><span>3</span><span>1</span></span>.</div></li>
+<li><span class="st">Inproduct en lengtes</span><div><em>BA</em>→ · <em>BC</em>→ = −3 · 3 + 4 · 1 = −5.<br/>|<em>BA</em>→| = √((−3)² + 4²) = √25 = 5  en  |<em>BC</em>→| = √(3² + 1²) = √10.</div></li>
+<li><span class="st">Hoek berekenen</span><div>cos(∠<em>ABC</em>) = <span class="frac"><span>−5</span><span>5 · √10</span></span> = −<span class="frac"><span>1</span><span>√10</span></span> ⇒ ∠<em>ABC</em> ≈ 108,4° (stompe hoek!).</div></li>
+</ol>
+</details>
+<div class="blk quiz" data-quiz="q-10-4a"><h4>Zelftoets 10.4A</h4><div class="qbody"></div></div>
+</section>
+<section class="topic" data-topic="t-10-4b" id="t-10-4b">
+<header class="topic-head">
+<h3>10.4 Theorie B: Een normaalvector van een lijn</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 77–81 · Opgaven 54–63 · Oefentoets Opg. 5b, 6b, 7a</span></div>
+<div aria-label="Voortgang 10.4B" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Twee vectoren staan loodrecht op elkaar precies wanneer hun inproduct <strong>0</strong> is. Een vector die loodrecht op een lijn <em>l</em> staat, heet een <strong>normaalvector</strong>. Daarmee zet je razendsnel een vectorvoorstelling om in een vergelijking <em>ax</em> + <em>by</em> = <em>c</em> en omgekeerd.</p></div>
+<div class="callout"><strong>Elke niet-nul veelvoud werkt ook.</strong> Als n→ = (a,b) een normaalvector is, dan is elk niet-nul veelvoud k·n→ ook een normaalvector. Hetzelfde geldt voor richtingsvectoren. Kies meestal de kleinste gehele kentallen, maar vermenigvuldig nooit met 0.</div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Loodrechte stand:</strong> <em>a</em>→ ⊥ <em>b</em>→  ⇔  <em>a</em>→ · <em>b</em>→ = 0.</li>
+<li><strong>Normaalvector van een lijn:</strong> Een vector <em>n<sub>l</sub></em>→ die loodrecht op lijn <em>l</em> staat, heet een normaalvector van <em>l</em>.<br/>
+        De vector <em>n<sub>l</sub></em>→ = <span class="vec"><span><em>a</em></span><span><em>b</em></span></span> is een normaalvector van de lijn <em>l</em>: <em>ax</em> + <em>by</em> = <em>c</em>.</li>
+<li><strong>Verband richtingsvector en normaalvector:</strong><br/>
+<em>r<sub>l</sub></em>→ = <span class="vec"><span><em>p</em></span><span><em>q</em></span></span>  ⇔  <em>n<sub>l</sub></em>→ = <span class="vec"><span><em>q</em></span><span>−<em>p</em></span></span> (of <span class="vec"><span>−<em>q</em></span><span><em>p</em></span></span>).</li>
+<li><strong>Snelle omzettruc:</strong>
+<ul>
+<li><em>Vectorvoorstelling → vergelijking:</em> lees <em>r<sub>l</sub></em>→ = <span class="vec"><span><em>p</em></span><span><em>q</em></span></span> af ⇒ <em>n<sub>l</sub></em>→ = <span class="vec"><span><em>q</em></span><span>−<em>p</em></span></span> ⇒ <em>qx</em> − <em>py</em> = <em>c</em>. Vul de steunvector (het punt op <em>l</em>) in om <em>c</em> te vinden.</li>
+<li><em>Vergelijking ax + by = c → vectorvoorstelling:</em> lees <em>n<sub>l</sub></em>→ = <span class="vec"><span><em>a</em></span><span><em>b</em></span></span> af ⇒ <em>r<sub>l</sub></em>→ = <span class="vec"><span><em>b</em></span><span>−<em>a</em></span></span>. Zoek één punt op <em>l</em> als steunvector.</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="blk lab" id="line-lab">
+<h4>Interactief: Lijnen- &amp; Normaalvectorlab (10.3 &amp; 10.4)</h4>
+<p class="lab-intro">Kies een steunpunt <em>S</em>(<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>) en richtingsvector <em>r</em>→ = <span class="vec"><span><em>r<sub>x</sub></em></span><span><em>r<sub>y</sub></em></span></span>. Zie direct de vectorvoorstelling, parametervoorstelling, lijnvergelijking <em>ax</em> + <em>by</em> = <em>c</em> en de normaalvector <em>n</em>→.</p>
+<div class="lab-ui"></div>
+</div>
+<div class="blk fcard"><h4>Formulekaart: Normaalvector &amp; Loodrecht</h4>
+<div class="fmain"><em>a</em>→ ⊥ <em>b</em>→ ⇔ <em>a</em>→ · <em>b</em>→ = 0  |  <em>l</em>: <em>ax</em> + <em>by</em> = <em>c</em> ⇒ <em>n<sub>l</sub></em>→ = <span class="vec"><span><em>a</em></span><span><em>b</em></span></span>  en  <em>r<sub>l</sub></em>→ = <span class="vec"><span><em>b</em></span><span>−<em>a</em></span></span></div>
+<dl class="fdl">
+<dt>Gebruik je bij</dt><dd>loodlijnen/hoogtelijnen opstellen, loodrechte snijding controleren, en snel wisselen tussen vergelijking en vectorvoorstelling</dd>
+<dt>Mini-voorbeeld</dt><dd><em>l</em>: 4<em>x</em> − 3<em>y</em> = 10 ⇒ <em>n<sub>l</sub></em>→ = <span class="vec"><span>4</span><span>−3</span></span> ⇒ <em>r<sub>l</sub></em>→ = <span class="vec"><span>3</span><span>4</span></span>. Punt (1, −2) ligt op <em>l</em> ⇒ <span class="vec"><span><em>x</em></span><span><em>y</em></span></span> = <span class="vec"><span>1</span><span>−2</span></span> + <em>t</em><span class="vec"><span>3</span><span>4</span></span>.</dd>
+</dl>
+</div>
+<div class="blk quiz" data-quiz="q-10-4b"><h4>Zelftoets 10.4B</h4><div class="qbody"></div></div>
+</section>
+<section class="parblock">
+<h3>Oefenen bij §10.4 Vectoren en hoeken (blz. 73–81)</h3>
+<div class="blk foton">
+<div class="tablewrap"><table><thead><tr><th>Opgave</th><th>Onderwerp</th><th>Blz.</th><th>Niveau</th></tr></thead><tbody>
+<tr><td>44–48</td><td>Inproduct berekenen en hoek tussen twee vectoren of lijnen</td><td>73–75</td><td>basis/standaard</td></tr>
+<tr><td>49–53</td><td>Hoeken in veelhoeken, snijdende lijnen met parameters en <em>a</em>→ · <em>b</em>→ = 0</td><td>76</td><td>standaard/uitdagend</td></tr>
+<tr><td>54–58</td><td>Normaalvector aflezen en wisselen tussen vergelijking en vectorvoorstelling</td><td>77–79</td><td>standaard</td></tr>
+<tr><td>59–63</td><td>Hoogtelijnen, loodrechte stand en meetkundige figuren met lijnen</td><td>79–80</td><td>uitdagend</td></tr>
+</tbody></table></div>
+</div>
+</section>
+</section>
+<!-- 10.5 VECTOREN BIJ SNELHEID EN VERSNELLING -->
+<section class="chapter" id="p10-5">
+<h2>10.5 · Vectoren bij snelheid en versnelling (blz. 82–90)</h2>
+<section class="topic" data-topic="t-10-5a" id="t-10-5a">
+<header class="topic-head">
+<h3>10.5 Theorie A: Snelheid bij bewegingen (plaatsvector &amp; snelheidsvector)</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 82–85 · Opgaven 64–67 · Oefentoets Opg. 8</span></div>
+<div aria-label="Voortgang 10.5A" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Als een punt <em>P</em> beweegt volgens <strong>bewegingsvergelijkingen</strong> (<em>x</em>(<em>t</em>), <em>y</em>(<em>t</em>)), doorloopt het een <strong>parameterkromme</strong>. Door te differentiëren naar <em>t</em> krijg je de <strong>snelheidsvector</strong> <em>v</em>→(<em>t</em>) (de raakvector aan de baan) en de <strong>baansnelheid</strong> <em>v</em>(<em>t</em>).</p></div>
+<div class="callout"><strong>Wat als beide afgeleiden nul zijn?</strong> Als x′(t<sub>0</sub>) = 0 én y′(t<sub>0</sub>) = 0, is de snelheidsvector de nulvector. Je kunt de raaklijn dan niet direct uit v→(t<sub>0</sub>) aflezen. Onderzoek de limiet van de raakrichting of gebruik hogere afgeleiden/een algebraïsche beschrijving van de baan. Concludeer niet automatisch dat er een keerpunt is.</div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Plaatsvector en snelheidsvector:</strong> Bij de plaatsvector <em>r</em>→(<em>t</em>) = <span class="vec"><span><em>x</em>(<em>t</em>)</span><span><em>y</em>(<em>t</em>)</span></span> van punt <em>P</em> hoort de <strong>snelheidsvector</strong>:<br/>
+<em>v</em>→(<em>t</em>) = <em>r</em>→′(<em>t</em>) = <span class="vec"><span><em>x</em>′(<em>t</em>)</span><span><em>y</em>′(<em>t</em>)</span></span><br/>
+        De vector <em>v</em>→(<em>t</em>) is een richtingsvector van de raaklijn aan de baan op tijdstip <em>t</em>.</li>
+<li><strong>Baansnelheid:</strong> De baansnelheid <em>v</em>(<em>t</em>) is de lengte van de snelheidsvector:<br/>
+<em>v</em>(<em>t</em>) = |<em>v</em>→(<em>t</em>)| = √((<em>x</em>′(<em>t</em>))² + (<em>y</em>′(<em>t</em>))²)</li>
+<li><strong>Bijzondere punten en richtingen:</strong>
+<ul>
+<li><em>Horizontale raaklijn</em> (evenwijdig met <em>x</em>-as): los op <strong><em>y</em>′(<em>t</em>) = 0 ∧ <em>x</em>′(<em>t</em>) ≠ 0</strong>.</li>
+<li><em>Verticale raaklijn</em> (evenwijdig met <em>y</em>-as): los op <strong><em>x</em>′(<em>t</em>) = 0 ∧ <em>y</em>′(<em>t</em>) ≠ 0</strong>.</li>
+<li><em>Bewegingsrichting:</em> naar rechts als <em>x</em>′(<em>t</em>) &gt; 0, naar links als <em>x</em>′(<em>t</em>) &lt; 0; omhoog als <em>y</em>′(<em>t</em>) &gt; 0, omlaag als <em>y</em>′(<em>t</em>) &lt; 0.</li>
+<li><em>Snijhoek van de baan:</em> bereken de hoek tussen <em>v</em>→(<em>t</em><sub>0</sub>) en de richtingsvector van de snijdende lijn (of tussen <em>v</em>→(<em>t</em><sub>1</sub>) en <em>v</em>→(<em>t</em><sub>2</sub>) bij zelfdoorsnijding).</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="blk fcard"><h4>Formulekaart: Snelheid bij bewegingen</h4>
+<div class="fmain"><em>r</em>→(<em>t</em>) = <span class="vec"><span><em>x</em>(<em>t</em>)</span><span><em>y</em>(<em>t</em>)</span></span>  ⇒  <em>v</em>→(<em>t</em>) = <span class="vec"><span><em>x</em>′(<em>t</em>)</span><span><em>y</em>′(<em>t</em>)</span></span>  |  <em>v</em>(<em>t</em>) = √((<em>x</em>′(<em>t</em>))² + (<em>y</em>′(<em>t</em>))²)</div>
+<dl class="fdl">
+<dt>Horizontale raaklijn</dt><dd><em>y</em>′(<em>t</em>) = 0 ∧ <em>x</em>′(<em>t</em>) ≠ 0</dd>
+<dt>Verticale raaklijn</dt><dd><em>x</em>′(<em>t</em>) = 0 ∧ <em>y</em>′(<em>t</em>) ≠ 0</dd>
+<dt>Veelgemaakte fout</dt><dd>Vergeten te controleren dat de andere afgeleide ongelijk aan 0 is (als beide 0 zijn, is er een keerpunt/stilstand).</dd>
+</dl>
+</div>
+<div class="blk quiz" data-quiz="q-10-5a"><h4>Zelftoets 10.5A</h4><div class="qbody"></div></div>
+</section>
+<section class="topic" data-topic="t-10-5b" id="t-10-5b">
+<header class="topic-head">
+<h3>10.5 Theorie B: Versnelling bij bewegingen (versnellingsvector &amp; baanversnelling)</h3>
+<div class="meta"><span class="lab lab-e">ESSENTIEEL</span><span class="syl">Getal &amp; Ruimte blz. 86–90 · Opgaven 68–74</span></div>
+<div aria-label="Voortgang 10.5B" class="prog" role="group">
+<button data-state="0" type="button">Nog niet begonnen</button>
+<button data-state="1" type="button">Bezig</button>
+<button data-state="2" type="button">Beheerst</button>
+</div>
+</header>
+<div class="blk intro"><h4>In het kort</h4><p>Als je de snelheidsvector nogmaals differentieert, vind je de <strong>versnellingsvector</strong> <em>a</em>→(<em>t</em>). De <strong>baanversnelling</strong> <em>a</em>(<em>t</em>) is de afgeleide van de baansnelheid <em>v</em>(<em>t</em>) en geeft aan of het punt sneller of langzamer gaat langs zijn baan.</p></div>
+<div class="callout"><strong>Verschil om te onthouden.</strong> |a→(t)| is de grootte van de versnellingsvector en is nooit negatief. a(t) = v′(t) is de baanversnelling: die kan positief, negatief of nul zijn. Positief betekent sneller, negatief betekent langzamer langs de baan (zolang v(t) &gt; 0).</div>
+<div class="callout"><strong>Wanneer is de snelheid minimaal of maximaal?</strong> Als v(t<sub>0</sub>) &gt; 0, t<sub>0</sub> een inwendig tijdstip is en v differentieerbaar is, dan geldt bij een lokaal minimum of maximum v′(t<sub>0</sub>) = 0. Dus v→(t<sub>0</sub>) · a→(t<sub>0</sub>) = 0: de snelheidsvector en versnellingsvector staan loodrecht. Dit is alleen een <em>kandidaat</em> voor een extremum. Controleer het teken van v′ voor en na t<sub>0</sub> of vergelijk de snelheden op alle kandidaten en eventuele intervalgrenzen. Een nulpunt van v′ kan ook een stationair buigpunt zijn.</div>
+<div class="blk theory"><h4>Theorie</h4>
+<ul>
+<li><strong>Versnellingsvector:</strong> <em>a</em>→(<em>t</em>) = <em>v</em>→′(<em>t</em>) = <span class="vec"><span><em>x</em>″(<em>t</em>)</span><span><em>y</em>″(<em>t</em>)</span></span>.</li>
+<li><strong>Baanversnelling:</strong> De baanversnelling <em>a</em>(<em>t</em>) is de afgeleide van de baansnelheid <em>v</em>(<em>t</em>):<br/>
+<em>a</em>(<em>t</em>) = <em>v</em>′(<em>t</em>)</li>
+<li><strong>Handige alternatieve formule (via het inproduct):</strong><br/>
+<em>a</em>(<em>t</em>) = <span class="frac"><span><em>v</em>→(<em>t</em>) · <em>a</em>→(<em>t</em>)</span><span><em>v</em>(<em>t</em>)</span></span><br/>
+        Deze formule geldt alleen als <em>v</em>(<em>t</em>) &gt; 0. Als <em>v</em>(<em>t</em>) = 0, mag je niet door <em>v</em>(<em>t</em>) delen; onderzoek dan rechtstreeks of <em>v</em>′(<em>t</em>) bestaat.<br/>
+        Als <em>v</em>(<em>t</em>) &gt; 0, geldt: bij <em>v</em>→(<em>t</em>) · <em>a</em>→(<em>t</em>) &gt; 0 is <em>a</em>(<em>t</em>) &gt; 0 (snelheid neemt toe).<br/>
+        bij <em>v</em>→(<em>t</em>) · <em>a</em>→(<em>t</em>) &lt; 0 is <em>a</em>(<em>t</em>) &lt; 0 (snelheid neemt af).<br/>
+        en bij <em>v</em>→(<em>t</em>) ⊥ <em>a</em>→(<em>t</em>) is <em>a</em>(<em>t</em>) = 0 (stationair tijdstip; controleer of er echt een minimum of maximum is).</li>
+</ul>
+</div>
+<div class="blk lab" id="motion-lab">
+<h4>Interactief: Parameterkromme-, Snelheids- &amp; Versnellingslab (10.5)</h4>
+<p class="lab-intro">Gebaseerd op Oefentoets Opgave 8: <em>x</em>(<em>t</em>) = <em>t</em>² − 2<em>t</em> en <em>y</em>(<em>t</em>) = <em>t</em>³ − 3<em>t</em>² + 6. Verschuif de tijd <em>t</em> en zie <em>P</em>(<em>t</em>), <em>v</em>→(<em>t</em>) (blauw), <em>a</em>→(<em>t</em>) (rood), de zelfdoorsnijding <em>S</em>(2, 4) (bij <em>t</em> = 1 ± √3) en de horizontale/verticale raaklijnen.</p>
+<div class="lab-ui"></div>
+</div>
+<div class="blk fcard"><h4>Formulekaart: Versnellingsvector &amp; Baanversnelling</h4>
+<div class="fmain"><em>a</em>→(<em>t</em>) = <span class="vec"><span><em>x</em>″(<em>t</em>)</span><span><em>y</em>″(<em>t</em>)</span></span>  |  <em>a</em>(<em>t</em>) = <em>v</em>′(<em>t</em>) = <span class="frac"><span><em>v</em>→(<em>t</em>) · <em>a</em>→(<em>t</em>)</span><span><em>v</em>(<em>t</em>)</span></span></div>
+<dl class="fdl">
+<dt>Let op het verschil!</dt><dd>|<em>a</em>→(<em>t</em>)| is de lengte van de versnellingsvector; <em>a</em>(<em>t</em>) = <em>v</em>′(<em>t</em>) is de <strong>baanversnelling</strong> (kan negatief zijn!).</dd>
+<dt>Mini-voorbeeld</dt><dd><em>x</em>(<em>t</em>) = <em>t</em>² − 1, <em>y</em>(<em>t</em>) = ½<em>t</em>² − 2<em>t</em> ⇒ <em>v</em>→(<em>t</em>) = <span class="vec"><span>2<em>t</em></span><span><em>t</em> − 2</span></span>, <em>a</em>→(<em>t</em>) = <span class="vec"><span>2</span><span>1</span></span>. Op <em>t</em> = 1: <em>v</em>→(1) = <span class="vec"><span>2</span><span>−1</span></span>, <em>v</em>(1) = √5, <em>a</em>(1) = <span class="frac"><span>2·2 + (−1)·1</span><span>√5</span></span> = <span class="frac"><span>3</span><span>√5</span></span> = ⅗√5.</dd>
+</dl>
+</div>
+<div class="blk pit"><h4>Veelgemaakte fouten</h4>
+<ul>
+<li><strong>|<em>a</em>→(<em>t</em>)| uitrekenen als naar de baanversnelling <em>a</em>(<em>t</em>) wordt gevraagd:</strong> <span>De baanversnelling is <em>v</em>′(<em>t</em>) = (<em>v</em>→ · <em>a</em>→) / <em>v</em>(<em>t</em>), níét √((<em>x</em>″)² + (<em>y</em>″)²)!</span></li>
+<li><strong>Bij <em>v</em>(<em>t</em>) = √((<em>x</em>′)² + (<em>y</em>′)²) de wortel weglaten:</strong> <span>Zonder wortel vind je wel dezelfde <em>t</em> voor het minimum op de GR, maar is de berekende minimale baansnelheid gekwadrateerd.</span></li>
+</ul>
+</div>
+<div class="blk quiz" data-quiz="q-10-5b"><h4>Zelftoets 10.5B</h4><div class="qbody"></div></div>
+</section>
+<section class="parblock">
+<h3>Oefenen bij §10.5, Eindopdracht &amp; Diagnostische toets (blz. 82–93)</h3>
+<div class="blk foton">
+<div class="tablewrap"><table><thead><tr><th>Opgave</th><th>Onderwerp</th><th>Blz.</th><th>Niveau</th></tr></thead><tbody>
+<tr><td>64–67</td><td>Bewegingsvergelijkingen, snelheidsvector, horizontale/verticale raaklijn, zelfdoorsnijding</td><td>82–85</td><td>basis/standaard</td></tr>
+<tr><td>68–70</td><td>Versnellingsvector, baanversnelling <em>a</em>(<em>t</em>) = <em>v</em>′(<em>t</em>) en inproductvorm (alleen bij <em>v</em>(<em>t</em>) &gt; 0)</td><td>86–87</td><td>standaard</td></tr>
+<tr><td>71–74</td><td>Minimale baansnelheid, speerwerpen-model, zelfdoorsnijding &amp; snijhoek</td><td>88–89</td><td>uitdagend</td></tr>
+<tr><td>Eindopdracht</td><td>Een sangaku met vier vierkanten (bewijs met vectoren)</td><td>91</td><td>uitdagend</td></tr>
+<tr><td>D-toets 1–14</td><td>Diagnostische toets Hoofdstuk 10 (alle paragrafen 10.1 t/m 10.5)</td><td>92–93</td><td>toetsniveau</td></tr>
+</tbody></table></div>
+</div>
+<div class="blk prac"><h4>Eindopdracht uit het boek · Sangaku met vier vierkanten (blz. 91)</h4>
+<p>Deze opdracht vraagt om een vectorbewijs in een figuur met vier vierkanten. In de opgave worden de punten A(a, 0), B(0, 0), C(c, 0) en G(p, q) gebruikt; het te bewijzen resultaat is G(c/3, −a/3).</p>
+<p><strong>Aanpak:</strong> schrijf een plaatsvector van hetzelfde hoekpunt op twee verschillende manieren, gebruik bij de zijden van de vierkanten de 90°-rotatieformules uit §10.2 en stel de twee uitdrukkingen gelijk. Vergelijk daarna de x- en y-component. Controleer bij elke rotatie aan de figuur of linksom of rechtsom nodig is.</p>
+<p class="lab-intro">Dit is een bewijsopdracht uit het boek, geen extra officiële toetsnorm. Houd de figuur op blz. 91 erbij: de ligging van de vierkanten bepaalt welke rotatierichting je moet nemen.</p>
+</div>
+</section>
+</section>
+<!-- BESLISSCHEMA'S -->
+<section class="chapter" id="schemas">
+<h2>Beslisschema’s: Welke aanpak kies ik?</h2>
+<div class="topic">
+<p>Klik op het type vraag dat je op de toets tegenkomt voor het exacte stappenplan:</p>
+<div class="chipset" id="schema-chips">
+<button aria-pressed="true" class="chip" data-sc="0" type="button">1. Ontbrekend hoekpunt vierkant</button>
+<button aria-pressed="false" class="chip" data-sc="1" type="button">2. Lijn omzetten (vector ↔ vergelijking)</button>
+<button aria-pressed="false" class="chip" data-sc="2" type="button">3. Hoek tussen vectoren of lijnen</button>
+<button aria-pressed="false" class="chip" data-sc="3" type="button">4. Raaklijn &amp; zelfdoorsnijding kromme</button>
+<button aria-pressed="false" class="chip" data-sc="4" type="button">5. Baansnelheid &amp; baanversnelling</button>
+</div>
+<div aria-live="polite" class="info" id="schema-out" role="region"></div>
+</div>
+</section>
+<!-- FORMULEKAART MET OEFENSTAND -->
+<section class="chapter" id="formules">
+<h2>Formulekaart Hoofdstuk 10 (met oefenstand)</h2>
+<div class="topic">
+<p>
+<button aria-pressed="false" class="btn" id="fk-mode" type="button">Oefenstand: UIT</button>
+<span class="lab-intro" style="margin-left:.5rem">Zet de oefenstand AAN om de formules te verbergen en jezelf te overhoren. Klik op een kaart om hem te onthullen.</span>
+</p>
+<div class="fkgrid" id="fkgrid"></div>
+</div>
+</section>
+<!-- CENTRALE ZELFTOETS -->
+<section class="chapter" id="zelftoets">
+<h2>Centrale zelftoets (alle onderwerpen)</h2>
+<div class="topic" id="cq">
+<p>Oefen alle meerkeuze- en rekenvragen uit Hoofdstuk 10 door elkaar.</p>
+<div class="ctrl">
+<label><span>Filter op onderdeel</span>
+<select id="cq-filter">
+<option value="all">Alle vragen</option>
+<option value="vk">Voorkennis (Afstanden &amp; middens)</option>
+<option value="10.1">10.1 Vectoren</option>
+<option value="10.2">10.2 Rotaties</option>
+<option value="10.3">10.3 Lijnen</option>
+<option value="10.4">10.4 Hoeken &amp; normaalvectoren</option>
+<option value="10.5">10.5 Snelheid &amp; versnelling</option>
+<option value="open">Nog niet beantwoord</option>
+<option value="fout">Eerder fout beantwoord</option>
+</select>
+</label>
+<button class="btn" id="cq-reset" type="button">Zelftoetsantwoorden wissen…</button>
+</div>
+<p aria-live="polite" class="info" id="cq-score"></p>
+<div aria-live="off" id="cq-list"></div>
+</div>
+</section>
+<!-- OEFENTOETS & SCOREVOORSTEL -->
+<section class="chapter" id="oefentoets">
+<h2>Oefentoets bij Hoofdstuk 10 · 70 punten</h2>
+<div class="topic">
+<p>Deze oefenset bevat 8 opgaven, 17 deelvragen en 70 punten. De vragen en uitwerkingen staan in deze studiegids als oefenmateriaal. Er is geen apart officieel antwoordmodel of PTA meegeleverd waarmee de opgaven, puntentoekenning of cijfernorm kunnen worden gevalideerd. Maak de vragen eerst op papier en open daarna de uitwerking om je redenering te controleren.</p>
+<div class="callout"><strong>Score-indicatie.</strong> De puntenteller gebruikt een eenvoudige lineaire indicatie van 1 + 9 × (behaalde punten / 70). Dit is alleen een rekenhulp en niet een officiële omzetting naar een schoolcijfer. Je docent of PTA kan een andere normering gebruiken.</div>
+<div class="tablewrap">
+<table data-exam="H10">
+<thead><tr><th>Opgave</th><th>Onderwerp</th><th>Max. punten</th><th>Behaald</th></tr></thead>
+<tbody>
+<tr><td>Opgave 1 (a–b)</td><td>90°-rotatie en definitie inproduct (K)</td><td>2</td><td><input aria-label="Punten Opgave 1" data-max="2" data-score="0" inputmode="decimal" style="width:4.5rem" type="text"/></td></tr>
+<tr><td>Opgave 2 (a–b)</td><td>Hoek tussen vectoren en ontbinden langs twee lijnen (T)</td><td>9</td><td><input aria-label="Punten Opgave 2" data-max="9" data-score="1" inputmode="decimal" style="width:4.5rem" type="text"/></td></tr>
+<tr><td>Opgave 3 (a–b)</td><td>Vierkanten op rechthoekige driehoek &amp; bewijs (T/I)</td><td>11</td><td><input aria-label="Punten Opgave 3" data-max="11" data-score="2" inputmode="decimal" style="width:4.5rem" type="text"/></td></tr>
+<tr><td>Opgave 4 (a–b)</td><td>Vectorvoorstelling lijn en lijnstuk in parallellogram (T)</td><td>6</td><td><input aria-label="Punten Opgave 4" data-max="6" data-score="3" inputmode="decimal" style="width:4.5rem" type="text"/></td></tr>
+<tr><td>Opgave 5 (a–b)</td><td>Parametervoorstelling omzetten &amp; loodlijn door snijpunt (T)</td><td>6</td><td><input aria-label="Punten Opgave 5" data-max="6" data-score="4" inputmode="decimal" style="width:4.5rem" type="text"/></td></tr>
+<tr><td>Opgave 6 (a–b)</td><td>Hoek tussen twee lijnen &amp; loodrecht snijden op <em>y</em> = <em>x</em> (T/I)</td><td>10</td><td><input aria-label="Punten Opgave 6" data-max="10" data-score="5" inputmode="decimal" style="width:4.5rem" type="text"/></td></tr>
+<tr><td>Opgave 7 (a–b)</td><td>Hoogtelijn <em>k</em> in driehoek <em>ABC</em> &amp; stompe hoek ∠<em>ABC</em> (T)</td><td>11</td><td><input aria-label="Punten Opgave 7" data-max="11" data-score="6" inputmode="decimal" style="width:4.5rem" type="text"/></td></tr>
+<tr><td>Opgave 8 (a–c)</td><td>Parameterkromme: raaklijnen, zelfdoorsnijding &amp; min. snelheid (T/I)</td><td>15</td><td><input aria-label="Punten Opgave 8" data-max="15" data-score="7" inputmode="decimal" style="width:4.5rem" type="text"/></td></tr>
+</tbody>
+<tfoot><tr><th colspan="4" id="exam-tot"></th></tr></tfoot>
+</table>
+</div>
+<div aria-live="off" id="exam-questions"></div>
+</div>
+</section>
+<!-- BEGRIPPENLIJST -->
+<section class="chapter" id="begrippen">
+<h2>Begrippenlijst Hoofdstuk 10</h2>
+<div class="topic">
+<div class="tablewrap">
+<table>
+<thead><tr><th>Begrip</th><th>Betekenis</th><th>§</th></tr></thead>
+<tbody>
+<tr><td><strong>baanversnelling</strong></td><td><em>a</em>(<em>t</em>) = <em>v</em>′(<em>t</em>) = (<em>v</em>→(<em>t</em>) · <em>a</em>→(<em>t</em>)) / <em>v</em>(<em>t</em>); afgeleide van de baansnelheid</td><td>10.5B</td></tr>
+<tr><td><strong>baansnelheid</strong></td><td><em>v</em>(<em>t</em>) = |<em>v</em>→(<em>t</em>)| = √((<em>x</em>′(<em>t</em>))² + (<em>y</em>′(<em>t</em>))²); grootte van de snelheid</td><td>10.5A</td></tr>
+<tr><td><strong>bewegingsvergelijkingen</strong></td><td>stelsel <em>x</em>(<em>t</em>) = <em>f</em>(<em>t</em>) ∧ <em>y</em>(<em>t</em>) = <em>g</em>(<em>t</em>) dat een baan beschrijft</td><td>10.5A</td></tr>
+<tr><td><strong>componenten</strong></td><td>vectoren <em>a</em>→ en <em>b</em>→ op twee lijnen waarvoor geldt <em>a</em>→ + <em>b</em>→ = <em>v</em>→</td><td>10.1B</td></tr>
+<tr><td><strong>gelijke vectoren</strong></td><td>vectoren met dezelfde richting en dezelfde lengte</td><td>10.1A</td></tr>
+<tr><td><strong>inproduct</strong></td><td><em>a</em>→ · <em>b</em>→ = <em>a<sub>x</sub>b<sub>x</sub></em> + <em>a<sub>y</sub>b<sub>y</sub></em>; gelijk aan 0 als <em>a</em>→ ⊥ <em>b</em>→</td><td>10.4A</td></tr>
+<tr><td><strong>kentallen</strong></td><td>de twee getallen boven elkaar in <span class="vec"><span><em>p</em></span><span><em>q</em></span></span></td><td>10.1A</td></tr>
+<tr><td><strong>normaalvector</strong></td><td>vector <em>n<sub>l</sub></em>→ die loodrecht op lijn <em>l</em> staat; bij <em>ax</em> + <em>by</em> = <em>c</em> is <em>n<sub>l</sub></em>→ = <span class="vec"><span><em>a</em></span><span><em>b</em></span></span></td><td>10.4B</td></tr>
+<tr><td><strong>nulvector</strong></td><td>vector 0→ = <span class="vec"><span>0</span><span>0</span></span> met lengte 0</td><td>10.4A</td></tr>
+<tr><td><strong>parameterkromme</strong></td><td>kromme beschreven door een parametervoorstelling (<em>x</em>(<em>t</em>), <em>y</em>(<em>t</em>))</td><td>10.5A</td></tr>
+<tr><td><strong>plaatsvector</strong></td><td>vector <em>r</em>→(<em>t</em>) = <em>OP</em>→ = <span class="vec"><span><em>x</em>(<em>t</em>)</span><span><em>y</em>(<em>t</em>)</span></span> vanuit <em>O</em> naar punt <em>P</em></td><td>10.5A</td></tr>
+<tr><td><strong>richtingsvector</strong></td><td>vector <em>r</em>→ ≠ 0→ die evenwijdig is met een lijn</td><td>10.3A</td></tr>
+<tr><td><strong>snelheidsvector</strong></td><td><em>v</em>→(<em>t</em>) = <em>r</em>→′(<em>t</em>) = <span class="vec"><span><em>x</em>′(<em>t</em>)</span><span><em>y</em>′(<em>t</em>)</span></span>; raakvector aan de baan</td><td>10.5A</td></tr>
+<tr><td><strong>steunvector</strong></td><td>vector <em>s</em>→ vanuit de oorsprong <em>O</em> naar een punt op een lijn</td><td>10.3A</td></tr>
+<tr><td><strong>tegengestelde vectoren</strong></td><td>vectoren <span class="vec"><span><em>p</em></span><span><em>q</em></span></span> en <span class="vec"><span>−<em>p</em></span><span>−<em>q</em></span></span> (gelijke lengte, tegengestelde richting)</td><td>10.1A</td></tr>
+<tr><td><strong>vectorvoorstelling</strong></td><td><em>l</em>: <span class="vec"><span><em>x</em></span><span><em>y</em></span></span> = <em>s</em>→ + <em>t</em> · <em>r</em>→</td><td>10.3A</td></tr>
+<tr><td><strong>verbindingsvector</strong></td><td><em>AB</em>→ = <em>b</em>→ − <em>a</em>→ (eindpunt min beginpunt)</td><td>10.1A</td></tr>
+<tr><td><strong>versnellingsvector</strong></td><td><em>a</em>→(<em>t</em>) = <em>v</em>→′(<em>t</em>) = <span class="vec"><span><em>x</em>″(<em>t</em>)</span><span><em>y</em>″(<em>t</em>)</span></span></td><td>10.5B</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<footer>Studiegids Wiskunde B vwo · Hoofdstuk 10 Meetkunde met vectoren · versie 2.1. Bronbasis: Getal &amp; Ruimte, deel 3, hoofdstuk 10 (gedrukte blz. 52–93). Geen externe scripts, stylesheets of netwerkverbinding nodig. De oefentoets en de lineaire score-indicatie zijn oefenmateriaal, geen officiële PTA- of cijfernorm.</footer>
+</main>
+</div>
+<script>
+const VEC = (a,b) => `<span class="vec"><span>${a}</span><span>${b}</span></span>`;
+const FRAC = (a,b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+
+const TOPICS = [
+  {id:"vk-afstand", t:"VK Afstanden en middens", h:"vk"},
+  {id:"t-10-1a", t:"10.1A Optellen en aftrekken", h:"10.1"},
+  {id:"t-10-1b", t:"10.1B Ontbinden in componenten", h:"10.1"},
+  {id:"t-10-2a", t:"10.2A Rotaties en coördinaten", h:"10.2"},
+  {id:"t-10-2b", t:"10.2B Rotaties en bewijzen", h:"10.2"},
+  {id:"t-10-3a", t:"10.3A Vectorvoorstelling van een lijn", h:"10.3"},
+  {id:"t-10-3b", t:"10.3B Parameter- & lijnvergelijking", h:"10.3"},
+  {id:"t-10-4a", t:"10.4A Inproduct en hoeken", h:"10.4"},
+  {id:"t-10-4b", t:"10.4B Normaalvector van een lijn", h:"10.4"},
+  {id:"t-10-5a", t:"10.5A Plaats- en snelheidsvector", h:"10.5"},
+  {id:"t-10-5b", t:"10.5B Versnelling bij bewegingen", h:"10.5"}
+];
+
+const QUIZ = {
+  "q-vk": [
+    {t:"mc", q:"Wat is het midden <em>M</em> van lijnstuk <em>AB</em> met <em>A</em>(−4, 7) en <em>B</em>(2, −3)?", o:["M(−3, 5)","M(−1, 2)","M(3, −5)","M(−2, 4)"], a:1, x:"x_M = ½(−4 + 2) = −1 en y_M = ½(7 + (−3)) = 2."},
+    {t:"num", q:"Bereken de exacte afstand tussen P(1, −2) en Q(4, 2).", a:5, tol:0.01, u:"", x:"d(P, Q) = √((4 − 1)² + (2 − (−2))²) = √(3² + 4²) = √25 = 5."}
+  ],
+  "q-10-1a": [
+    {t:"mc", q:`Gegeven zijn <em>a</em>→ = ${VEC(4,2)} en <em>b</em>→ = ${VEC(3,-1)}. Wat is <em>d</em>→ = 2<em>a</em>→ − 3<em>b</em>→?`, o:[VEC(-1,7), VEC(17,1), VEC(-1,1), VEC(1,7)], a:0, x:`2${VEC(4,2)} − 3${VEC(3,-1)} = ${VEC(8,4)} − ${VEC(9,-3)} = ${VEC(-1,7)}.`},
+    {t:"mc", q:"Welke vector is gelijk aan <em>PQ</em>→ + <em>QR</em>→ − <em>SR</em>→?", o:["PS→","PR→","SP→","QS→"], a:0, x:"PQ→ + QR→ = PR→. Min SR→ is plus RS→, dus PR→ + RS→ = PS→."},
+    {t:"mc", q:`Gegeven zijn <em>A</em>(5, −1) en <em>B</em>(2, 3). Wat is de verbindingsvector <em>AB</em>→?`, o:[VEC(3,-4), VEC(-3,4), VEC(7,2), VEC(-3,-4)], a:1, x:`AB→ = b→ − a→ = ${VEC(2,3)} − ${VEC(5,-1)} = ${VEC(-3,4)} (eindpunt min beginpunt!).`}
+  ],
+  "q-10-1b": [
+    {t:"num", q:"Een vector <em>v</em>→ met lengte 12 maakt een hoek van 60° met de positieve <em>x</em>-as. Bereken de lengte van de horizontale component |<em>v<sub>x</sub></em>→|.", a:6, tol:0.01, u:"", x:"|v_x→| = 12 · cos(60°) = 12 · 0,5 = 6."},
+    {t:"num", q:"Een kist op een helling van 30° ondervindt een zwaartekracht van 400 N. Bereken de component van de zwaartekracht langs de helling (in N).", a:200, tol:0.5, u:"N", x:"F_langs = 400 · sin(30°) = 400 · 0,5 = 200 N."}
+  ],
+  "q-10-2a": [
+    {t:"mc", q:`Wat krijg je als je <em>a</em>→ = ${VEC("p","q")} <strong>linksom</strong> draait over 90°?`, o:[VEC("q","-p"), VEC("-q","p"), VEC("-p","-q"), VEC("q","p")], a:1, x:`Linksom over 90° geeft a_L→ = ${VEC("-q","p")}.`},
+    {t:"mc", q:`Wat krijg je als je <em>v</em>→ = ${VEC(-2,5)} <strong>rechtsom</strong> draait over 90°?`, o:[VEC(5,2), VEC(-5,-2), VEC(5,-2), VEC(2,-5)], a:0, x:`Rechtsom over 90°: ${VEC("p","q")} → ${VEC("q","-p")}, dus ${VEC(-2,5)} → ${VEC(5,2)}.`}
+  ],
+  "q-10-2b": [
+    {t:"mc", q:"Je hebt voor twee lijnstukken <em>PQ</em> en <em>QR</em> aangetoond dat <em>QR</em>→ = <em>PQ<sub>L</sub></em>→. Wat mag je hieruit direct concluderen?", o:["Alleen dat PQ = QR","Alleen dat PQ ⊥ QR","Zowel PQ = QR als PQ ⊥ QR","Dat P, Q en R op één lijn liggen"], a:2, x:"Een rotatie over 90° behoudt de lengte (dus PQ = QR) en draait de richting 90° (dus PQ ⊥ QR)."}
+  ],
+  "q-10-3a": [
+    {t:"mc", q:`Welke vectorvoorstelling hoort bij de lijn door <em>A</em>(1, −2) en <em>B</em>(5, 6)?`, o:[`${VEC("x","y")} = ${VEC(1,-2)} + t · ${VEC(4,8)}`, `${VEC("x","y")} = ${VEC(4,8)} + t · ${VEC(1,-2)}`, `${VEC("x","y")} = ${VEC(1,-2)} + t · ${VEC(6,4)}`, `${VEC("x","y")} = ${VEC(1,-2)} + t · ${VEC(2,1)}`], a:0, x:`Steunvector a→ = ${VEC(1,-2)} en richtingsvector b→ − a→ = ${VEC(5,6)} − ${VEC(1,-2)} = ${VEC(4,8)} (≙ ${VEC(1,2)}).`},
+    {t:"mc", q:"Welke voorwaarde hoort bij een vectorvoorstelling van lijnstuk <em>AB</em> (met steunvector <em>a</em>→ en richtingsvector <em>b</em>→ − <em>a</em>→)?", o:["t ≥ 0","−1 ≤ t ≤ 1","0 ≤ t ≤ 1","t ∈ ℝ"], a:2, x:"Voor t = 0 krijg je punt A, voor t = 1 krijg je punt B; alle punten ertussen horen bij 0 ≤ t ≤ 1."}
+  ],
+  "q-10-3b": [
+    {t:"mc", q:"Welke lijnvergelijking hoort bij de parametervoorstelling <em>x</em> = 2 + 3<em>t</em> ∧ <em>y</em> = 5 − 2<em>t</em>?", o:["2x + 3y = 19","3x − 2y = −4","2x − 3y = −11","3x + 2y = 16"], a:0, x:"2x = 4 + 6t en 3y = 15 − 6t. Optellen geeft 2x + 3y = 19."},
+    {t:"num", q:`Het punt <em>P</em>(<em>q</em>, 10) ligt op lijn <em>l</em>: ${VEC("x","y")} = ${VEC(2,1)} + <em>t</em> · ${VEC(-1,3)}. Bereken <em>q</em>.`, a:-1, tol:0.01, u:"", x:"y = 1 + 3t = 10 ⇒ t = 3. Invullen bij x geeft q = 2 + 3·(−1) = −1."}
+  ],
+  "q-10-4a": [
+    {t:"num", q:`Bereken het inproduct van <em>a</em>→ = ${VEC(3,-4)} en <em>b</em>→ = ${VEC(5,2)}.`, a:7, tol:0.01, u:"", x:"a→ · b→ = 3·5 + (−4)·2 = 15 − 8 = 7."},
+    {t:"mc", q:"Bij twee vectoren <em>a</em>→ en <em>b</em>→ geldt <em>a</em>→ · <em>b</em>→ = −12. Wat weet je van de hoek tussen <em>a</em>→ en <em>b</em>→?", o:["De hoek is scherp (< 90°)","De hoek is recht (90°)","De hoek is stomp (> 90°)","De vectoren zijn evenwijdig"], a:2, x:"Een negatief inproduct betekent cos(φ) < 0, dus 90° < φ ≤ 180° (stompe hoek)."}
+  ],
+  "q-10-4b": [
+    {t:"mc", q:"Wat is een normaalvector van de lijn <em>l</em>: 5<em>x</em> − 2<em>y</em> = 11?", o:[VEC(2,5), VEC(5,-2), VEC(-2,5), VEC(5,2)], a:1, x:`Bij ax + by = c hoort normaalvector n→ = ${VEC("a","b")} = ${VEC(5,-2)}.`},
+    {t:"num", q:`De vectoren ${VEC("p",3)} en ${VEC(6,-4)} staan loodrecht op elkaar. Bereken <em>p</em>.`, a:2, tol:0.01, u:"", x:"Inproduct = 0 ⇒ 6p + 3·(−4) = 0 ⇒ 6p = 12 ⇒ p = 2."}
+  ],
+  "q-10-5a": [
+    {t:"mc", q:"Een punt <em>P</em> beweegt volgens <em>x</em>(<em>t</em>) = <em>t</em>² − 4<em>t</em> en <em>y</em>(<em>t</em>) = <em>t</em>³ − 3<em>t</em>. Op welk tijdstip is de raaklijn aan de baan <strong>verticaal</strong>?", o:["t = 0","t = 1","t = 2","t = −1"], a:2, x:"Verticale raaklijn: x′(t) = 0 ∧ y′(t) ≠ 0. x′(t) = 2t − 4 = 0 ⇒ t = 2 (en y′(2) = 9 ≠ 0)."},
+    {t:"num", q:"Een punt heeft snelheidsvector <em>v</em>→(3) = <span class='vec'><span>6</span><span>−8</span></span>. Bereken de baansnelheid <em>v</em>(3).", a:10, tol:0.01, u:"", x:"v(3) = |v→(3)| = √(6² + (−8)²) = √100 = 10."}
+  ],
+  "q-10-5b": [
+    {t:"mc", q:"Op tijdstip <em>t</em> = 2 geldt <em>v</em>→(2) = <span class='vec'><span>3</span><span>4</span></span> en <em>a</em>→(2) = <span class='vec'><span>−2</span><span>1</span></span>. Wat is de baanversnelling <em>a</em>(2)?", o:["−0,4","0,4","√5","−2"], a:0, x:"a(2) = (v→(2) · a→(2)) / v(2) = (3·(−2) + 4·1) / √(3² + 4²) = −2 / 5 = −0,4."},
+    {t:"mc", q:"Op een tijdstip geldt v(t) &gt; 0 en v→(t) · a→(t) = 0. Wat kun je dan concluderen?", o:["De baansnelheid is zeker minimaal.","De baansnelheid is zeker maximaal.","De afgeleide v′(t) is nul; dit is een kandidaat voor een extremum, maar geen bewijs.","De versnellingsvector is de nulvector."], a:2, x:"Omdat v(t) > 0 geldt v′(t) = (v→ · a→)/v(t) = 0. Een nulpunt van de afgeleide kan een minimum, maximum of stationair buigpunt zijn. Controleer het tekenverloop of vergelijk kandidaten en intervalgrenzen."},
+    {t:"mc", q:"Wat geldt bij een inwendig lokaal minimum van de baansnelheid, als v(t) differentieerbaar is en v(t) &gt; 0?", o:["a→(t) = 0→","v→(t) · a→(t) = 0 (v→ ⊥ a→)","x′(t) = 0","y′(t) = 0"], a:1, x:"Bij een inwendig lokaal minimum geldt v′(t) = 0. Omdat v(t) > 0, volgt v→(t) · a→(t) = 0."}
+  ]
+};
+
+const FORMULAS = [
+  {h:"Voorkennis", name:"Afstand tussen twee punten", f:"d(A, B) = √((x_B − x_A)² + (y_B − y_A)²)", u:"lengte lijnstuk AB"},
+  {h:"Voorkennis", name:"Midden van lijnstuk AB", f:"M(½(x_A + x_B), ½(y_A + y_B))", u:"m→ = ½(a→ + b→)"},
+  {h:"10.1A", name:"Lengte van een vector", f:`|${VEC("p","q")}| = √(p² + q²)`, u:"stelling van Pythagoras"},
+  {h:"10.1A", name:"Verbindingsvector AB→", f:"AB→ = b→ − a→", u:"eindpunt min beginpunt"},
+  {h:"10.1A", name:"Vermenigvuldigen met een getal", f:`k · ${VEC("p","q")} = ${VEC("kp","kq")}`, u:"de lengte wordt met |k| vermenigvuldigd"},
+  {h:"10.1B", name:"Loodrechte componenten", f:"|v_x→| = |v→|·cos(φ)  en  |v_y→| = |v→|·sin(φ)", u:"φ is de scherpe hoek; let op de tekens van de componenten"},
+  {h:"10.2A", name:"90° rechtsom draaien", f:`a→ = ${VEC("p","q")}  ⇒  a_R→ = ${VEC("q","−p")}`, u:"met de klok mee"},
+  {h:"10.2A", name:"90° linksom draaien", f:`a→ = ${VEC("p","q")}  ⇒  a_L→ = ${VEC("−q","p")}`, u:"tegen de klok in"},
+  {h:"10.3A", name:"Vectorvoorstelling van lijn l", f:`l: ${VEC("x","y")} = s→ + t · r→`, u:"s→ = steunvector, r→ = richtingsvector"},
+  {h:"10.3A", name:"Lijnstuk AB", f:`${VEC("x","y")} = a→ + t · (b→ − a→)  met 0 ≤ t ≤ 1`, u:"tussen A (t=0) en B (t=1)"},
+  {h:"10.4A", name:"Inproduct (inwendig product)", f:"a→ · b→ = a_x·b_x + a_y·b_y", u:"is een getal (geen vector!)"},
+  {h:"10.4A", name:"Hoek tussen twee vectoren", f:`cos(∠(a→, b→)) = ${FRAC("a→ · b→","|a→| · |b→|")}`, u:"0° ≤ ∠ ≤ 180° (kan stomp zijn)"},
+  {h:"10.4A", name:"Hoek tussen twee lijnen", f:`cos(∠(k, l)) = ${FRAC("|r_k→ · r_l→|","|r_k→| · |r_l→|")}`, u:"0° ≤ ∠ ≤ 90° (altijd scherp/recht)"},
+  {h:"10.4B", name:"Loodrechte stand & normaalvector", f:`a→ ⊥ b→ ⇔ a→ · b→ = 0  |  ax + by = c ⇒ n→ = ${VEC("a","b")}`, u:`r→ = ${VEC("b","−a")}`},
+  {h:"10.5A", name:"Snelheidsvector & baansnelheid", f:`v→(t) = ${VEC("x′(t)","y′(t)")}  |  v(t) = √((x′(t))² + (y′(t))²)`, u:"raakvector & lengte"},
+  {h:"10.5B", name:"Versnellingsvector & baanversnelling", f:`a→(t) = ${VEC("x″(t)","y″(t)")}  |  a(t) = v′(t) = ${FRAC("v→(t) · a→(t)","v(t)")}`, u:"a(t)=v′(t); de inproductvorm geldt alleen bij v(t) > 0"}
+];
+
+const SCHEMAS = [
+  `<ol><li><strong>Zijn twee aangrenzende hoekpunten gegeven (bijv. A en B)?</strong> Bereken <em>AB</em>→ = <em>b</em>→ − <em>a</em>→. Kijk in je schets of je 90° linksom (<em>AB<sub>L</sub></em>→) of rechtsom (<em>AB<sub>R</sub></em>→) moet draaien voor de aanliggende zijde. Tel die gedraaide vector op bij <em>a</em>→ en <em>b</em>→.</li><li><strong>Zijn twee overstaande hoekpunten gegeven (bijv. A en C)?</strong> Bereken eerst het snijpunt <em>M</em> van de diagonalen met <em>m</em>→ = ½(<em>a</em>→ + <em>c</em>→). Bereken <em>MA</em>→ = <em>a</em>→ − <em>m</em>→ en draai die 90° linksom en rechtsom om <em>B</em> en <em>D</em> te vinden.</li></ol>`,
+  `<ol><li><strong>Vectorvoorstelling → vergelijking ax + by = c:</strong> Lees de richtingsvector <em>r</em>→ = ${VEC("p","q")} af. Een normaalvector is dan <em>n</em>→ = ${VEC("q","−p")}, dus de vergelijking begint met <em>qx</em> − <em>py</em> = <em>c</em>. Vul de coördinaten van de steunvector in om <em>c</em> te berekenen.</li><li><strong>Vergelijking ax + by = c → vectorvoorstelling:</strong> Lees <em>n</em>→ = ${VEC("a","b")} af (met (a,b) ≠ (0,0)). Dan is <em>r</em>→ = ${VEC("b","−a")} een richtingsvector. Kies één makkelijk punt (<em>x</em><sub>0</sub>, <em>y</em><sub>0</sub>) dat aan <em>ax</em> + <em>by</em> = <em>c</em> voldoet als steunvector.</li></ol>`,
+  `<ol><li><strong>Gaat het om twee vectoren (of twee zijden vanuit hoekpunt B)?</strong> Zorg dat beide vectoren vanuit hetzelfde punt vertrekken (bijv. <em>BA</em>→ en <em>BC</em>→). Gebruik cos(φ) = (<em>a</em>→ · <em>b</em>→) / (|<em>a</em>→| · |<em>b</em>→|) <strong>zonder</strong> absoluutstrepen.</li><li><strong>Gaat het om twee lijnen k en l?</strong> Bepaal van beide lijnen een richtingsvector (bij <em>ax</em> + <em>by</em> = <em>c</em> is dat ${VEC("b","−a")}). Gebruik cos(φ) = |<em>r<sub>k</sub></em>→ · <em>r<sub>l</sub></em>→| / (|<em>r<sub>k</sub></em>→| · |<em>r<sub>l</sub></em>→|) <strong>mét</strong> absoluutstrepen zodat 0° ≤ φ ≤ 90°.</li></ol>`,
+  `<ol><li><strong>Raaklijn // x-as (horizontaal):</strong> Los op <em>y</em>′(<em>t</em>) = 0 én controleer <em>x</em>′(<em>t</em>) ≠ 0.</li><li><strong>Raaklijn // y-as (verticaal):</strong> Los op <em>x</em>′(<em>t</em>) = 0 én controleer <em>y</em>′(<em>t</em>) ≠ 0.</li><li><strong>Zelfdoorsnijding in punt S(x<sub>S</sub>, y<sub>S</sub>):</strong> Los <em>x</em>(<em>t</em>) = <em>x<sub>S</sub></em> ∧ <em>y</em>(<em>t</em>) = <em>y<sub>S</sub></em> op; je vindt twee tijdstippen <em>t</em><sub>1</sub> en <em>t</em><sub>2</sub>. Bereken de hoek tussen de lijnen met richtingsvectoren <em>v</em>→(<em>t</em><sub>1</sub>) en <em>v</em>→(<em>t</em><sub>2</sub>).</li></ol>`,
+  `<ol><li><strong>Baansnelheid v(t):</strong> Bereken eerst <em>x</em>′(<em>t</em>) en <em>y</em>′(<em>t</em>), en stel <em>v</em>(<em>t</em>) = √((<em>x</em>′(<em>t</em>))² + (<em>y</em>′(<em>t</em>))²) op. Teken deze functie op het gevraagde tijdsinterval op je GR en gebruik minimum/maximum. Vergelijk alle gevonden stationaire punten én de intervalgrenzen; controleer ook tijdstippen waarop v(t) = 0.</li><li><strong>Baanversnelling a(t):</strong> Bereken <em>a</em>→(<em>t</em>) = ${VEC("x″(t)","y″(t)")} en gebruik, als v(t) > 0, <em>a</em>(<em>t</em>) = (<em>v</em>→(<em>t</em>) · <em>a</em>→(<em>t</em>)) / <em>v</em>(<em>t</em>). Bij v(t) = 0 mag je deze breuk niet gebruiken; onderzoek dan v′(t) rechtstreeks.</li></ol>`
+];
+
+const EXAM_ITEMS = [
+  {nr:"Opgave 1", pts:2,
+   q:`<p><span class="qcat">K</span><span class="pt">1p</span> <strong>a</strong> <em>a</em>→ = ${VEC("p","q")} linksom draaien over 90° geeft <em>a<sub>L</sub></em>→ = …</p><p><span class="qcat">K</span><span class="pt">1p</span> <strong>b</strong> Het inproduct van <em>a</em>→ = ${VEC("a_x","a_y")} en <em>b</em>→ = ${VEC("b_x","b_y")} is <em>a</em>→ · <em>b</em>→ = …</p>`,
+   sol:`<p><strong>a</strong> <em>a<sub>L</sub></em>→ = ${VEC("−q","p")} (1p)</p><p><strong>b</strong> <em>a</em>→ · <em>b</em>→ = <em>a<sub>x</sub>b<sub>x</sub></em> + <em>a<sub>y</sub>b<sub>y</sub></em> (1p)</p>`},
+  {nr:"Opgave 2", pts:9,
+   q:`<p>Gegeven zijn de vector <em>a</em>→ = ${VEC(6,10)}, de vector <em>b</em>→ op de lijn <em>k</em>: 3<em>x</em> + <em>y</em> = 0 en de vector <em>c</em>→ = <em>a</em>→ + <em>b</em>→ op de lijn <em>l</em>: <em>x</em> − 2<em>y</em> = 0 (in het 1e kwadrant).</p>
+   <figure class="fig"><svg viewBox="-80 -130 240 200"><line x1="-70" y1="0" x2="150" y2="0" stroke="var(--muted)"/><line x1="0" y1="-120" x2="0" y2="65" stroke="var(--muted)"/><line x1="-22" y1="-66" x2="22" y2="66" stroke="var(--ink)" stroke-width="1.6"/><text x="24" y="62" font-size="11" fill="var(--ink)">k</text><line x1="-40" y1="20" x2="140" y2="-70" stroke="var(--ink)" stroke-width="1.6"/><text x="135" y="-74" font-size="11" fill="var(--ink)">l</text><line x1="0" y1="0" x2="60" y2="-100" stroke="#dc2626" stroke-width="2.2"/><text x="42" y="-92" font-size="12" fill="#dc2626" font-weight="700">a→</text><line x1="0" y1="0" x2="20" y2="60" stroke="#dc2626" stroke-width="2.2"/><text x="6" y="45" font-size="12" fill="#dc2626" font-weight="700">b→</text><line x1="0" y1="0" x2="80" y2="-40" stroke="#dc2626" stroke-width="2.2"/><text x="48" y="-32" font-size="12" fill="#dc2626" font-weight="700">c→</text><line x1="60" y1="-100" x2="80" y2="-40" stroke="#2563eb" stroke-dasharray="3 3"/><line x1="20" y1="60" x2="80" y2="-40" stroke="#2563eb" stroke-dasharray="3 3"/></svg><figcaption>Situatieschets Opgave 2</figcaption></figure>
+   <p><span class="qcat">T</span><span class="pt">4p</span> <strong>a</strong> Bereken ∠(<em>a</em>→, <em>c</em>→).</p><p><span class="qcat">T</span><span class="pt">5p</span> <strong>b</strong> Bereken |<em>b</em>→| en |<em>c</em>→|.</p>`,
+   sol:`<p><strong>a</strong> Lijn <em>l</em>: <em>x</em> − 2<em>y</em> = 0 heeft normaalvector ${VEC(1,-2)}, dus richtingsvector <em>r<sub>l</sub></em>→ = ${VEC(2,1)}. Omdat <em>c</em>→ in het 1e kwadrant op <em>l</em> ligt, geldt <em>c</em>→ ≙ ${VEC(2,1)} (1p).<br>cos(∠(<em>a</em>→, <em>c</em>→)) = ${FRAC("6·2 + 10·1","√(6²+10²) · √(2²+1²)")} = ${FRAC(22,"√136 · √5")} = ${FRAC(22,"√680")} (2p) ⇒ ∠(<em>a</em>→, <em>c</em>→) ≈ 32,5° (1p).</p><p><strong>b</strong> De lijn <em>m</em> door <em>A</em>(6, 10) evenwijdig met <em>k</em>: 3<em>x</em> + <em>y</em> = 0 is <em>m</em>: 3<em>x</em> + <em>y</em> = 28 (1p).<br>Snijden van <em>l</em> en <em>m</em> geeft <em>C</em>(8, 4), dus <em>c</em>→ = ${VEC(8,4)} (1p).<br>Dan is <em>b</em>→ = <em>c</em>→ − <em>a</em>→ = ${VEC(8,4)} − ${VEC(6,10)} = ${VEC(2,-6)} (1p).<br>|<em>b</em>→| = √(2² + (−6)²) = √40 = 2√10 (1p) en |<em>c</em>→| = √(8² + 4²) = √80 = 4√5 (1p).</p>`},
+  {nr:"Opgave 3", pts:11,
+   q:`<p>De punten <em>A</em>(<em>a</em>, 0), <em>B</em>(<em>b</em>, 0) en <em>C</em> zijn hoekpunten van de rechthoekige driehoek <em>ABC</em> (met ∠<em>ACB</em> = 90°). Op de zijden <em>AC</em> en <em>BC</em> zijn naar buiten toe de vierkanten <em>ACED</em> en <em>BFGC</em> geplaatst met <em>D</em>(0, <em>d</em>) op de <em>y</em>-as. Uit de gegevens volgt dat <em>C</em>(<em>a</em> + <em>d</em>, <em>a</em>).</p>
+   <figure class="fig"><svg role="img" aria-label="Voorbeeldschets van twee vierkanten op de zijden AC en BC van een rechthoekige driehoek ABC. De getoonde voorbeeldcoördinaten zijn A(1,0), B(3,5; 0), C(3,1) en D(0,2)." viewBox="-25 -145 235 175"><title>Opgave 3: twee vierkanten op een rechthoekige driehoek</title><desc>Een exact getekend voorbeeld met a=1, d=2 en b=3,5. De vierkanten ACED en BFGC hebben even lange, loodrechte zijden.</desc><line x1="-20" y1="0" x2="205" y2="0" stroke="var(--muted)" stroke-width="1.3"/><line x1="0" y1="-135" x2="0" y2="20" stroke="var(--muted)" stroke-width="1.1"/><polygon points="40,0 120,-40 80,-120 0,-80" fill="rgba(21,94,239,.06)" stroke="var(--ink)" stroke-width="1.8"/><polygon points="140,0 180,-20 160,-60 120,-40" fill="rgba(22,132,91,.08)" stroke="var(--ink)" stroke-width="1.8"/><polyline points="40,0 140,0 120,-40 40,0" fill="none" stroke="var(--acc)" stroke-width="1.4" stroke-dasharray="4 3"/><text x="20" y="15" font-size="10" fill="var(--ink)">A(1,0)</text><text x="130" y="15" font-size="10" fill="var(--ink)">B(3,5;0)</text><text x="115" y="-46" font-size="10" fill="var(--ink)">C(3,1)</text><text x="-22" y="-82" font-size="10" fill="var(--ink)">D(0,2)</text><text x="72" y="-125" font-size="10" fill="var(--ink)">E</text><text x="181" y="-20" font-size="10" fill="var(--ink)">F</text><text x="163" y="-63" font-size="10" fill="var(--ink)">G</text></svg><figcaption>Consistente voorbeeld met a = 1, d = 2 en b = 3,5; de schets is illustratief voor de algemene berekening.</figcaption></figure>
+   <p><span class="qcat">T</span><span class="pt">7p</span> <strong>a</strong> Toon aan dat <em>C</em>(<em>a</em> + <em>d</em>, <em>a</em>) en druk de coördinaten van <em>F</em> uit in <em>a</em>, <em>b</em> en <em>d</em>.</p><p><span class="qcat">I</span><span class="pt">4p</span> <strong>b</strong> Uit het gegeven dat ∠<em>ACB</em> = 90° volgt <em>a</em>² + <em>d</em>² = <em>d</em>(<em>b</em> − <em>a</em>). Bewijs dat <em>a</em>² + <em>d</em>² = <em>d</em>(<em>b</em> − <em>a</em>).</p>`,
+   sol:`<p><strong>a</strong> <em>AD</em>→ = ${VEC(0,"d")} − ${VEC("a",0)} = ${VEC("−a","d")}. Rechtsom draaien over 90° geeft <em>AD<sub>R</sub></em>→ = ${VEC("d","a")} (2p).<br><em>c</em>→ = <em>a</em>→ + <em>AD<sub>R</sub></em>→ = ${VEC("a",0)} + ${VEC("d","a")} = ${VEC("a+d","a")}, dus <em>C</em>(<em>a</em> + <em>d</em>, <em>a</em>) (1p).<br><em>BC</em>→ = ${VEC("a+d","a")} − ${VEC("b",0)} = ${VEC("a−b+d","a")}. Rechtsom draaien over 90° geeft <em>BF</em>→ = <em>BC<sub>R</sub></em>→ = ${VEC("a","−a+b−d")} (2p).<br><em>f</em>→ = <em>b</em>→ + <em>BC<sub>R</sub></em>→ = ${VEC("b",0)} + ${VEC("a","−a+b−d")} = ${VEC("a+b","b−a−d")}, dus <em>F</em>(<em>a</em> + <em>b</em>, <em>b</em> − <em>a</em> − <em>d</em>) (2p).</p><p><strong>b</strong> ∠<em>ACB</em> = 90° ⇔ <em>CA</em>→ · <em>CB</em>→ = 0 (1p).<br><em>CA</em>→ = ${VEC("−d","−a")} en <em>CB</em>→ = ${VEC("b−a−d","−a")} (1p).<br>Inproduct = 0 geeft −<em>d</em>(<em>b</em> − <em>a</em> − <em>d</em>) + (−<em>a</em>)(−<em>a</em>) = 0 ⇒ −<em>d</em>(<em>b</em> − <em>a</em>) + <em>d</em>² + <em>a</em>² = 0 ⇒ <em>a</em>² + <em>d</em>² = <em>d</em>(<em>b</em> − <em>a</em>) (2p).</p>`},
+  {nr:"Opgave 4", pts:6,
+   q:`<p>Gegeven is parallellogram <em>ABCD</em> met plaatsvectoren <em>a</em>→, <em>b</em>→ en <em>c</em>→. Stel met de vectoren <em>a</em>→, <em>b</em>→ en <em>c</em>→ een vectorvoorstelling op van:</p><p><span class="qcat">T</span><span class="pt">2p</span> <strong>a</strong> de lijn <em>k</em> door <em>A</em> en <em>D</em>;</p><p><span class="qcat">T</span><span class="pt">4p</span> <strong>b</strong> lijnstuk <em>BD</em>.</p>`,
+   sol:`<p><strong>a</strong> In parallellogram <em>ABCD</em> geldt <em>AD</em>→ = <em>BC</em>→ = <em>c</em>→ − <em>b</em>→ (1p).<br><em>k</em>: ${VEC("x","y")} = <em>a</em>→ + <em>t</em> · (<em>c</em>→ − <em>b</em>→) (1p).</p><p><strong>b</strong> <em>d</em>→ = <em>a</em>→ + <em>AD</em>→ = <em>a</em>→ + <em>c</em>→ − <em>b</em>→ (1p).<br><em>BD</em>→ = <em>d</em>→ − <em>b</em>→ = <em>a</em>→ − 2<em>b</em>→ + <em>c</em>→ (1p).<br>Lijnstuk <em>BD</em>: ${VEC("x","y")} = <em>b</em>→ + <em>t</em> · (<em>a</em>→ − 2<em>b</em>→ + <em>c</em>→) met 0 ≤ <em>t</em> ≤ 1 (2p).</p>`},
+  {nr:"Opgave 5", pts:6,
+   q:`<p><span class="qcat">T</span><span class="pt">2p</span> <strong>a</strong> Stel een vergelijking op van de lijn <em>k</em>: <em>x</em> = 4<em>t</em> − 2 ∧ <em>y</em> = −3<em>t</em> + 6.</p><p><span class="qcat">T</span><span class="pt">4p</span> <strong>b</strong> Stel een vectorvoorstelling op van de lijn <em>l</em> door het snijpunt <em>S</em> van de lijnen <em>m</em>: <em>x</em> = −2<em>t</em> + 5 ∧ <em>y</em> = 3<em>t</em> − 4 en <em>n</em>: 3<em>x</em> + 5<em>y</em> = 40 die loodrecht staat op de lijn <em>m</em>.</p>`,
+   sol:`<p><strong>a</strong> 3<em>x</em> = 12<em>t</em> − 6 en 4<em>y</em> = −12<em>t</em> + 24 ⇒ optellen geeft <em>k</em>: 3<em>x</em> + 4<em>y</em> = 18 (2p).</p><p><strong>b</strong> Substitueer <em>m</em> in <em>n</em>: 3(−2<em>t</em> + 5) + 5(3<em>t</em> − 4) = 40 ⇒ 9<em>t</em> − 5 = 40 ⇒ <em>t</em> = 5 (1p).<br>Dit geeft snijpunt <em>S</em>(−5, 11) (1p).<br><em>r<sub>m</sub></em>→ = ${VEC(-2,3)} ⇒ loodrecht daarop staat <em>r<sub>l</sub></em>→ = ${VEC(3,2)} (1p).<br><em>l</em>: ${VEC("x","y")} = ${VEC(-5,11)} + <em>t</em> · ${VEC(3,2)} (1p).</p>`},
+  {nr:"Opgave 6", pts:10,
+   q:`<p><span class="qcat">T</span><span class="pt">5p</span> <strong>a</strong> Bereken de hoek tussen de lijnen <em>k</em>: <em>x</em> = 5<em>v</em> − 6 ∧ <em>y</em> = −2<em>v</em> + 4 en <em>l</em>: 2<em>x</em> − 7<em>y</em> = 10.</p><p><span class="qcat">I</span><span class="pt">5p</span> <strong>b</strong> Bereken voor welke <em>p</em> en <em>q</em> de lijnen <em>m<sub>p,q</sub></em>: ${VEC("x","y")} = ${VEC("p",3)} + <em>t</em> · ${VEC("q",-6)} en <em>n</em>: <em>x</em> = 3 − <em>u</em> ∧ <em>y</em> = −5 + 2<em>u</em> elkaar loodrecht snijden op de lijn <em>y</em> = <em>x</em>.</p>`,
+   sol:`<p><strong>a</strong> <em>r<sub>k</sub></em>→ = ${VEC(5,-2)} en <em>r<sub>l</sub></em>→ = ${VEC(7,2)} (2p).<br>cos(∠(<em>k</em>, <em>l</em>)) = ${FRAC("|5·7 + (−2)·2|","√(5²+(−2)²) · √(7²+2²)")} = ${FRAC(31,"√29 · √53")} = ${FRAC(31,"√1537")} (2p) ⇒ ∠(<em>k</em>, <em>l</em>) ≈ 37,7° (1p).</p><p><strong>b</strong> Loodrecht: ${VEC("q",-6)} · ${VEC(-1,2)} = 0 ⇒ −<em>q</em> − 12 = 0 ⇒ <em>q</em> = −12 (1p).<br>Snijpunt van <em>n</em> met <em>y</em> = <em>x</em>: 3 − <em>u</em> = −5 + 2<em>u</em> ⇒ 3<em>u</em> = 8 ⇒ <em>u</em> = 2⅔, geeft punt (⅓, ⅓) (2p).<br>Invullen in <em>m</em>: 3 − 6<em>t</em> = ⅓ ⇒ <em>t</em> = ⁴⁄₉, en <em>p</em> − 12 · ⁴⁄₉ = ⅓ ⇒ <em>p</em> = 5⅔ (2p).</p>`},
+  {nr:"Opgave 7", pts:11,
+   q:`<p>Gegeven is driehoek <em>ABC</em> met <em>A</em>(−2, 7), <em>B</em>(1, 3), <em>C</em>(4, 4) en de lijn <em>k</em> door <em>B</em> die loodrecht staat op <em>AC</em>.</p><p><span class="qcat">T</span><span class="pt">6p</span> <strong>a</strong> Bereken de coördinaten van het snijpunt <em>S</em> van <em>k</em> en <em>AC</em>.</p><p><span class="qcat">T</span><span class="pt">5p</span> <strong>b</strong> Bereken ∠<em>ABC</em>.</p>`,
+   sol:`<p><strong>a</strong> <em>r<sub>AC</sub></em>→ = ${VEC(4,4)} − ${VEC(-2,7)} = ${VEC(6,-3)} ≙ ${VEC(2,-1)}, dus <em>n<sub>k</sub></em>→ = ${VEC(2,-1)} (2p).<br><em>k</em>: 2<em>x</em> − <em>y</em> = 2(1) − 3 = −1, en <em>AC</em>: ${VEC("x","y")} = ${VEC(-2,7)} + <em>t</em> · ${VEC(2,-1)} (2p).<br>Invullen geeft 2(−2 + 2<em>t</em>) − (7 − <em>t</em>) = −1 ⇒ 5<em>t</em> = 10 ⇒ <em>t</em> = 2 (1p) ⇒ <em>S</em>(2, 5) (1p).</p><p><strong>b</strong> <em>BA</em>→ = ${VEC(-3,4)} en <em>BC</em>→ = ${VEC(3,1)} (2p).<br>cos(∠<em>ABC</em>) = ${FRAC("−3·3 + 4·1","5 · √10")} = −${FRAC(1,"√10")} (2p) ⇒ ∠<em>ABC</em> ≈ 108,4° (1p).</p>`},
+  {nr:"Opgave 8", pts:15,
+   q:`<p>De baan van een punt <em>P</em> is gegeven door de bewegingsvergelijkingen: <span class="sys"><span><em>x</em>(<em>t</em>) = <em>t</em>² − 2<em>t</em></span><span><em>y</em>(<em>t</em>) = <em>t</em>³ − 3<em>t</em>² + 6</span></span></p><p><span class="qcat">T</span><span class="pt">4p</span> <strong>a</strong> Bereken de coördinaten van de punten waarin de raaklijn evenwijdig is met de <em>x</em>-as of met de <em>y</em>-as.</p><p><span class="qcat">I</span><span class="pt">7p</span> <strong>b</strong> De baan snijdt zichzelf in het punt <em>S</em>(2, 4). Bereken de hoek <em>φ</em> waaronder dit gebeurt.</p><p><span class="qcat">T</span><span class="pt">4p</span> <strong>c</strong> Bereken de minimale baansnelheid van <em>P</em>. Voor welke <em>t</em> wordt deze snelheid bereikt? Rond af op twee decimalen.</p>`,
+   sol:`<p><strong>a</strong> <em>x</em>′(<em>t</em>) = 2<em>t</em> − 2 en <em>y</em>′(<em>t</em>) = 3<em>t</em>² − 6<em>t</em> (1p).<br>Raaklijn // <em>x</em>-as: <em>y</em>′(<em>t</em>) = 0 ∧ <em>x</em>′(<em>t</em>) ≠ 0 ⇒ 3<em>t</em>(<em>t</em> − 2) = 0 ⇒ <em>t</em> = 0 ∨ <em>t</em> = 2 ⇒ punten (0, 6) en (0, 2) (2p).<br>Raaklijn // <em>y</em>-as: <em>x</em>′(<em>t</em>) = 0 ∧ <em>y</em>′(<em>t</em>) ≠ 0 ⇒ <em>t</em> = 1 ⇒ punt (−1, 4) (1p).</p><p><strong>b</strong> <em>x</em>(<em>t</em>) = 2 ⇒ <em>t</em>² − 2<em>t</em> − 2 = 0 ⇒ <em>t</em> = 1 + √3 ∨ <em>t</em> = 1 − √3 (beide geven ook <em>y</em>(<em>t</em>) = 4) (2p).<br><em>v</em>→(1 + √3) = ${VEC("2√3",6)} ≙ ${VEC("√3",3)} (1p) en <em>v</em>→(1 − √3) = ${VEC("−2√3",6)} ≙ ${VEC("−√3",3)} (1p).<br>cos(<em>φ</em>) = ${FRAC("|√3·(−√3) + 3·3|","√12 · √12")} = ${FRAC(6,12)} = ½ (2p) ⇒ <em>φ</em> = 60° (1p).</p><p><strong>c</strong> <em>v</em>(<em>t</em>) = √((2<em>t</em> − 2)² + (3<em>t</em>² − 6<em>t</em>)²) (1p).<br>Voor stationaire snelheden met v(t) &gt; 0 geldt v′(t) = 0, dus v→ · a→ = 0. Hier is v→ = (2t − 2, 3t² − 6t) en a→ = (2, 6t − 6). Dan volgt 2(t − 1)(9t² − 18t + 2) = 0 (2p).<br>De kandidaten zijn t = 1 en t = 1 ± √7/3. Bij t = 1 is v = 3; bij t = 1 ± √7/3 is v = 4√2/3 ≈ 1,89. Dus de minimale baansnelheid is <strong>1,89</strong>, bereikt bij <strong>t ≈ 0,12</strong> en <strong>t ≈ 1,88</strong> (2p). Controleer bij een opgave met een beperkt tijdsinterval ook de intervalgrenzen.</p>`}
+];
+
+/* State & Storage */
+const KEY = "wisb_h10_vectoren_v1";
+let state = {topics:{}, quiz:{}, exam:{}};
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) state = Object.assign(state, JSON.parse(raw));
+} catch(e) {
+  document.getElementById("store-warn").hidden = false;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); const w=document.getElementById("store-warn"); if(w) w.hidden=true; }catch(e){ const w=document.getElementById("store-warn"); if(w){ w.hidden=false; w.textContent="Opslaan is in deze browser niet beschikbaar. Exporteer je voortgang regelmatig als back-up."; } } }
+
+/* Topic Progress */
+function updateProgress(){
+  let done = 0, busy = 0;
+  TOPICS.forEach(t => {
+    const s = state.topics[t.id] || 0;
+    if (s === 2) done++; else if (s === 1) busy++;
+    const dot = document.querySelector(`nav.side a[href="#${t.id}"] .dot`);
+    if (dot) dot.dataset.s = s;
+    const sec = document.getElementById(t.id);
+    if (sec) sec.querySelectorAll(".prog button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.state) === s));
+  });
+  const pct = Math.round((done / TOPICS.length) * 100);
+  const pb = document.querySelector(".pbar");
+  pb.setAttribute("aria-valuenow", pct);
+  pb.firstElementChild.style.width = pct + "%";
+  document.getElementById("overview").innerHTML = `<div class="dash">
+    <div class="card"><strong>Beheerst</strong><div style="font-size:1.5rem;color:var(--ok);font-weight:700">${done} / ${TOPICS.length} (${pct}%)</div></div>
+    <div class="card"><strong>Bezig</strong><div style="font-size:1.5rem;color:var(--bel);font-weight:700">${busy}</div></div>
+    <div class="card"><strong>Nog te doen</strong><div style="font-size:1.5rem;color:var(--muted);font-weight:700">${TOPICS.length - done - busy}</div></div>
+  </div>`;
+}
+document.querySelectorAll(".topic[data-topic]").forEach(sec => {
+  const id = sec.dataset.topic;
+  sec.querySelectorAll(".prog button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.topics[id] = Number(btn.dataset.state);
+      save(); updateProgress();
+    });
+  });
+});
+
+/* Quiz Renderer */
+function renderQuizItem(qid, idx, q, container){
+  const key = `${qid}:${idx}`;
+  const div = document.createElement("div");
+  div.className = "qitem";
+  div.innerHTML = `<div class="qq">${q.q}</div>`;
+  const fb = document.createElement("div");
+  fb.className = "fb"; fb.hidden = true;
+
+  if (q.t === "mc") {
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    q.o.forEach((opt, oi) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.innerHTML = opt;
+      b.addEventListener("click", () => {
+        const ok = oi === q.a;
+        state.quiz[key] = {val: oi, ok}; save();
+        opts.querySelectorAll("button").forEach((btn, bi) => {
+          btn.classList.remove("right","wrong");
+          if (bi === q.a) btn.classList.add("right");
+          else if (bi === oi && !ok) btn.classList.add("wrong");
+        });
+        fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+        fb.innerHTML = (ok ? "<strong>Goed!</strong> " : "<strong>Niet helemaal.</strong> ") + q.x;
+        updateCentralQuiz();
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);
+    if (state.quiz[key]) {
+      const saved = state.quiz[key];
+      opts.querySelectorAll("button").forEach((btn, bi) => {
+        if (bi === q.a) btn.classList.add("right");
+        else if (bi === saved.val && !saved.ok) btn.classList.add("wrong");
+      });
+      fb.hidden = false; fb.className = "fb " + (saved.ok ? "ok" : "no");
+      fb.innerHTML = (saved.ok ? "<strong>Goed!</strong> " : "<strong>Niet helemaal.</strong> ") + q.x;
+    }
+  } else {
+    const row = document.createElement("div");
+    row.className = "qnum";
+    const inp = document.createElement("input");
+    inp.type = "text"; inp.placeholder = "Antwoord…"; inp.inputMode = "decimal"; inp.setAttribute("aria-label","Vul je numerieke antwoord in");
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = "Controleer";
+    const check = () => {
+      const raw = inp.value.trim().replace(",",".");
+      if (!/^-?\d+(?:\.\d+)?$/.test(raw)) { fb.hidden = false; fb.className = "fb no"; fb.textContent = "Vul één getal in (gebruik een komma of punt voor decimalen)."; return; }
+      const v = Number(raw);
+      const ok = Math.abs(v - q.a) <= (q.tol || 0.01);
+      state.quiz[key] = {val: inp.value, ok}; save();
+      fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "no");
+      fb.innerHTML = (ok ? "<strong>Goed!</strong> " : "<strong>Niet helemaal.</strong> ") + q.x;
+      updateCentralQuiz();
+    };
+    btn.addEventListener("click", check);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+    row.appendChild(inp);
+    if (q.u) { const u = document.createElement("span"); u.textContent = q.u; row.appendChild(u); }
+    row.appendChild(btn);
+    div.appendChild(row);
+    if (state.quiz[key]) {
+      inp.value = state.quiz[key].val;
+      fb.hidden = false; fb.className = "fb " + (state.quiz[key].ok ? "ok" : "no");
+      fb.innerHTML = (state.quiz[key].ok ? "<strong>Goed!</strong> " : "<strong>Niet helemaal.</strong> ") + q.x;
+    }
+  }
+  div.appendChild(fb);
+  container.appendChild(div);
+}
+
+document.querySelectorAll(".quiz[data-quiz]").forEach(box => {
+  const qid = box.dataset.quiz;
+  const body = box.querySelector(".qbody");
+  (QUIZ[qid] || []).forEach((q, idx) => renderQuizItem(qid, idx, q, body));
+});
+
+/* Central Quiz */
+function updateCentralQuiz(){
+  const filter = document.getElementById("cq-filter").value;
+  const list = document.getElementById("cq-list");
+  list.innerHTML = "";
+  let total = 0, answered = 0, correct = 0;
+  Object.entries(QUIZ).forEach(([qid, qs]) => {
+    qs.forEach((q, idx) => {
+      total++;
+      const s = state.quiz[`${qid}:${idx}`];
+      if (s) { answered++; if (s.ok) correct++; }
+      const tag = qid.replace("q-","");
+      if (filter === "open" && s) return;
+      if (filter === "fout" && (!s || s.ok)) return;
+      if (filter !== "all" && filter !== "open" && filter !== "fout" && !tag.startsWith(filter)) return;
+      renderQuizItem(qid, idx, q, list);
+    });
+  });
+  document.getElementById("cq-score").textContent = `Beantwoord: ${answered} van ${total} vragen · Goed: ${correct}`;
+}
+document.getElementById("cq-filter").addEventListener("change", updateCentralQuiz);
+document.getElementById("cq-reset").addEventListener("click", () => {
+  if (confirm("Alle zelftoetsantwoorden wissen?")) {
+    state.quiz = {}; save();
+    document.querySelectorAll(".quiz[data-quiz]").forEach(box => {
+      const body = box.querySelector(".qbody"); body.innerHTML = "";
+      (QUIZ[box.dataset.quiz] || []).forEach((q, idx) => renderQuizItem(box.dataset.quiz, idx, q, body));
+    });
+    updateCentralQuiz();
+  }
+});
+
+/* Decision Trees */
+const schemaOut = document.getElementById("schema-out");
+schemaOut.innerHTML = SCHEMAS[0];
+document.querySelectorAll("#schema-chips .chip").forEach(c => {
+  c.addEventListener("click", () => {
+    document.querySelectorAll("#schema-chips .chip").forEach(x => x.setAttribute("aria-pressed","false"));
+    c.setAttribute("aria-pressed","true");
+    schemaOut.innerHTML = SCHEMAS[Number(c.dataset.sc)];
+  });
+});
+
+/* Formula Flashcards */
+const fkGrid = document.getElementById("fkgrid");
+FORMULAS.forEach(item => {
+  const c = document.createElement("div");
+  c.className = "fkc"; c.tabIndex = 0; c.role = "button"; c.setAttribute("aria-pressed","false"); c.setAttribute("aria-label", item.h + ": " + item.name + ". Klik om de formule te verbergen of te tonen.");
+  c.innerHTML = `<div class="fkh">${item.h} · ${item.name}</div><div class="fkf">${item.f}</div><div class="fku">${item.u}</div>`;
+  const toggle = () => { const hidden = c.classList.toggle("hide"); c.setAttribute("aria-pressed", String(hidden)); };
+  c.addEventListener("click", toggle);
+  c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  fkGrid.appendChild(c);
+});
+const fkMode = document.getElementById("fk-mode");
+fkMode.addEventListener("click", () => {
+  const on = fkMode.getAttribute("aria-pressed") !== "true";
+  fkMode.setAttribute("aria-pressed", on);
+  fkMode.textContent = on ? "Oefenstand: AAN" : "Oefenstand: UIT";
+  fkGrid.querySelectorAll(".fkc").forEach(c => { c.classList.toggle("hide", on); c.setAttribute("aria-pressed", String(on)); });
+});
+
+/* Exam Questions & Score Calculator */
+const eqDiv = document.getElementById("exam-questions");
+EXAM_ITEMS.forEach(item => {
+  const blk = document.createElement("div");
+  blk.className = "blk prac";
+  blk.innerHTML = `<h4>${item.nr} <span class="pt">${item.pts}p</span></h4>${item.q}<details><summary>Toon Scorevoorstel &amp; Uitwerking</summary><div class="sol">${item.sol}</div></details>`;
+  eqDiv.appendChild(blk);
+});
+function updateExamScore(){
+  let sum = 0, maxSum = 70;
+  document.querySelectorAll("input[data-score]").forEach(inp => {
+    const k = inp.dataset.score;
+    if (state.exam[k] !== undefined) inp.value = state.exam[k];
+    const v = parseFloat(String(inp.value).replace(",","."));
+    if (!isNaN(v)) sum += Math.min(Number(inp.dataset.max), Math.max(0, v));
+  });
+  const cijfer = (1 + 9 * (sum / maxSum)).toFixed(1).replace(".",",");
+  document.getElementById("exam-tot").textContent = `Totaal behaald: ${sum} / ${maxSum} punten · Lineaire score-indicatie (niet officieel): ${cijfer}`;
+}
+document.querySelectorAll("input[data-score]").forEach(inp => {
+  inp.addEventListener("input", () => {
+    state.exam[inp.dataset.score] = inp.value; save(); updateExamScore();
+  });
+});
+
+/* Lab 1: Vector & Rotation Lab */
+(function(){
+  const ui = document.querySelector("#vec-lab .lab-ui");
+  ui.innerHTML = `
+    <div class="ctrl">
+      <label><span>a_x (p): <b id="vl-px">3</b></span><input type="range" id="vl-p" min="-5" max="5" step="1" value="3"></label>
+      <label><span>a_y (q): <b id="vl-qy">2</b></span><input type="range" id="vl-q" min="-5" max="5" step="1" value="2"></label>
+      <label><span>b_x (r): <b id="vl-rx">-1</b></span><input type="range" id="vl-r" min="-5" max="5" step="1" value="-1"></label>
+      <label><span>b_y (s): <b id="vl-sy">4</b></span><input type="range" id="vl-s" min="-5" max="5" step="1" value="4"></label>
+    </div>
+    <div class="out" id="vl-out" aria-live="polite"></div>
+    <div class="svgwrap"><svg id="vl-svg" role="img" aria-label="Assenstelsel met vectoren a en b, hun som en de twee kwartslagrotaties van a" viewBox="-160 -160 320 320"><title>Vector-, som- en rotatielab</title></svg></div>`;
+  const draw = () => {
+    const p = +document.getElementById("vl-p").value, q = +document.getElementById("vl-q").value;
+    const r = +document.getElementById("vl-r").value, s = +document.getElementById("vl-s").value;
+    document.getElementById("vl-px").textContent = p; document.getElementById("vl-qy").textContent = q;
+    document.getElementById("vl-rx").textContent = r; document.getElementById("vl-sy").textContent = s;
+    const sx = p + r, sy = q + s;
+    const rr = [q, -p], ll = [-q, p];
+    const dot = p*r + q*s;
+    const la = Math.hypot(p,q), lb = Math.hypot(r,s);
+    const ang = (la>0 && lb>0) ? (Math.acos(Math.max(-1,Math.min(1,dot/(la*lb))))*180/Math.PI).toFixed(1) : "niet bepaald (nulvector)";
+    document.getElementById("vl-out").innerHTML = `
+      <div><span>Som a→ + b→</span><b>(${sx}, ${sy}) · |a→|=${la.toFixed(2)}</b></div>
+      <div><span>90° rechtsom a_R→</span><b>(${rr[0]}, ${rr[1]})</b></div>
+      <div><span>90° linksom a_L→</span><b>(${ll[0]}, ${ll[1]})</b></div>
+      <div><span>Inproduct &amp; hoek</span><b>a→·b→ = ${dot} · ∠ = ${ang}</b></div>`;
+    const maxc = Math.max(1,Math.abs(p),Math.abs(q),Math.abs(r),Math.abs(s),Math.abs(sx),Math.abs(sy));
+    const sc = Math.min(22,135/maxc);
+    let g = `<defs>
+      <marker id="va" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+      <marker id="vb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16845b"/></marker>
+      <marker id="vs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8065d6"/></marker>
+      <marker id="vr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>
+      <marker id="vl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+    for(let i=-10;i<=10;i++){
+      g += `<line x1="${i*sc}" y1="-145" x2="${i*sc}" y2="145" stroke="var(--line)" stroke-width="0.7"/>`;
+      g += `<line x1="-145" y1="${i*sc}" x2="145" y2="${i*sc}" stroke="var(--line)" stroke-width="0.7"/>`;
+    }
+    g += `<line x1="-150" y1="0" x2="150" y2="0" stroke="var(--muted)" stroke-width="1.3"/>`;
+    g += `<line x1="0" y1="-150" x2="0" y2="150" stroke="var(--muted)" stroke-width="1.3"/>`;
+    g += `<line x1="${p*sc}" y1="${-q*sc}" x2="${sx*sc}" y2="${-sy*sc}" stroke="#8065d6" stroke-dasharray="4 3"/>`;
+    g += `<line x1="${r*sc}" y1="${-s*sc}" x2="${sx*sc}" y2="${-sy*sc}" stroke="#8065d6" stroke-dasharray="4 3"/>`;
+    if(la>0) g += `<line x1="0" y1="0" x2="${p*sc}" y2="${-q*sc}" stroke="#2563eb" stroke-width="2.5" marker-end="url(#va)"/><text x="${p*sc+4}" y="${-q*sc-4}" fill="#2563eb" font-size="10" font-weight="700">a→</text>`;
+    if(lb>0) g += `<line x1="0" y1="0" x2="${r*sc}" y2="${-s*sc}" stroke="#16845b" stroke-width="2.5" marker-end="url(#vb)"/><text x="${r*sc+4}" y="${-s*sc-4}" fill="#16845b" font-size="10" font-weight="700">b→</text>`;
+    if(Math.hypot(sx,sy)>0) g += `<line x1="0" y1="0" x2="${sx*sc}" y2="${-sy*sc}" stroke="#8065d6" stroke-width="2.3" marker-end="url(#vs)"/><text x="${sx*sc+4}" y="${-sy*sc+12}" fill="#8065d6" font-size="10" font-weight="700">a→+b→</text>`;
+    if(la>0) {
+      g += `<line x1="0" y1="0" x2="${rr[0]*sc}" y2="${-rr[1]*sc}" stroke="#d97706" stroke-width="2" stroke-dasharray="5 2" marker-end="url(#vr)"/><text x="${rr[0]*sc+4}" y="${-rr[1]*sc-4}" fill="#d97706" font-size="10" font-weight="700">a_R→</text>`;
+      g += `<line x1="0" y1="0" x2="${ll[0]*sc}" y2="${-ll[1]*sc}" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 2" marker-end="url(#vl)"/><text x="${ll[0]*sc+4}" y="${-ll[1]*sc+12}" fill="#dc2626" font-size="10" font-weight="700">a_L→</text>`;
+    }
+    document.getElementById("vl-svg").innerHTML = `<title>Vectoren a en b, som en rotaties</title>${g}`;
+  };
+  ["vl-p","vl-q","vl-r","vl-s"].forEach(id => document.getElementById(id).addEventListener("input", draw));
+  draw();
+})();
+
+/* Lab 2: Line & Normal Vector Lab */
+(function(){
+  const ui = document.querySelector("#line-lab .lab-ui");
+  ui.innerHTML = `
+    <div class="ctrl">
+      <label><span>Steunpunt x₀: <b id="ll-x0v">1</b></span><input type="range" id="ll-x0" min="-4" max="4" step="1" value="1"></label>
+      <label><span>Steunpunt y₀: <b id="ll-y0v">2</b></span><input type="range" id="ll-y0" min="-4" max="4" step="1" value="2"></label>
+      <label><span>Richting r_x: <b id="ll-rxv">3</b></span><input type="range" id="ll-rx" min="-4" max="4" step="1" value="3"></label>
+      <label><span>Richting r_y: <b id="ll-ryv">2</b></span><input type="range" id="ll-ry" min="-4" max="4" step="1" value="2"></label>
+    </div>
+    <div class="out" id="ll-out" aria-live="polite"></div>
+    <div class="svgwrap"><svg id="ll-svg" role="img" aria-label="Lijn door een steunpunt met richtingsvector en normaalvector" viewBox="-160 -160 320 320"><title>Lijnen- en normaalvectorlab</title></svg></div>`;
+  const draw = () => {
+    const x0 = +document.getElementById("ll-x0").value, y0 = +document.getElementById("ll-y0").value;
+    const rx = +document.getElementById("ll-rx").value, ry = +document.getElementById("ll-ry").value;
+    document.getElementById("ll-x0v").textContent = x0; document.getElementById("ll-y0v").textContent = y0;
+    document.getElementById("ll-rxv").textContent = rx; document.getElementById("ll-ryv").textContent = ry;
+    const out = document.getElementById("ll-out"), svg = document.getElementById("ll-svg");
+    if(rx === 0 && ry === 0){
+      out.innerHTML = `<div><span>Ongeldige richtingsvector</span><b>(0, 0) bepaalt geen lijnrichting. Verander minstens één schuifregelaar.</b></div>`;
+      svg.innerHTML = `<title>Geen lijn: richtingsvector is de nulvector</title><text x="0" y="0" text-anchor="middle" fill="var(--ink)" font-size="12">Kies een niet-nul richtingsvector</text>`;
+      return;
+    }
+    const a = ry, b = -rx, c = a*x0 + b*y0;
+    const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
+    const terms = [];
+    if(a !== 0) terms.push(`${a}x`);
+    if(b !== 0) terms.push(`${b > 0 && terms.length ? "+ " : ""}${b}y`);
+    const equation = `${terms.join(" ").replace(/\+ -/g,"− ")} = ${fmt(c)}`;
+    out.innerHTML = `
+      <div><span>Vectorvoorstelling</span><b>(x, y) = (${x0}, ${y0}) + t(${rx}, ${ry})</b></div>
+      <div><span>Vergelijking</span><b>${equation}</b></div>
+      <div><span>Normaalvector n→</span><b>(${a}, ${b}); r→·n→ = 0</b></div>`;
+    const extent = Math.max(6,Math.abs(x0)+5*Math.abs(rx),Math.abs(y0)+5*Math.abs(ry),Math.abs(x0+a),Math.abs(y0+b));
+    const sc = Math.min(22,135/extent);
+    let g = `<defs><marker id="ln" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+      <marker id="lr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16845b"/></marker></defs>`;
+    for(let i=-6;i<=6;i++){
+      g += `<line x1="${i*sc}" y1="-150" x2="${i*sc}" y2="150" stroke="var(--line)" stroke-width="0.7"/>`;
+      g += `<line x1="-150" y1="${i*sc}" x2="150" y2="${i*sc}" stroke="var(--line)" stroke-width="0.7"/>`;
+    }
+    g += `<line x1="-150" y1="0" x2="150" y2="0" stroke="var(--muted)" stroke-width="1.3"/><line x1="0" y1="-150" x2="0" y2="150" stroke="var(--muted)" stroke-width="1.3"/>`;
+    g += `<line x1="${(x0-5*rx)*sc}" y1="${-(y0-5*ry)*sc}" x2="${(x0+5*rx)*sc}" y2="${-(y0+5*ry)*sc}" stroke="#2563eb" stroke-width="2.2"/>`;
+    g += `<line x1="${x0*sc}" y1="${-y0*sc}" x2="${(x0+rx)*sc}" y2="${-(y0+ry)*sc}" stroke="#16845b" stroke-width="2.5" marker-end="url(#lr2)"/>`;
+    g += `<line x1="${x0*sc}" y1="${-y0*sc}" x2="${(x0+a)*sc}" y2="${-(y0+b)*sc}" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ln)"/>`;
+    g += `<circle cx="${x0*sc}" cy="${-y0*sc}" r="4" fill="#1d4ed8"/><text x="${x0*sc+6}" y="${-y0*sc-4}" font-size="10" fill="var(--ink)">S(${x0},${y0})</text>`;
+    svg.innerHTML = `<title>Lijn, richtingsvector en normaalvector</title>${g}`;
+  };
+  ["ll-x0","ll-y0","ll-rx","ll-ry"].forEach(id => document.getElementById(id).addEventListener("input", draw));
+  draw();
+})();
+
+/* Lab 3: Motion Curve, Velocity & Acceleration Lab (Oefentoets Opgave 8) */
+(function(){
+  const ui = document.querySelector("#motion-lab .lab-ui");
+  ui.innerHTML = `
+    <div class="ctrl">
+      <label><span>Tijdstip t: <b id="ml-tv">1.00</b></span><input type="range" id="ml-t" min="-1" max="3.2" step="0.05" value="1"></label>
+    </div>
+    <div class="out" id="ml-out"></div>
+    <div class="svgwrap"><svg id="ml-svg" role="img" aria-label="Parameterkromme met de actuele positie, snelheidsvector en versnellingsvector" viewBox="-90 -240 300 290"><title>Parameterkromme, snelheid en versnelling</title></svg></div>`;
+  const draw = () => {
+    const t = +document.getElementById("ml-t").value;
+    document.getElementById("ml-tv").textContent = t.toFixed(2);
+    const x = t*t - 2*t, y = t*t*t - 3*t*t + 6;
+    const vx = 2*t - 2, vy = 3*t*t - 6*t;
+    const ax = 2, ay = 6*t - 6;
+    const v = Math.hypot(vx, vy);
+    const aBaan = v > 1e-6 ? (vx*ax + vy*ay)/v : null;
+    document.getElementById("ml-out").innerHTML = `
+      <div><span>Plaats P(t)</span><b>(${x.toFixed(2)}, ${y.toFixed(2)})</b></div>
+      <div><span>Snelheidsvector v→(t)</span><b>(${vx.toFixed(2)}, ${vy.toFixed(2)}) · v = ${v.toFixed(2)}</b></div>
+      <div><span>Versnellingsvector a→(t)</span><b>(${ax.toFixed(2)}, ${ay.toFixed(2)})</b></div>
+      <div><span>Baanversnelling a(t) = v′(t)</span><b>${aBaan === null ? "niet via de inproductvorm bepaald (v=0)" : aBaan.toFixed(2)}</b></div>`;
+    const sc = 26;
+    let pts = [];
+    for(let tt=-1.05; tt<=3.25; tt+=0.05){
+      pts.push(`${(tt*tt-2*tt)*sc},${-(tt*tt*tt-3*tt*tt+6)*sc}`);
+    }
+    let g = `<defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+      <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>`;
+    g += `<line x1="-80" y1="0" x2="200" y2="0" stroke="var(--muted)" stroke-width="1.2"/>`;
+    g += `<line x1="0" y1="-230" x2="0" y2="40" stroke="var(--muted)" stroke-width="1.2"/>`;
+    g += `<polyline fill="none" stroke="#7c3aed" stroke-width="2.2" points="${pts.join(" ")}"/>`;
+    g += `<circle cx="${2*sc}" cy="${-4*sc}" r="3.5" fill="var(--muted)"/><text x="${2*sc+5}" y="${-4*sc}" font-size="10" fill="var(--muted)">S(2, 4)</text>`;
+    const vsc = 7, asc = 4;
+    g += `<line x1="${x*sc}" y1="${-y*sc}" x2="${x*sc+vx*vsc}" y2="${-y*sc-vy*vsc}" stroke="#2563eb" stroke-width="2.4" marker-end="url(#mv)"/>`;
+    g += `<line x1="${x*sc}" y1="${-y*sc}" x2="${x*sc+ax*asc}" y2="${-y*sc-ay*asc}" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ma)"/>`;
+    g += `<circle cx="${x*sc}" cy="${-y*sc}" r="4.5" fill="#15803d"/>`;
+    document.getElementById("ml-svg").innerHTML = `<title>Parameterkromme; P is groen, snelheid is blauw en versnelling is rood</title>${g}`;
+  };
+  document.getElementById("ml-t").addEventListener("input", draw);
+  draw();
+})();
+
+/* Mobile Nav & Backup Export/Import */
+const navbtn = document.getElementById("navbtn"), sidenav = document.getElementById("sidenav");
+navbtn.addEventListener("click", () => {
+  const open = sidenav.classList.toggle("open");
+  navbtn.setAttribute("aria-expanded", open);
+});
+sidenav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { sidenav.classList.remove("open"); navbtn.setAttribute("aria-expanded","false"); }));
+
+document.getElementById("btn-export").addEventListener("click", () => {
+  document.getElementById("io-text").value = JSON.stringify(state);
+  document.getElementById("io-msg").textContent = "Voortgang geëxporteerd. Kopieer deze tekst om hem te bewaren.";
+});
+document.getElementById("btn-import").addEventListener("click", () => {
+  try {
+    const obj = JSON.parse(document.getElementById("io-text").value);
+    state = Object.assign({topics:{}, quiz:{}, exam:{}}, obj);
+    save(); location.reload();
+  } catch(e) {
+    document.getElementById("io-msg").textContent = "Ongeldige back-up-tekst.";
+  }
+});
+document.getElementById("btn-reset").addEventListener("click", () => {
+  if (confirm("Weet je zeker dat je alle voortgang wilt wissen?")) {
+    state = {topics:{}, quiz:{}, exam:{}}; save(); location.reload();
+  }
+});
+
+updateProgress();
+updateCentralQuiz();
+updateExamScore();
+</script>
+</body>
+</html>

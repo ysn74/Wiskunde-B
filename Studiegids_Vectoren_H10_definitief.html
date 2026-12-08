@@ -1690,7 +1690,7 @@ function normalizeState(raw){
   if (raw.exam && typeof raw.exam === "object" && !Array.isArray(raw.exam)) {
     document.querySelectorAll("input[data-score]").forEach(input => {
       const value = raw.exam[input.dataset.score];
-      if (value !== undefined && String(value).length <= 20 && /^-?\\d*(?:[.,]\\d*)?$/.test(String(value))) {
+      if (value !== undefined && String(value).length <= 20 && /^-?\d*(?:[.,]\d*)?$/.test(String(value))) {
         clean.exam[input.dataset.score] = String(value);
       }
     });

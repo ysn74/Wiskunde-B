@@ -627,6 +627,7 @@ footer{
 <li><a href="#formules">Formulekaart (oefenstand)</a></li>
 <li><a href="#zelftoets">Centrale zelftoets</a></li>
 <li><a href="#oefentoets">Oefentoets (70p) &amp; Scorevoorstel</a></li>
+<li><a href="#oefentoets-a">Extra oefentoets A (70p)</a></li>
 <li><a href="#oefentoets-b">Extra oefentoets B (70p)</a></li>
 <li><a href="#begrippen">Begrippenlijst</a></li>
 </ul>
@@ -1300,6 +1301,107 @@ footer{
 </table>
 </div>
 <div aria-live="off" id="exam-questions"></div>
+</div>
+</section>
+
+
+<!-- EXTRA OEFENTOETS A -->
+<section class="chapter" id="oefentoets-a">
+<h2>Extra oefentoets A · Hoofdstuk 10 · 70 punten</h2>
+<div class="topic">
+<p><strong>Werkwijze.</strong> Maak de toets eerst zelfstandig op papier. Er zijn 8 opgaven en 70 punten. De uitwerkingen staan onder iedere vraag en kun je pas na afloop openen.</p>
+<div class="callout"><strong>Let op:</strong> dit is aanvullend zelfgemaakt oefenmateriaal, geen officiële toets of PTA. De puntverdeling en uitwerkingen zijn bedoeld als oefen- en nakijkhulp.</div>
+
+<h3>Opgave 1 · Rotatie en inproduct (2 punten)</h3>
+<details class="blk example"><summary>Vraag 1</summary>
+<p><strong>a.</strong> Draai vector <strong>a</strong>=(p,q) 90° linksom. Geef de coördinaten van de beeldvector. (1p)</p>
+<p><strong>b.</strong> Bereken het inproduct van <strong>u</strong>=(3,−2) en <strong>v</strong>=(4,5). (1p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 1</summary>
+<p><strong>a.</strong> Een rotatie van 90° linksom geeft (p,q) → <strong>(−q,p)</strong>.</p>
+<p><strong>b.</strong> u·v=3·4+(−2)·5=12−10=<strong>2</strong>.</p>
+</details>
+
+<h3>Opgave 2 · Vectoren op lijnen en de hoek ertussen (9 punten)</h3>
+<details class="blk example"><summary>Vraag 2</summary>
+<p>Gegeven zijn <strong>a</strong>=(4,7), <strong>b</strong>=(s,2s) en <strong>c</strong>=<strong>a</strong>+<strong>b</strong>. Vector b ligt op de lijn y=2x en vector c ligt op de lijn y=x.</p>
+<p><strong>a.</strong> Bereken s en geef de vectoren b en c. (4p)</p>
+<p><strong>b.</strong> Bereken de hoek tussen a en c. Bereken ook de lengtes |b| en |c|. (5p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 2</summary>
+<p><strong>a.</strong> c=(4+s,7+2s). Omdat c op y=x ligt, geldt 7+2s=4+s, dus <strong>s=−3</strong>. Daarmee b=(−3,−6) en c=(1,1).</p>
+<p><strong>b.</strong> a·c=4·1+7·1=11, |a|=√65 en |c|=√2. Dus cos θ=11/(√65·√2)=11/√130 en <strong>θ≈15,8°</strong>. Verder |b|=√(9+36)=<strong>3√5</strong> en |c|=<strong>√2</strong>.</p>
+</details>
+
+<h3>Opgave 3 · Zwaartepunt van een driehoek (11 punten)</h3>
+<details class="blk example"><summary>Vraag 3</summary>
+<p>Gegeven is een driehoek ABC met plaatsvectoren a, b en c. M is het midden van BC en N is het midden van AC.</p>
+<p><strong>a.</strong> Druk de plaatsvectoren m en n uit in a, b en c. (3p)</p>
+<p><strong>b.</strong> De zwaartelijnen AM en BN snijden elkaar in G. Bewijs met plaatsvectoren dat AG:GM=2:1. (8p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 3</summary>
+<p><strong>a.</strong> Omdat M en N middens zijn, geldt m=½(b+c) en n=½(a+c).</p>
+<p><strong>b.</strong> Een punt op AM heeft plaatsvector g=a+t(m−a). Een punt op BN heeft plaatsvector g=b+u(n−b). Neem t=u=2/3. Dan volgt vanuit AM: g=a+(2/3)(½(b+c)−a)=(1/3)a+(1/3)b+(1/3)c. Vanuit BN volgt eveneens g=b+(2/3)(½(a+c)−b)=(1/3)a+(1/3)b+(1/3)c. De twee zwaartelijnen hebben dus het punt G met plaatsvector g=⅓(a+b+c) gemeenschappelijk. Omdat t=2/3, ligt G op twee derde van A naar M. Dus AG:GM=<strong>2:1</strong>.</p>
+</details>
+
+<h3>Opgave 4 · Parallellogram en verdelingspunten (6 punten)</h3>
+<details class="blk example"><summary>Vraag 4</summary>
+<p>ABCD is een parallellogram met plaatsvectoren a, b, c en d. Punt P ligt op AB met AP:PB=2:1. Punt Q ligt op AD met AQ:QD=1:2.</p>
+<p><strong>a.</strong> Druk d, p en q uit in a, b en c. (4p)</p>
+<p><strong>b.</strong> Geef een vectorvoorstelling van lijnstuk PQ. (2p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 4</summary>
+<p><strong>a.</strong> In een parallellogram geldt d=a+c−b. Omdat AP:PB=2:1, is p=(a+2b)/3. Omdat AQ:QD=1:2, is q=(2a+d)/3. Invullen van d geeft q=(4a+c−b)/3.</p>
+<p><strong>b.</strong> q−p=(4a+c−b−a−2b)/3=(3a+c−3b)/3. Dus een voorstelling van het lijnstuk is <strong>r=p+t(q−p)</strong>, oftewel r=(a+2b)/3+t(3a+c−3b)/3, met <strong>0≤t≤1</strong>.</p>
+</details>
+
+<h3>Opgave 5 · Parametervoorstelling en loodlijn (6 punten)</h3>
+<details class="blk example"><summary>Vraag 5</summary>
+<p>Lijn k heeft parametervoorstelling x=3t−2 en y=2t+5.</p>
+<p><strong>a.</strong> Stel de cartesische vergelijking van k op. (2p)</p>
+<p>Lijn m gaat door P=(2,−1) en heeft richtingsvector (1,3).</p>
+<p><strong>b.</strong> Stel de vergelijking op van de lijn door Q=(4,2) die loodrecht op m staat. (4p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 5</summary>
+<p><strong>a.</strong> Uit x=3t−2 volgt t=(x+2)/3. Invullen in y=2t+5 geeft 3y=2x+19, dus <strong>2x−3y=−19</strong>.</p>
+<p><strong>b.</strong> Een normaalvector van de gevraagde loodlijn is de richtingsvector van m, dus (1,3). De lijn door Q heeft daarom vergelijking x+3y=c. Invullen van Q=(4,2) geeft c=10. De gevraagde lijn is <strong>x+3y=10</strong>.</p>
+</details>
+
+<h3>Opgave 6 · Hoek tussen lijnen en parameterwaarden (10 punten)</h3>
+<details class="blk example"><summary>Vraag 6</summary>
+<p><strong>a.</strong> Lijn k heeft richtingsvector (5,−2). Lijn l heeft vergelijking 2x−7y=10. Bereken de kleinste hoek tussen k en l. (5p)</p>
+<p><strong>b.</strong> Lijn m heeft vectorvoorstelling r=(p,3)+t(q,−6). Lijn n heeft parametervoorstelling x=3−u en y=−5+2u. De lijnen staan loodrecht en snijden elkaar op y=x. Bereken p en q. (5p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 6</summary>
+<p><strong>a.</strong> Bij l is een normaalvector (2,−7), dus een richtingsvector is (7,2). Het inproduct met (5,−2) is 35−4=31. De lengtes zijn √29 en √53. Daarom cos θ=31/(√29·√53)=31/√1537 en <strong>θ≈37,7°</strong>.</p>
+<p><strong>b.</strong> Richtingsvectoren zijn (q,−6) en (−1,2). Loodrecht geeft −q−12=0, dus <strong>q=−12</strong>. Het snijpunt van n met y=x voldoet aan 3−u=−5+2u, dus u=8/3 en het punt is (1/3,1/3). Op m geldt y=3−6t=1/3, dus t=4/9. Dan p−12·4/9=1/3, zodat <strong>p=17/3</strong>.</p>
+</details>
+
+<h3>Opgave 7 · Loodrechte projectie en hoek (11 punten)</h3>
+<details class="blk example"><summary>Vraag 7</summary>
+<p>Gegeven zijn A=(−2,7), B=(1,3) en C=(4,4). De lijn k gaat door B en staat loodrecht op AC. S is het snijpunt van k en AC.</p>
+<p><strong>a.</strong> Bereken de coördinaten van S. (6p)</p>
+<p><strong>b.</strong> Bereken hoek ABC. (5p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 7</summary>
+<p><strong>a.</strong> AC=(6,−3), dus een richtingsvector is (2,−1). Omdat k loodrecht op AC staat, is (2,−1) een normaalvector van k. De vergelijking door B=(1,3) is 2x−y=−1. Op AC geldt (x,y)=(−2,7)+t(2,−1). Invullen geeft 2(−2+2t)−(7−t)=−1, dus 5t=10 en t=2. Daarom is <strong>S=(2,5)</strong>.</p>
+<p><strong>b.</strong> BA=(−3,4) en BC=(3,1). Het inproduct is −9+4=−5; de lengtes zijn 5 en √10. Dus cos ∠ABC=−1/√10 en <strong>∠ABC≈108,4°</strong>.</p>
+</details>
+
+<h3>Opgave 8 · Parameterkromme, raaklijnen en snelheid (15 punten)</h3>
+<details class="blk example"><summary>Vraag 8</summary>
+<p>Een bewegend punt P heeft baanvergelijkingen x=t²−4t en y=t³−6t²+9t+5.</p>
+<p><strong>a.</strong> Bepaal de punten waar de raaklijn horizontaal en verticaal is. (4p)</p>
+<p><strong>b.</strong> Toon aan dat de baan zichzelf snijdt in S=(−1,7) en bereken de hoek tussen de raaklijnen in S. (7p)</p>
+<p><strong>c.</strong> Bepaal de minimale baansnelheid. (4p)</p>
+</details>
+<details class="blk example"><summary>Uitwerking opgave 8</summary>
+<p>De snelheidsvector is v=(2t−4,3t²−12t+9). Zet u=t−2. Dan x=u²−4 en y=u³−3u+7.</p>
+<p><strong>a.</strong> Een horizontale raaklijn heeft y′=0 en x′≠0. Dus 3u²−3=0, zodat u=±1 en t=1 of 3. De punten zijn <strong>(−3,5)</strong> en <strong>(−3,9)</strong>. Een verticale raaklijn heeft x′=0, dus u=0 en t=2. Het punt is <strong>(−4,7)</strong>.</p>
+<p><strong>b.</strong> Voor u=−√3 en u=√3 (dus t=2−√3 en t=2+√3) geldt x=−1 en y=7. Het zijn twee verschillende tijdstippen bij hetzelfde punt S. De raakvectoren zijn respectievelijk (−2√3,6) en (2√3,6). Het inproduct is −12+36=24 en beide lengtes zijn √48. Dus cos φ=24/48=1/2 en <strong>φ=60°</strong>.</p>
+<p><strong>c.</strong> De snelheid voldoet aan v²=(2u)²+(3u²−3)²=9u⁴−14u²+9. Differentieer: (v²)′=4u(9u²−7). De kandidaten zijn u=0 en u=±√7/3. Bij u=0 is v=3; bij u=±√7/3 is v²=32/9, dus v=4√2/3≈<strong>1,89</strong>. Dit is de minimale baansnelheid.</p>
+</details>
+<div class="callout"><strong>Controle puntentelling:</strong> 2+9+11+6+6+10+11+15=70 punten.</div>
 </div>
 </section>
 

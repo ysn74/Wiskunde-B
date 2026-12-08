@@ -1664,10 +1664,43 @@ const EXAM_ITEMS = [
 
 /* State & Storage */
 const KEY = "wisb_h10_vectoren_v1";
+function normalizeState(raw){
+  const clean = {topics:{}, quiz:{}, exam:{}};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
+
+  if (raw.topics && typeof raw.topics === "object" && !Array.isArray(raw.topics)) {
+    TOPICS.forEach(topic => {
+      const value = Number(raw.topics[topic.id]);
+      if (value === 1 || value === 2) clean.topics[topic.id] = value;
+    });
+  }
+
+  if (raw.quiz && typeof raw.quiz === "object" && !Array.isArray(raw.quiz)) {
+    Object.entries(QUIZ).forEach(([qid, questions]) => questions.forEach((question, idx) => {
+      const key = `${qid}:${idx}`, saved = raw.quiz[key];
+      if (!saved || typeof saved !== "object" || typeof saved.ok !== "boolean") return;
+      if (question.t === "mc") {
+        if (Number.isInteger(saved.val) && saved.val >= 0 && saved.val < question.o.length) clean.quiz[key] = {val:saved.val, ok:saved.ok};
+      } else if (typeof saved.val === "string" && saved.val.length <= 40) {
+        clean.quiz[key] = {val:saved.val, ok:saved.ok};
+      }
+    }));
+  }
+
+  if (raw.exam && typeof raw.exam === "object" && !Array.isArray(raw.exam)) {
+    document.querySelectorAll("input[data-score]").forEach(input => {
+      const value = raw.exam[input.dataset.score];
+      if (value !== undefined && String(value).length <= 20 && /^-?\\d*(?:[.,]\\d*)?$/.test(String(value))) {
+        clean.exam[input.dataset.score] = String(value);
+      }
+    });
+  }
+  return clean;
+}
 let state = {topics:{}, quiz:{}, exam:{}};
 try {
   const raw = localStorage.getItem(KEY);
-  if (raw) state = Object.assign(state, JSON.parse(raw));
+  if (raw) state = normalizeState(JSON.parse(raw));
 } catch(e) {
   document.getElementById("store-warn").hidden = false;
 }
@@ -2035,7 +2068,8 @@ document.getElementById("btn-export").addEventListener("click", () => {
 document.getElementById("btn-import").addEventListener("click", () => {
   try {
     const obj = JSON.parse(document.getElementById("io-text").value);
-    state = Object.assign({topics:{}, quiz:{}, exam:{}}, obj);
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("Ongeldige back-up");
+    state = normalizeState(obj);
     save(); location.reload();
   } catch(e) {
     document.getElementById("io-msg").textContent = "Ongeldige back-up-tekst.";
